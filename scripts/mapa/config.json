@@ -1,0 +1,22 @@
+{
+  "typescriptDesde": ".",
+  "proyectos": [
+    "storefront/tsconfig.json",
+    "backoffice/tsconfig.json"
+  ],
+  "migraciones": "supabase/migrations",
+  "modulosCentrales": [
+    "packages/shared/dinero.ts",
+    "packages/shared/cupones.ts",
+    "packages/shared/estados-pedido.ts",
+    "packages/shared/site-config.ts",
+    "backoffice/lib/auth.ts",
+    "packages/shared/rutas.ts",
+    "packages/shared/nichos.ts",
+    "packages/shared/entrega.ts",
+    "packages/shared/pagos-config.ts",
+    "packages/shared/firmas-pago.ts",
+    "storefront/lib/pagos-en-linea/tipos.ts",
+    "backoffice/lib/instalacion.ts"
+  ]
+}

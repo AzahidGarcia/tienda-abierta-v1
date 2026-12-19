@@ -1,0 +1,137 @@
+# Revisa cada cambio: tipos, lint, pruebas de reglas, build y que docs/MAPA.md esté al día.
+name: CI
+on: [push, pull_request]
+jobs:
+  apps:
+    runs-on: ubuntu-latest
+    env:
+      NEXT_PUBLIC_SUPABASE_URL: https://example.supabase.co
+      NEXT_PUBLIC_SUPABASE_ANON_KEY: ci
+      SUPABASE_SERVICE_ROLE_KEY: ci
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npm run type-check
+      - run: npm run lint
+      - run: npm test
+      - run: npm run mapa:check   # si falla: corre `npm run mapa` y sube docs/MAPA.md
+      - run: npm run sql:instalacion:check   # si falla: corre `npm run sql:instalacion` y sube supabase/instalacion-completa.sql
+      - run: npm run build
+
+  # Migraciones + datos de ejemplo + pruebas de permisos (RLS) en un Postgres limpio.
+  db:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env: { POSTGRES_PASSWORD: postgres }
+        ports: ['5432:5432']
+        options: --health-cmd pg_isready --health-interval 5s --health-retries 10
+    env:
+      PGHOST: localhost
+      PGUSER: postgres
+      PGPASSWORD: postgres
+    steps:
+      - uses: actions/checkout@v7
+      - name: Base de datos de prueba
+        run: |
+          psql -v ON_ERROR_STOP=1 -c "ALTER DATABASE postgres SET search_path = public, extensions"
+          psql -v ON_ERROR_STOP=1 -q -f supabase/tests/supabase-shim.sql
+          for f in supabase/migrations/*.sql; do psql -v ON_ERROR_STOP=1 -q -f "$f"; done
+          psql -v ON_ERROR_STOP=1 -q -f supabase/seed.sql
+      - name: Pruebas de RLS
+        run: psql -v ON_ERROR_STOP=1 -f supabase/tests/rls_test.sql
+      # El archivo de instalación sin programar (todas las migraciones juntas) también
+      # debe correr completo en una base nueva, en una sola petición como el SQL Editor.
+      - name: Instalación completa en una base nueva
+        run: |
+          createdb instalacion
+          psql -d instalacion -v ON_ERROR_STOP=1 -c "ALTER DATABASE instalacion SET search_path = public, extensions"
+          psql -d instalacion -v ON_ERROR_STOP=1 -q -f supabase/tests/supabase-shim.sql
+          psql -d instalacion -v ON_ERROR_STOP=1 -q -c "$(cat supabase/instalacion-completa.sql)"
+          psql -d instalacion -v ON_ERROR_STOP=1 -q -f supabase/seed.sql
+          psql -d instalacion -v ON_ERROR_STOP=1 -f supabase/tests/rls_test.sql
+
+  # Pruebas de punta a punta: tienda (3000) y panel (3001) reales sobre un
+  # Supabase local, en Chromium, Firefox y WebKit, con pantallas de
+  # escritorio, celular y tableta. Pagos simulados con avisos firmados
+  # (llaves falsas, nunca cuentas reales). Detalle en e2e/README.md.
+  e2e:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      CLAVE_INSTALACION: clave-de-prueba-e2e
+      PAGOS_EN_LINEA: stripe
+      STRIPE_SECRET_KEY: sk_test_falsa_solo_para_pruebas
+      STRIPE_WEBHOOK_SECRET: whsec_prueba_e2e_1234567890
+      NEXT_PUBLIC_SITE_URL: http://127.0.0.1:3000
+      NEXT_PUBLIC_APP_URL: http://127.0.0.1:3001
+      NEXT_PUBLIC_NICHO: alimentos
+      NEXT_PUBLIC_ENTREGA: zonas,recoger,envio
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 22, cache: npm }
+      # Versión fija: la CLI 3 cambió config.toml por config.jsonc. La 2.x estable
+      # sigue igual que la documentación de Supabase para proyectos locales.
+      - uses: supabase/setup-cli@v3
+        with: { version: 2.122.1 }
+      - name: Supabase local (migraciones, sin datos de ejemplo)
+        run: |
+          supabase init
+          # Según la versión del CLI, config.toml puede quedar en otra carpeta: lo buscamos.
+          CONF="$(find . -maxdepth 3 -name config.toml -not -path './node_modules/*' -not -path './e2e/*' | head -n 1)"
+          echo "config del CLI: ${CONF:-no encontrado}"; git status --porcelain --untracked-files=all | head -n 20
+          test -n "$CONF"
+          python3 scripts/e2e/config-supabase.py "$CONF"
+          supabase start -x studio,imgproxy,edge-runtime,logflare,vector,realtime,postgres-meta
+          supabase status -o env > /tmp/supabase.env
+          set -a; . /tmp/supabase.env; set +a
+          ANON="${ANON_KEY:-$PUBLISHABLE_KEY}"
+          SERVICE="${SERVICE_ROLE_KEY:-$SECRET_KEY}"
+          {
+            echo "NEXT_PUBLIC_SUPABASE_URL=$API_URL"
+            echo "SUPABASE_URL=$API_URL"
+            echo "NEXT_PUBLIC_SUPABASE_ANON_KEY=$ANON"
+            echo "SUPABASE_SERVICE_ROLE_KEY=$SERVICE"
+            echo "DB_URL=$DB_URL"
+          } >> "$GITHUB_ENV"
+      - name: Compilar y arrancar tienda y panel
+        run: |
+          npm ci
+          npm run build
+          nohup npm start -w storefront -- -H 127.0.0.1 -p 3000 > /tmp/tienda.log 2>&1 &
+          nohup npm start -w backoffice -- -H 127.0.0.1 -p 3001 > /tmp/panel.log 2>&1 &
+          for i in $(seq 1 60); do curl -fs http://127.0.0.1:3000/ > /dev/null && curl -fs http://127.0.0.1:3001/login > /dev/null && break; sleep 2; done
+          curl -fs http://127.0.0.1:3000/ > /dev/null
+          curl -fs http://127.0.0.1:3001/login > /dev/null
+      - name: Playwright
+        working-directory: e2e
+        run: |
+          npm install --no-audit --no-fund
+          npx playwright install --with-deps chromium firefox webkit
+      - name: 1) Instalación sobre base vacía
+        working-directory: e2e
+        run: npx playwright test --project=instalacion
+      - name: Datos de ejemplo
+        run: psql "$DB_URL" -v ON_ERROR_STOP=1 -q -f supabase/seed.sql
+      - name: 2) Funciones en todos los navegadores y pantallas
+        working-directory: e2e
+        run: >
+          npx playwright test --project=escritorio-chromium --project=escritorio-firefox
+          --project=escritorio-webkit --project=celular-android --project=celular-iphone --project=tableta-ipad
+      - name: Logs de tienda y panel
+        if: failure()
+        run: tail -n 150 /tmp/tienda.log; echo -----; tail -n 150 /tmp/panel.log
+      # Lo que mostraba la página en cada prueba fallida (para leerlo en el log)
+      - name: Página al fallar
+        if: failure()
+        run: find e2e/test-results -name error-context.md -exec sh -c 'echo "=== $1"; head -n 80 "$1"' _ {} \; || true
+      - uses: actions/upload-artifact@v7
+        if: failure()
+        with:
+          name: reporte-playwright
+          path: e2e/playwright-report
+          retention-days: 7

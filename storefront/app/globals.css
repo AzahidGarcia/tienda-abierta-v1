@@ -1,0 +1,65 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* ── Tokens de diseño (valores del tema "Lino") ──
+       Quien no programa los cambia en Panel → Apariencia; lo guardado ahí se
+       escribe encima de estos valores al cargar cada página.
+       Quien programa puede cambiar los temas en packages/shared/apariencia.ts.
+       Colores en formato "R G B" (sin rgb()) para que Tailwind aplique opacidad. */
+    --color-accent: 180 83 42;    /* acento: botones, enlaces y detalles */
+    --color-ink:    28 25 23;     /* texto principal y bloques oscuros */
+    --color-fondo:  250 247 242;  /* fondo de las páginas */
+    --color-muted:  234 228 218;  /* bordes y fondos suaves */
+    --color-subtle: 107 99 90;    /* texto secundario */
+    --fuente-titulos: var(--font-fraunces);
+    --fuente-texto: var(--font-jakarta);
+    --titulos-transform: none;    /* "uppercase" = títulos en mayúsculas */
+    --titulos-espaciado: -0.01em;
+    --radio: 0.75rem;             /* esquinas: 0.25rem rectas · 0.75rem suaves · 1.5rem redondas */
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* Lenis smooth scroll */
+  html.lenis, html.lenis body {
+    height: auto;
+  }
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+  .lenis.lenis-smooth [data-lenis-prevent] {
+    overscroll-behavior: contain;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer utilities {
+  .text-outline {
+    -webkit-text-stroke: 2px currentColor;
+    color: transparent;
+  }
+  .text-outline-sm {
+    -webkit-text-stroke: 1.5px currentColor;
+    color: transparent;
+  }
+}
+
+/* Títulos: siguen la fuente, las mayúsculas y el espaciado del tema */
+@layer components {
+  .font-display {
+    text-transform: var(--titulos-transform);
+    letter-spacing: var(--titulos-espaciado);
+  }
+}

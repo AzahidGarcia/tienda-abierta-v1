@@ -1,0 +1,18 @@
+{
+  // Solo para revisar tipos de este paquete por sí solo (npm run type-check -w @tienda/shared).
+  // Las apps NO usan este archivo: compilan estos .ts con su propio tsconfig.
+  "compilerOptions": {
+    "target": "ES2020",
+    "lib": ["dom", "esnext"],
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "strict": true,
+    "noEmit": true,
+    "skipLibCheck": true,
+    "isolatedModules": true,
+    // Las pruebas importan './archivo.ts' con extensión para correr con node --test
+    "allowImportingTsExtensions": true,
+    "types": ["node"]
+  },
+  "include": ["*.ts"]
+}

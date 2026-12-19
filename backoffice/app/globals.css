@@ -1,0 +1,61 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* ── Tokens de diseño (valores del tema "Lino") ──
+       Quien no programa los cambia en Panel → Apariencia; lo guardado ahí se
+       escribe encima de estos valores al cargar cada página.
+       Quien programa puede cambiar los temas en packages/shared/apariencia.ts.
+       Colores en formato "R G B" (sin rgb()) para que Tailwind aplique opacidad. */
+    --color-accent: 180 83 42;    /* acento: botones, enlaces y detalles */
+    --color-ink:    28 25 23;     /* texto principal y bloques oscuros */
+    --color-fondo:  250 247 242;  /* fondo de las páginas */
+    --color-muted:  234 228 218;  /* bordes y fondos suaves */
+    --color-subtle: 107 99 90;    /* texto secundario */
+    --fuente-titulos: var(--font-fraunces);
+    --fuente-texto: var(--font-jakarta);
+    --titulos-transform: none;    /* "uppercase" = títulos en mayúsculas */
+    --titulos-espaciado: -0.01em;
+    --radio: 0.75rem;             /* esquinas: 0.25rem rectas · 0.75rem suaves · 1.5rem redondas */
+
+    /* Tokens estilo shadcn/ui (HSL) */
+    --background: 0 0% 100%;
+    --foreground: 0 0% 6.7%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 6.7%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 6.7%;
+    --primary: 175 77% 26%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 0 0% 96%;
+    --secondary-foreground: 0 0% 6.7%;
+    --muted: 0 0% 96%;
+    --muted-foreground: 0 0% 41.2%;
+    --accent: 0 0% 96%;
+    --accent-foreground: 0 0% 6.7%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 0 0% 89.8%;
+    --input: 0 0% 89.8%;
+    --ring: 175 77% 26%;
+    --radius: 0.5rem;
+  }
+
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+}
+
+/* Títulos: siguen la fuente, las mayúsculas y el espaciado del tema */
+@layer components {
+  .font-display {
+    text-transform: var(--titulos-transform);
+    letter-spacing: var(--titulos-espaciado);
+  }
+}

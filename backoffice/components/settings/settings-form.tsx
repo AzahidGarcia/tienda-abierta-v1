@@ -1,0 +1,148 @@
+'use client'
+
+import { useState, useTransition } from 'react'
+import { saveSettings, addDeliveryZone, removeDeliveryZone } from '@/app/actions/settings'
+import type { Database } from '@tienda/shared/database.types'
+import { siteConfig } from '@tienda/shared/site-config'
+import { centsToPesos } from '@tienda/shared/dinero'
+
+type Zone = Database['public']['Tables']['delivery_zones']['Row']
+
+interface Props {
+  config: Record<string, string>
+  zones: Zone[]
+}
+
+export function SettingsForm({ config, zones: initialZones }: Props) {
+  const [subscriptionDiscount, setSubscriptionDiscount] = useState(config['subscription_discount_percentage'] ?? '15')
+  const [lowStockThreshold, setLowStockThreshold] = useState(config['low_stock_global_threshold'] ?? '5')
+  // Costo del envío nacional en pesos. Vacío = usar la variable NEXT_PUBLIC_COSTO_ENVIO.
+  const [shippingFlat, setShippingFlat] = useState(
+    config['shipping_flat_cents'] !== undefined ? String(centsToPesos(Number(config['shipping_flat_cents']))) : '',
+  )
+  const usaEnvio = siteConfig.entrega.modos.includes('envio')
+  const usaZonas = siteConfig.entrega.modos.includes('zonas')
+  const [zones, setZones] = useState(initialZones)
+  const [newColonia, setNewColonia] = useState('')
+  const [newCp, setNewCp] = useState('')
+  const [isPending, startTransition] = useTransition()
+  const [saved, setSaved] = useState(false)
+  const [error, setError] = useState<string | null>(null)
+
+  function handleSave(e: React.FormEvent) {
+    e.preventDefault()
+    setError(null)
+    startTransition(async () => {
+      const result = await saveSettings({ subscriptionDiscount, lowStockThreshold, shippingFlat })
+      if (result?.error) { setError(result.error); return }
+      setSaved(true)
+      setTimeout(() => setSaved(false), 2000)
+    })
+  }
+
+  function handleAddZone() {
+    if (!newColonia) return
+    startTransition(async () => {
+      const result = await addDeliveryZone(newColonia, newCp)
+      if (result?.error) { setError(result.error); return }
+      if (result?.zone) {
+        setZones(z => [...z, result.zone!])
+        setNewColonia('')
+        setNewCp('')
+      }
+    })
+  }
+
+  return (
+    <div className="space-y-6">
+      <form onSubmit={handleSave} className="bg-white rounded-xl border border-gray-200 p-6 space-y-5">
+        <h2 className="font-semibold text-gray-900">Tienda</h2>
+
+        <div>
+          <label className="block text-sm font-medium text-gray-700 mb-1">Descuento para suscriptores (%)</label>
+          <input type="number" min={0} max={100} value={subscriptionDiscount}
+            onChange={e => setSubscriptionDiscount(e.target.value)}
+            className="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-brand-accent"
+          />
+          <p className="text-xs text-gray-400 mt-1">Los clientes suscritos reciben este porcentaje de descuento en cada pedido.</p>
+        </div>
+
+        <div>
+          <label className="block text-sm font-medium text-gray-700 mb-1">Umbral global de pocas existencias</label>
+          <input type="number" min={0} value={lowStockThreshold}
+            onChange={e => setLowStockThreshold(e.target.value)}
+            className="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-brand-accent"
+          />
+          <p className="text-xs text-gray-400 mt-1">Cuando el stock de un producto baje de este número, se mostrará una alerta.</p>
+        </div>
+
+        {usaEnvio && (
+          <div>
+            <label className="block text-sm font-medium text-gray-700 mb-1">Costo del envío a todo el país (MXN)</label>
+            <input type="number" min={0} step={0.01} value={shippingFlat}
+              onChange={e => setShippingFlat(e.target.value)}
+              placeholder={siteConfig.entrega.costoEnvioVariable || '0'}
+              className="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-brand-accent"
+            />
+            <p className="text-xs text-gray-400 mt-1">Se suma al total cuando el cliente elige envío. Escribe 0 para envío gratis; déjalo vacío para usar la variable NEXT_PUBLIC_COSTO_ENVIO.</p>
+          </div>
+        )}
+
+        <div className="text-xs text-gray-500 bg-gray-50 rounded-lg p-3">
+          Las notificaciones de Slack se configuran con la variable de entorno
+          <code className="font-mono mx-1">SLACK_WEBHOOK_URL</code>
+          en el servidor (los secretos no se guardan en la base de datos).
+        </div>
+
+        <div className="flex justify-between items-center pt-2">
+          {saved && <span className="text-sm text-green-600 font-medium">✓ Configuración guardada</span>}
+          {error && <span className="text-sm text-red-600 font-medium">{error}</span>}
+          <button type="submit" disabled={isPending}
+            className="ml-auto bg-brand-accent text-white px-5 py-2 rounded-lg font-medium text-sm hover:bg-brand-accent/90 disabled:opacity-50 transition-colors">
+            {isPending ? 'Guardando...' : 'Guardar configuración'}
+          </button>
+        </div>
+      </form>
+
+      {/* Zonas de entrega: solo si el modo "zonas" está activo (NEXT_PUBLIC_ENTREGA) */}
+      {usaZonas && (
+      <div className="bg-white rounded-xl border border-gray-200 p-6">
+        <h2 className="font-semibold text-gray-900 mb-4">Zonas de entrega</h2>
+        <p className="text-sm text-gray-500 mb-4">Solo se entregan pedidos en estas zonas. Si una dirección no está en la lista, el checkout lo indicará.</p>
+
+        <div className="flex gap-2 mb-4">
+          <input type="text" value={newColonia} onChange={e => setNewColonia(e.target.value)}
+            placeholder="Zona o colonia" className="flex-1 border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-accent" />
+          <input type="text" value={newCp} onChange={e => setNewCp(e.target.value)}
+            placeholder="CP (opcional)" className="w-28 border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-accent" />
+          <button onClick={handleAddZone} disabled={!newColonia || isPending}
+            className="bg-brand-accent text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-brand-accent/90 disabled:opacity-50 transition-colors">
+            Agregar
+          </button>
+        </div>
+
+        <div className="space-y-1 max-h-60 overflow-y-auto">
+          {zones.filter(z => z.is_active).map(zone => (
+            <div key={zone.id} className="flex items-center justify-between px-3 py-2 bg-gray-50 rounded-lg">
+              <span className="text-sm text-gray-700">{zone.colonia}{zone.cp ? ` (CP ${zone.cp})` : ''}</span>
+              <button
+                onClick={() => {
+                  if (!confirm(`¿Eliminar la zona "${zone.colonia}"?`)) return
+                  startTransition(async () => {
+                    const result = await removeDeliveryZone(zone.id)
+                    if (result?.error) { setError(result.error); return }
+                    setZones(z => z.filter(z2 => z2.id !== zone.id))
+                  })
+                }}
+                className="text-xs text-red-500 hover:text-red-700"
+              >
+                Eliminar
+              </button>
+            </div>
+          ))}
+        </div>
+      </div>
+      )}
+    </div>
+  )
+}

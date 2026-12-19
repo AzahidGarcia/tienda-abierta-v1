@@ -1,0 +1,52 @@
+'use server'
+
+import { createClient } from '@/lib/supabase/server'
+import { revalidatePath } from 'next/cache'
+
+export async function updateProfile(fd: FormData) {
+  const supabase = await createClient()
+  const { data: { user } } = await supabase.auth.getUser()
+  if (!user) return { error: 'No autenticado.' }
+
+  const full_name = String(fd.get('full_name') ?? '').trim().slice(0, 120)
+  const phone     = String(fd.get('phone') ?? '').trim().slice(0, 20)
+
+  if (full_name.length < 2) return { error: 'El nombre debe tener al menos 2 caracteres.' }
+
+  const { error } = await supabase
+    .from('customers')
+    .upsert({ id: user.id, email: user.email ?? '', full_name, phone })
+
+  if (error) {
+    console.error('[account] error actualizando perfil', error)
+    return { error: 'Error al actualizar. Intenta de nuevo.' }
+  }
+
+  revalidatePath('/account')
+  revalidatePath('/account/profile')
+  return { success: true }
+}
+
+// El cliente cancela SU pedido mientras siga pendiente.
+// cancel_my_order (migraciones 003/004) usa auth.uid() y llama al comando
+// único cambiar_estado_pedido(), así que no es posible cancelar pedidos
+// ajenos ni cambiar otra cosa que el status.
+export async function cancelMyOrder(orderId: string) {
+  const supabase = await createClient()
+  const { data: { user } } = await supabase.auth.getUser()
+  if (!user) return { error: 'No autenticado.' }
+
+  if (!/^[0-9a-f-]{36}$/i.test(orderId)) return { error: 'Pedido inválido.' }
+
+  const { data: cancelled, error } = await supabase.rpc('cancel_my_order', { p_order_id: orderId })
+  if (error) {
+    console.error('[account] error cancelando pedido', error)
+    return { error: 'No se pudo cancelar el pedido. Intenta de nuevo.' }
+  }
+  if (!cancelled) return { error: 'Este pedido ya no se puede cancelar.' }
+
+  revalidatePath('/account')
+  revalidatePath('/account/orders')
+  revalidatePath(`/account/orders/${orderId}`)
+  return { success: true }
+}

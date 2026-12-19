@@ -1,0 +1,85 @@
+# ============================================================
+# Render Blueprint: despliega la tienda y el panel como dos servicios web.
+# Botón "Deploy to Render" del README: https://render.com/deploy?repo=<tu-repo>
+#
+# Spec: https://render.com/docs/blueprint-spec
+# Plan gratuito (consultado el 2026-12-18, https://render.com/docs/free):
+#   se duerme tras 15 min sin visitas y tarda cerca de 1 min en despertar;
+#   Render dice que no se use para aplicaciones en producción.
+#
+# Las variables con `sync: false` las pide Render al crear el Blueprint
+# (no se guardan en este archivo). Qué poner en cada una: .env.example de cada app.
+# Las variables NEXT_PUBLIC_* se copian al compilar: si cambias una, vuelve a desplegar.
+# ============================================================
+services:
+  # Tienda pública
+  - type: web
+    name: tienda
+    runtime: node
+    plan: free
+    buildCommand: npm ci && npm run build -w storefront
+    startCommand: npm run start -w storefront
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      # Obligatorio
+      - key: NEXT_PUBLIC_SUPABASE_URL
+        sync: false
+      - key: NEXT_PUBLIC_SUPABASE_ANON_KEY
+        sync: false
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        sync: false
+      # Marca y nicho
+      - key: NEXT_PUBLIC_NICHO
+        value: generico
+      - key: NEXT_PUBLIC_NOMBRE_NEGOCIO
+        sync: false
+      - key: NEXT_PUBLIC_CORREO_CONTACTO
+        sync: false
+      # Entrega (vacío = la sugerida por el nicho)
+      - key: NEXT_PUBLIC_ENTREGA
+        sync: false
+      # Pago en línea (apagado por defecto)
+      - key: PAGOS_EN_LINEA
+        value: desactivado
+      - key: NEXT_PUBLIC_SITE_URL
+        sync: false
+      - key: STRIPE_SECRET_KEY
+        sync: false
+      - key: STRIPE_WEBHOOK_SECRET
+        sync: false
+      - key: MERCADOPAGO_ACCESS_TOKEN
+        sync: false
+      - key: MERCADOPAGO_WEBHOOK_SECRET
+        sync: false
+
+  # Panel del equipo
+  - type: web
+    name: panel
+    runtime: node
+    plan: free
+    buildCommand: npm ci && npm run build -w backoffice
+    startCommand: npm run start -w backoffice
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      # Obligatorio
+      - key: NEXT_PUBLIC_SUPABASE_URL
+        sync: false
+      - key: NEXT_PUBLIC_SUPABASE_ANON_KEY
+        sync: false
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        sync: false
+      # Primera cuenta de administración desde /instalar (bórrala después)
+      - key: CLAVE_INSTALACION
+        sync: false
+      # Marca y nicho: los mismos valores que en la tienda
+      - key: NEXT_PUBLIC_NICHO
+        value: generico
+      - key: NEXT_PUBLIC_NOMBRE_NEGOCIO
+        sync: false
+      - key: NEXT_PUBLIC_ENTREGA
+        sync: false
+      # URL de la tienda (para revisar el pago en línea desde /instalar)
+      - key: NEXT_PUBLIC_SITE_URL
+        sync: false

@@ -1,0 +1,22 @@
+# Dependabot revisa las dependencias cada semana y abre UN solo PR con
+# todas las actualizaciones menores y de parche juntas (grupo "menores").
+# Las versiones mayores NO se proponen solas: cambian APIs y hay que
+# migrarlas a mano, probando (ver docs/manual-tecnico.md).
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule: { interval: weekly }
+    open-pull-requests-limit: 3
+    groups:
+      menores:
+        update-types: [minor, patch]
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: { interval: monthly }
+    groups:
+      acciones:
+        patterns: ["*"]

@@ -1,0 +1,28 @@
+{
+  "name": "@tienda/shared",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Fuente única de reglas de negocio compartidas por storefront/ y backoffice/. TypeScript plano, sin paso de build: Next.js lo compila con transpilePackages.",
+  "type": "module",
+  "exports": {
+    "./site-config": "./site-config.ts",
+    "./database.types": "./database.types.ts",
+    "./dinero": "./dinero.ts",
+    "./cupones": "./cupones.ts",
+    "./estados-pedido": "./estados-pedido.ts",
+    "./rutas": "./rutas.ts",
+    "./nichos": "./nichos.ts",
+    "./entrega": "./entrega.ts",
+    "./pagos-config": "./pagos-config.ts",
+    "./firmas-pago": "./firmas-pago.ts",
+    "./apariencia": "./apariencia.ts"
+  },
+  "scripts": {
+    "test": "node --test",
+    "type-check": "tsc --noEmit -p ."
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.2",
+    "typescript": "^5.4.5"
+  }
+}
