@@ -19,7 +19,7 @@
     "@tienda/shared": "*",
     "clsx": "^2.1.0",
     "framer-motion": "^11.18.2",
-    "lenis": "^1.3.30",
+    "lenis": "^1.3.31",
     "lucide-react": "^0.577.0",
     "next": "16.5.3",
     "react": "^19.3.1",
