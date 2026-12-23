@@ -4,7 +4,7 @@ import * as React from 'react'
 import { usePathname } from 'next/navigation'
 import { Sparkles, X, Send, Trash2 } from 'lucide-react'
 import { cn } from '@/lib/utils'
-import { LIMITES_ASISTENTE, type MensajeChat } from '@tienda/shared/asistente'
+import { CAPACIDADES_ASISTENTE, LIMITES_ASISTENTE, type MensajeChat } from '@tienda/shared/asistente'
 
 // ============================================================
 // Asistente de IA del panel: botón flotante abajo a la derecha y un panel
@@ -165,7 +165,8 @@ export function Asistente({ activo, local, problema }: AsistenteProps) {
           {local
             ? 'se procesa en el servidor de tu organización.'
             : 'se envía al proveedor de IA que configuró tu organización.'}
-          {' '}El asistente no ve tus pedidos ni tus clientes.
+          {/* La promesa sale de CAPACIDADES_ASISTENTE: si algún día cambia, el aviso cambia con ella */}
+          {!CAPACIDADES_ASISTENTE.leeBaseDeDatos && ' El asistente no ve tus pedidos ni tus clientes.'}
         </p>
       )}
 
