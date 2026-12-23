@@ -15,7 +15,8 @@
     "./entrega": "./entrega.ts",
     "./pagos-config": "./pagos-config.ts",
     "./firmas-pago": "./firmas-pago.ts",
-    "./apariencia": "./apariencia.ts"
+    "./apariencia": "./apariencia.ts",
+    "./asistente": "./asistente.ts"
   },
   "scripts": {
     "test": "node --test",
