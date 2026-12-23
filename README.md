@@ -5,6 +5,12 @@ carrito, checkout con cupones, cuentas de cliente y un panel para pedidos,
 inventario y productos. Se instala sin programar, se adapta a tu tipo de negocio
 y el pago en línea es opcional.
 
+> **En 30 segundos**
+> - **Qué es:** una tienda en línea con su panel de administración (pedidos, inventario, productos, cupones), de código abierto.
+> - **Para quién:** comercios pequeños que venden por WhatsApp o redes y quieren su propia tienda, y quien se la instala.
+> - **Cómo se instala:** pegas un archivo SQL en Supabase y publicas las dos apps con un botón ([sin programar](#sin-programar-emprendedor)).
+> - **Si programas o eres un agente de IA:** empieza por [AGENTS.md](./AGENTS.md) (y [llms.txt](./llms.txt)).
+
 | La tienda que ven tus clientes | El panel donde atiendes los pedidos |
 |---|---|
 | ![Portada de la tienda](./docs/img/escritorio/tienda-inicio.png) | ![Panel de control](./docs/img/escritorio/panel-inicio.png) |
