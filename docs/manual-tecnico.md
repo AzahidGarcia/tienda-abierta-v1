@@ -2,7 +2,7 @@
 
 Para quien instala, despliega o mantiene Tienda Abierta. Trae diagramas de la
 arquitectura y de los flujos, y capturas reales de la instalación guiada. Las
-secciones 4, 5 y 12 a 14 sirven también sin programar; las demás suponen que
+secciones 4, 5, 12 a 14 y 19 sirven también sin programar; las demás suponen que
 sabes usar una terminal y Git, no que conoces este código. El uso diario (tienda
 y panel) está en el [manual de usuario](manual-usuario.md).
 
@@ -26,7 +26,8 @@ y panel) está en el [manual de usuario](manual-usuario.md).
 16. [Glosario técnico](#16-glosario-técnico)
 17. [Apariencia: temas y tokens de diseño](#17-apariencia-temas-y-tokens-de-diseño)
 18. [Cómo pedirle a una IA que te ayude a editarlo o adaptarlo a tu negocio](#18-cómo-pedirle-a-una-ia-que-te-ayude-a-editarlo-o-adaptarlo-a-tu-negocio)
-19. [Requisitos y dispositivos compatibles](#requisitos-y-dispositivos-compatibles-resumen)
+19. [Asistente de IA](#19-asistente-de-ia)
+20. [Requisitos y dispositivos compatibles](#requisitos-y-dispositivos-compatibles-resumen)
 
 ### Ruta rápida: ¿por dónde empiezo?
 
@@ -350,6 +351,12 @@ valor. Resumen:
 | **Opcional** | | | | |
 | `SLACK_WEBHOOK_URL` | ✓ | ✓ | Aviso de pedidos en Slack. Vacío = no se envía | **Sí** |
 | `NEXT_PUBLIC_APP_URL` | | ✓ | URL pública del panel | No |
+| **Asistente de IA** (sección 19, opcional) | | | | |
+| `ASISTENTE_PROVEEDOR` | | ✓ | `desactivado` (por defecto), `openai`, `anthropic`, `gemini` o `demo` | No |
+| `ASISTENTE_MODELO` | | ✓ | Nombre del modelo (obligatorio salvo con `demo`) | No |
+| `ASISTENTE_LLAVE` | | ✓ | Llave del proveedor (obligatoria con `anthropic` y `gemini`; los modelos locales no la usan) | **Sí** |
+| `ASISTENTE_URL` | | ✓ | Dirección base de la API (vacío = la del proveedor; para APIs compatibles y modelos locales) | No |
+| `ASISTENTE_MAX_TOKENS` | | ✓ | Largo máximo de cada respuesta (vacío = 800) | No |
 
 Nunca pongas una llave secreta con prefijo `NEXT_PUBLIC_`: todo lo que lo lleva
 termina en el navegador. Y recuerda: las `NEXT_PUBLIC_*` se copian al compilar,
@@ -471,7 +478,7 @@ nuevo se agrega en `scripts/mapa/config.json`.
 
 | Qué | Cómo |
 |---|---|
-| Reglas compartidas (dinero, cupones, estados, rutas, nichos, entrega, firmas de pago) | `npm test` |
+| Reglas compartidas (dinero, cupones, estados, rutas, nichos, entrega, firmas de pago, asistente de IA) | `npm test` |
 | Tipos | `npm run type-check` |
 | Lint | `npm run lint` |
 | Permisos (RLS) | `psql "$DB_URL" -f supabase/tests/rls_test.sql` |
@@ -702,7 +709,8 @@ estado y un costo de envío). Para regenerarlas después de cambiar pantallas:
 
 1. Levanta Supabase local, la tienda y el panel como en `e2e/README.md`, con
    `NEXT_PUBLIC_NICHO=alimentos`, `NEXT_PUBLIC_ENTREGA=zonas,recoger,envio`,
-   `PAGOS_EN_LINEA=stripe` (llaves falsas) y una `NEXT_PUBLIC_DIRECCION_TIENDA` de ejemplo.
+   `PAGOS_EN_LINEA=stripe` (llaves falsas), una `NEXT_PUBLIC_DIRECCION_TIENDA` de ejemplo
+   y, en el panel, `ASISTENTE_PROVEEDOR=demo` (la captura del asistente sale en modo demo).
 2. `supabase db reset` (base vacía, sin seed).
 3. `cd e2e && npx playwright test -c playwright.capturas.config.ts --project=instalacion`
 4. Carga los datos: `psql "$DB_URL" -f supabase/seed.sql -f scripts/manuales/datos-demo.sql`
@@ -735,6 +743,8 @@ estado y un costo de envío). Para regenerarlas después de cambiar pantallas:
 | Webhook / aviso | Llamada que hace Stripe o Mercado Pago a la tienda cuando cambia un pago. |
 | `NEXT_PUBLIC_*` | Variables que se copian al código al compilar; cambiarlas exige volver a desplegar. |
 | Token de diseño | Variable CSS con un valor de la marca (`--color-accent`, `--radio`…). Todas las pantallas la usan en vez de un color fijo. |
+| Proveedor de IA | Servicio que responde las preguntas del asistente del panel (OpenAI, Claude, Gemini o un modelo propio). Se elige con `ASISTENTE_PROVEEDOR`. |
+| *Prompt injection* | Texto escrito para que un modelo de IA ignore sus reglas. Ver 19.6. |
 
 ---
 
@@ -873,6 +883,7 @@ flowchart TD
 | Nuevo tipo de negocio (nicho) | `packages/shared/nichos.ts` y la sección [12](#12-nichos-y-personalización-sin-código) | Agregarlo a `NOMBRES_NICHO` |
 | Un campo nuevo en productos o pedidos | El formulario (`backoffice/components/...`), la acción (`backoffice/app/actions/products.ts` u `orders.ts`), `storefront/app/actions/checkout.ts` si aplica, una migración nueva en `supabase/migrations/` y `packages/shared/database.types.ts` | Migración nueva numerada (no editar las viejas), RLS, `npm run sql:instalacion` |
 | Un flujo (checkout, estados, cupones, pagos) | `docs/MAPA.md`, `packages/shared/estados-pedido.ts`, `cupones.ts`, `dinero.ts` o `pagos-config.ts` con sus pruebas | Que la regla viva en `packages/shared` con prueba; el total lo calcula el servidor |
+| Lo que sabe el asistente de IA o un proveedor nuevo | `packages/shared/asistente.ts` con `asistente.test.ts` y la sección [19](#19-asistente-de-ia) | Sin herramientas ni acceso a la base; la guía de cada rol igual que el menú |
 
 > [!WARNING]
 > Nunca pegues `.env`, `SUPABASE_SERVICE_ROLE_KEY`, llaves de Stripe o Mercado Pago,
@@ -939,6 +950,276 @@ de cambiar nada.
 > Trabaja en una rama y abre un pull request: el CI corre todas las revisiones antes
 > de que el cambio llegue a `main`. Si algo falla, pásale a la IA el mensaje de
 > error completo.
+
+---
+
+## 19. Asistente de IA
+
+Chat interno del panel para el equipo: explica cómo usar cada pantalla y ayuda a
+redactar textos (descripciones de producto, avisos, respuestas a clientes). Viene
+**apagado**. Se activa con variables de entorno del panel y funciona con OpenAI,
+cualquier API compatible, Claude (Anthropic), Gemini o un modelo propio.
+
+| Pieza | Archivo |
+|---|---|
+| Reglas: configuración, peticiones por proveedor, guía por rol, defensas | `packages/shared/asistente.ts` (pruebas en `asistente.test.ts`) |
+| API que llama al proveedor | `backoffice/app/api/asistente/route.ts` |
+| Lectura de las variables | `backoffice/lib/asistente.ts` |
+| Límite de uso por persona | `backoffice/lib/limite-uso.ts` |
+| Botón y panel lateral | `backoffice/components/asistente/asistente.tsx` (se monta en `app/(dashboard)/layout.tsx`) |
+| Prueba de punta a punta | `e2e/pruebas/27-asistente.spec.ts` |
+
+### 19.1 Qué hace y qué no
+
+Lo dice `CAPACIDADES_ASISTENTE` en `packages/shared/asistente.ts`, y una prueba
+revisa que siga así:
+
+| Hace | No hace |
+|---|---|
+| Responde con texto | No ejecuta acciones: al modelo no se le declara ninguna herramienta (*tools*, *functions*) |
+| Explica las pantallas que puede usar el rol de la cuenta | No crea, cambia ni borra nada del sistema |
+| Ayuda a redactar textos | No lee la base de datos: no ve pedidos, productos ni clientes reales |
+| Recuerda la conversación mientras la pestaña está abierta | No guarda conversaciones en el servidor ni comparte memoria entre personas |
+
+Al proveedor solo le llega: lo que escribe la persona (los últimos 12 mensajes de
+la conversación), el nombre de la tienda, las palabras del nicho (tipos de
+producto, nombre de la variante, categorías de ejemplo), si la cuenta es de
+administración o de personal, la pantalla en la que está y la guía de las
+pantallas de su rol. Nunca el correo de la persona, la llave ni datos de la base.
+
+Ejemplo de uso (la respuesta real depende del modelo):
+
+```text
+Persona: ¿Cómo cancelo un pedido que ya confirmé?
+Asistente: 1. Abre Pedidos y entra al pedido.
+           2. En "Estado del pedido" elige Cancelado (se puede antes de Entregado).
+           3. Las existencias regresan solas al inventario.
+```
+
+Si alguien pregunta "¿cuántos pedidos tuve hoy?", el asistente responde que no ve
+los datos y le dice en qué pantalla encontrarlos (Panel de control).
+
+### 19.2 Variables
+
+Solo en el **panel**. Ninguna empieza con `NEXT_PUBLIC_`, así que ninguna llega al
+navegador. Están comentadas en `backoffice/.env.example`. Como cualquier variable,
+el hosting la aplica al reiniciar o volver a desplegar el panel.
+
+| Variable | Para qué | Por defecto | ¿Secreta? |
+|---|---|---|---|
+| `ASISTENTE_PROVEEDOR` | `desactivado`, `openai`, `anthropic`, `gemini` o `demo`. Un valor que no se reconoce cuenta como `desactivado` | `desactivado` | No |
+| `ASISTENTE_MODELO` | Nombre del modelo tal como lo pide el proveedor. Obligatorio salvo con `demo` | (vacío) | No |
+| `ASISTENTE_LLAVE` | Llave de la API. Obligatoria con `anthropic` y `gemini`; opcional con `openai` (los modelos locales no la usan) | (vacío) | **Sí** |
+| `ASISTENTE_URL` | Dirección base de la API, sin `/` al final. Debe empezar con `http://` o `https://` | La del proveedor: `https://api.openai.com/v1`, `https://api.anthropic.com/v1` o `https://generativelanguage.googleapis.com/v1beta` | No |
+| `ASISTENTE_MAX_TOKENS` | Largo máximo de cada respuesta, en tokens (entero positivo, tope 8000). Un valor raro se ignora | `800` | No |
+
+Si falta algo, el panel no se cae: el asistente queda apagado y administración ve
+qué falta al abrirlo (por ejemplo, "Falta el nombre del modelo en la variable
+ASISTENTE_MODELO.").
+
+### 19.3 Activarlo con cada proveedor
+
+Los nombres de modelo de los ejemplos son genéricos: revisa los vigentes en la
+documentación de cada proveedor y escríbelo tal cual. Pon siempre tu llave real
+solo en el hosting, nunca en el repositorio.
+
+**OpenAI**
+
+```bash
+ASISTENTE_PROVEEDOR=openai
+ASISTENTE_MODELO=nombre-del-modelo
+ASISTENTE_LLAVE=tu-llave-aqui
+```
+
+**Cualquier API compatible con OpenAI** (OpenRouter, Groq, Together, Mistral,
+DeepSeek…). Se usa `openai` y se cambia `ASISTENTE_URL`:
+
+```bash
+ASISTENTE_PROVEEDOR=openai
+ASISTENTE_URL=https://openrouter.ai/api/v1
+ASISTENTE_MODELO=nombre-del-modelo
+ASISTENTE_LLAVE=tu-llave-aqui
+```
+
+| Proveedor | `ASISTENTE_URL` de ejemplo |
+|---|---|
+| OpenRouter | `https://openrouter.ai/api/v1` |
+| Groq | `https://api.groq.com/openai/v1` |
+| Together | `https://api.together.xyz/v1` |
+| Mistral | `https://api.mistral.ai/v1` |
+| DeepSeek | `https://api.deepseek.com/v1` |
+
+Confirma la URL en la documentación del proveedor. El panel le agrega
+`/chat/completions`. Con la API oficial de OpenAI el tope de tokens se manda como
+`max_completion_tokens`; con las compatibles, como `max_tokens`.
+
+**Anthropic (Claude)**
+
+```bash
+ASISTENTE_PROVEEDOR=anthropic
+ASISTENTE_MODELO=nombre-del-modelo
+ASISTENTE_LLAVE=tu-llave-aqui
+```
+
+**Gemini (Google)**
+
+```bash
+ASISTENTE_PROVEEDOR=gemini
+ASISTENTE_MODELO=nombre-del-modelo     # se acepta también "models/nombre-del-modelo"
+ASISTENTE_LLAVE=tu-llave-aqui
+```
+
+**Modelo propio o local.** Ollama, LM Studio, vLLM y llama.cpp hablan el mismo
+idioma que OpenAI, así que se usa `openai` con su URL y sin llave:
+
+```bash
+# Ollama: primero descarga el modelo en el servidor
+#   ollama pull <modelo>
+ASISTENTE_PROVEEDOR=openai
+ASISTENTE_URL=http://localhost:11434/v1
+ASISTENTE_MODELO=<modelo>
+```
+
+```bash
+# LM Studio: carga un modelo y enciende su servidor local
+ASISTENTE_PROVEEDOR=openai
+ASISTENTE_URL=http://localhost:1234/v1
+ASISTENTE_MODELO=identificador-que-muestra-lm-studio
+```
+
+```bash
+# vLLM (vllm serve <modelo>, puerto 8000) o llama.cpp (llama-server, puerto 8080)
+ASISTENTE_PROVEEDOR=openai
+ASISTENTE_URL=http://localhost:8000/v1      # llama.cpp: http://localhost:8080/v1
+ASISTENTE_MODELO=<modelo>
+# ASISTENTE_LLAVE=tu-llave-aqui             # solo si arrancaste el servidor con una llave
+```
+
+> [!IMPORTANT]
+> "Local" quiere decir **el servidor donde corre el panel**, no tu computadora. Si
+> el panel está en un hosting en la nube (Vercel, Render…), `localhost` es ese
+> hosting y ahí no hay ningún Ollama: la URL tiene que ser alcanzable desde el
+> hosting. Si el panel y el modelo corren en el mismo servidor o en la misma red
+> de Docker, usa `localhost` o el nombre del servicio (`http://ollama:11434/v1`).
+> Ollama no pide llave: si lo expones a internet, ponlo detrás de algo que sí la
+> pida y escríbela en `ASISTENTE_LLAVE` (se manda como `Authorization: Bearer`).
+
+Con un modelo en `localhost`, una red interna (10.x, 172.16 a 31.x, 192.168.x),
+un nombre sin punto o `.local`, el aviso del panel dice que lo escrito "se procesa
+en el servidor de tu organización" (`esProveedorLocal`). Con un proveedor en la
+nube dice que "se envía al proveedor de IA que configuró tu organización".
+
+### 19.4 Modo demo y modo desactivado
+
+| Modo | Cómo | Qué pasa |
+|---|---|---|
+| `desactivado` | `ASISTENTE_PROVEEDOR` vacío, `desactivado` o un valor que no se reconoce. También si falta el modelo o la llave | El personal no ve el botón. Administración sí lo ve, con lo que falta y cómo activarlo. `/api/asistente` responde 503 |
+| `demo` | `ASISTENTE_PROVEEDOR=demo` (sin modelo ni llave) | Responde un texto fijo que repite la pregunta, sin red ni modelo. Sirve para probar la pantalla, para CI (`.github/workflows/ci.yml`) y para las capturas de los manuales. Las defensas de la API aplican igual |
+
+Respuesta del modo demo:
+
+```text
+Respuesta de prueba (modo demo): el asistente está funcionando, pero no se consultó
+ningún modelo de IA. Tu pregunta fue: «¿Qué significa Pendiente?». Para respuestas
+reales, configura un proveedor en ASISTENTE_PROVEEDOR.
+```
+
+### 19.5 El recorrido de una pregunta
+
+```mermaid
+flowchart TD
+  N["Navegador: panel del asistente"] -->|"POST /api/asistente"| O{"¿Origin del panel?"}
+  O -- No --> X1["403"]
+  O -- Sí --> S{"¿Sesión activa del equipo?"}
+  S -- No --> X2["401 o 403"]
+  S -- Sí --> C{"¿Configurado?"}
+  C -- No --> X3["503"]
+  C -- Sí --> V{"¿JSON, hasta 64 KB, mensajes válidos y dentro del límite por minuto?"}
+  V -- No --> X4["415, 413, 400 o 429"]
+  V -- Sí --> M{"¿Modo demo?"}
+  M -- Sí --> DM["Texto fijo, sin red"]
+  M -- No --> I["Instrucciones con la guía del rol de la sesión"]
+  I --> P["Proveedor de IA, hasta 30 s"]
+  P --> T["Solo se toma el texto"]
+  T --> R["Respuesta JSON con no-store"]
+  DM --> R
+  R --> N
+```
+
+### 19.6 Seguridad y privacidad
+
+La defensa principal es que **no hay nada que sacar**: el asistente no tiene
+herramientas, no lee la base y la llave nunca entra en lo que ve el modelo. Aunque
+alguien "convenciera" al modelo, no puede hacer ni ver más de lo que ya ve la
+persona. Las demás capas, cada una con su prueba (`npm test` corre
+`packages/shared/asistente.test.ts`; la e2e es `e2e/pruebas/27-asistente.spec.ts`):
+
+| Defensa | Cómo funciona | Prueba |
+|---|---|---|
+| Permisos por rol en el servidor | Hace falta sesión activa del equipo (`leerSesionStaff`): sin sesión 401, cuenta que no es del equipo 403. El rol sale de la sesión (`rolDelPanel`), nunca del navegador; un valor desconocido cuenta como `staff`. Al personal no se le manda la guía de Apariencia ni Configuración, y si pide una ruta de administración recibe la del Panel de control | "un rol desconocido se trata como staff", "el personal (staff) no recibe Apariencia ni Configuración", "si el personal manda una ruta de administración…", "solo administración: /apariencia y /settings…"; e2e "sin sesión la API del asistente responde 401" y "mandar proveedor, url o rol en el cuerpo no cambia nada" |
+| Sin herramientas ni acciones | Ninguna petición lleva `tools`, `functions`, `tool_choice` ni sus equivalentes de Claude y Gemini. Si el proveedor pidiera usar una herramienta, `leerRespuesta` la ignora y solo toma texto | "capacidades: solo responde texto…", "ninguna petición declara herramientas…", "si el proveedor pide usar una herramienta, se ignora" |
+| *Prompt injection* | Del cuerpo solo se leen `mensajes` y `ruta`; cada mensaje solo puede ser de `usuario` o `asistente` (nadie cuela un mensaje de sistema). La ruta del navegador no entra en las instrucciones (se escribe la de la guía). Las instrucciones traen reglas de seguridad (`REGLAS_SEGURIDAD`) como capa extra | "validarMensajes ignora campos extra del cuerpo…", "los mensajes solo pueden ser de usuario o asistente…", "la ruta que manda el navegador no entra en las instrucciones", "las instrucciones traen la sección de Seguridad" |
+| CSRF por `Origin` | Si el navegador manda `Origin`, su host debe ser el del panel (`Host` o `X-Forwarded-Host`); si no, 403 | "CSRF: un Origin de otro sitio se rechaza…"; e2e "la API rechaza lo que no es JSON (415), cuerpos enormes (413) y otros sitios (403)" |
+| 415 | Solo `Content-Type: application/json` | "solo se acepta Content-Type: application/json"; la misma e2e |
+| 413 | Cuerpo de más de 64 KB, contando los bytes reales aunque `Content-Length` mienta | "cuerpo: se lee si cabe; null si pasa de 64 KB…"; la misma e2e |
+| 400 | JSON roto, sin mensajes, más de 20 mensajes, mensajes vacíos o de más de 2000 caracteres, o el último no es de la persona | "rechaza cuerpos y mensajes inválidos", "máximo 20 mensajes"; e2e "la API rechaza mensajes inválidos" |
+| 429 | Más de 20 mensajes por minuto por persona (cuenta por `user_id`; una persona no afecta a otra) | "el límite de uso cuenta por persona y se reinicia con la ventana" |
+| `no-store` | Toda respuesta lleva `Cache-Control: no-store` y `X-Content-Type-Options: nosniff` | e2e de 415/413/403 y "mandar proveedor, url o rol…" |
+| XSS | Los mensajes se pintan como texto con React; nada se convierte en HTML (ni Markdown) | e2e "XSS: el código que se escribe se muestra como texto y no se ejecuta" |
+| SSRF | Proveedor, URL y modelo salen solo de las variables del servidor; un campo `url` en el cuerpo se ignora | "SSRF: un campo url en el cuerpo no cambia a dónde se llama"; e2e "mandar proveedor, url o rol…" |
+| Llaves fuera de registros | La llave solo va en encabezados (nunca en la URL, el cuerpo ni las instrucciones). En la consola se anota el código y hasta 500 caracteres del error del proveedor sin la llave (`detalleParaConsola`); si falla la red, solo el host. Nunca los mensajes | "la llave nunca va en la URL", "la llave solo va en los encabezados…", "detalleParaConsola quita la llave y recorta…" |
+
+Otros topes: al proveedor van solo los últimos 12 mensajes, cada respuesta tiene
+el tope de `ASISTENTE_MAX_TOKENS` y la espera máxima es de 30 s (después, 504).
+
+> [!NOTE]
+> El límite de 20 mensajes por minuto se cuenta **en la memoria de cada proceso**
+> (`backoffice/lib/limite-uso.ts`). En un hosting serverless cada instancia lleva
+> su propia cuenta, así que el límite real puede ser algo mayor. Para un panel
+> interno basta; si necesitas un límite exacto, guarda la cuenta en Redis o en la base.
+
+Privacidad: el panel le pide al equipo no escribir datos personales de clientes, y
+las instrucciones le piden al modelo no repetirlos. Con un proveedor en la nube, lo
+que se escribe sale a ese proveedor y se rige por sus condiciones; si eso no
+conviene, usa un modelo propio.
+
+### 19.7 Si algo no cuadra
+
+| Lo que ves | Qué revisar |
+|---|---|
+| El personal no ve el botón **Asistente** | Está desactivado. Entra con una cuenta de administración y abre el botón: dice qué falta |
+| "El asistente no pudo responder. Revisa la configuración del proveedor." (502) | La consola del panel muestra `[asistente] <proveedor> respondió <código>: …`. Un 401 o 403 suele ser la llave; un 404, el nombre del modelo o la URL |
+| La respuesta tarda y sale el mismo error (504) | El proveedor no respondió en 30 s: modelo local muy lento o URL que no se alcanza desde el hosting |
+| "Enviaste muchos mensajes seguidos. Espera un minuto." (429) | El límite por persona; se libera solo |
+
+### 19.8 Cambiar lo que sabe el asistente y agregar un proveedor
+
+**El texto de la guía.** Todo lo que el modelo "sabe" del panel está en
+`packages/shared/asistente.ts`:
+
+- `GUIA_PANEL`: una entrada por pantalla (`ruta`, `titulo`, `ayuda`). Si agregas o
+  cambias una pantalla, actualiza su texto aquí. Marca `soloAdmin: true` en las
+  mismas secciones que el menú marca como solo administración
+  (`components/layout/sidebar.tsx` y `requireAdmin()`) y actualiza la prueba
+  "solo administración: /apariencia y /settings…".
+- `instruccionesSistema()`: presentación, tipo de negocio y reglas generales.
+- `REGLAS_SEGURIDAD`: no las quites; una prueba revisa que sigan en las instrucciones.
+- Las preguntas de ejemplo de la conversación vacía están en `SUGERENCIAS`, en
+  `backoffice/components/asistente/asistente.tsx`.
+
+Después corre `npm test` y `npm run mapa:check`.
+
+**Otro proveedor.** Si habla el formato de OpenAI (Chat Completions), no hay que
+programar: usa `openai` con su `ASISTENTE_URL`. Si no:
+
+1. Súmalo a `PROVEEDORES_ASISTENTE` y su dirección a `URL_POR_DEFECTO`.
+2. En `leerConfigAsistente`, decide si exige llave.
+3. Agrega su rama en `armarPeticion` (sin herramientas, llave solo en encabezados)
+   y en `leerRespuesta` (solo texto).
+4. En `asistente.test.ts`, prueba la forma de su petición y su lectura, y súmalo a
+   `configs` para que lo cubran las pruebas de herramientas y de llaves.
+5. Documéntalo en `backoffice/.env.example` y en esta sección.
+6. `npm test`, `npm run type-check` y `npm run mapa:check` (si falla, `npm run mapa`).
 
 ---
 
