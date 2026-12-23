@@ -103,7 +103,8 @@ jobs:
           npm ci
           npm run build
           nohup npm start -w storefront -- -H 127.0.0.1 -p 3000 > /tmp/tienda.log 2>&1 &
-          nohup npm start -w backoffice -- -H 127.0.0.1 -p 3001 > /tmp/panel.log 2>&1 &
+          # Asistente de IA en modo demo: responde sin llamar a ningún modelo (e2e/pruebas/27-asistente.spec.ts)
+          ASISTENTE_PROVEEDOR=demo nohup npm start -w backoffice -- -H 127.0.0.1 -p 3001 > /tmp/panel.log 2>&1 &
           for i in $(seq 1 60); do curl -fs http://127.0.0.1:3000/ > /dev/null && curl -fs http://127.0.0.1:3001/login > /dev/null && break; sleep 2; done
           curl -fs http://127.0.0.1:3000/ > /dev/null
           curl -fs http://127.0.0.1:3001/login > /dev/null
