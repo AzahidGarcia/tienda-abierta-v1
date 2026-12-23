@@ -199,6 +199,24 @@ test('panel: pantallas del equipo', async ({ page }, info) => {
   await foto(page, info, 'panel-instalar-revision', { completa: true })
 })
 
+// El asistente de IA abierto con una pregunta y su respuesta. El panel de
+// capturas corre con ASISTENTE_PROVEEDOR=demo: la respuesta es el texto fijo
+// del modo de prueba y no se llama a ningún modelo. Corre en escritorio y celular.
+test('panel: asistente de IA', async ({ page }, info) => {
+  await entrarAlPanel(page, 'admin@example.org', CLAVE_SEED)
+  await page.goto(`${PANEL}/orders`)
+  // Esperar a que React tome el botón; si no, el clic no abre el panel
+  await page.waitForLoadState('networkidle')
+
+  await page.getByRole('button', { name: 'Asistente', exact: true }).click()
+  const panel = page.getByTestId('asistente-panel')
+  await expect(panel).toBeVisible()
+  await panel.getByLabel('Escribe tu pregunta').fill('¿Cómo marco un pedido como entregado?')
+  await panel.getByRole('button', { name: 'Enviar' }).click()
+  await expect(panel.getByText(/Respuesta de prueba \(modo demo\)/)).toBeVisible()
+  await foto(page, info, 'asistente')
+})
+
 // El editor de apariencia y la tienda con otros temas. Guarda temas de ejemplo
 // y al final regresa al tema por defecto (borra la llave "apariencia").
 test('panel: editor de apariencia y temas', async ({ page }, info) => {

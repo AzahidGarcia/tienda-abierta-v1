@@ -1,0 +1,34 @@
+# Tienda Abierta
+
+> Tienda en línea y panel de administración de código abierto (Next.js 16 + Supabase) para comercios pequeños, adaptable por tipo de negocio y con pago en línea opcional.
+
+Monorepo con dos apps: `storefront/` (tienda pública, puerto 3000) y `backoffice/` (panel del equipo, puerto 3001). Las reglas de negocio viven una sola vez en `packages/shared/` y tienen pruebas con `node --test`; los permisos los pone RLS de Supabase y los cambios de estado de pedido pasan por la función SQL `cambiar_estado_pedido()`. Código y documentación en español. Para trabajar en el código, empieza por AGENTS.md.
+
+## Docs
+
+- [AGENTS.md](./AGENTS.md): guía corta para programadores y agentes de IA (carpetas, comandos, convenciones, qué no hacer)
+- [README.md](./README.md): qué es, funciones, instalación sin programar y para programadores
+- [docs/MAPA.md](./docs/MAPA.md): mapa generado de quién llama a cada función central, funciones SQL y políticas
+- [docs/DECISIONES.md](./docs/DECISIONES.md): decisiones por defecto y por qué
+- [docs/manual-tecnico.md](./docs/manual-tecnico.md): arquitectura, variables de entorno, instalación, pago en línea, pruebas y asistente de IA (sección 19: proveedores, variables ASISTENTE_* y defensas)
+- [docs/manual-usuario.md](./docs/manual-usuario.md): cada pantalla de la tienda y del panel, roles y permisos
+- [SECURITY.md](./SECURITY.md): cómo reportar fallas de seguridad
+
+## Código clave
+
+- [packages/shared/estados-pedido.ts](./packages/shared/estados-pedido.ts): estados del pedido y transiciones que ofrece el panel
+- [packages/shared/nichos.ts](./packages/shared/nichos.ts): presets por tipo de negocio (categorías, variantes, campos)
+- [packages/shared/site-config.ts](./packages/shared/site-config.ts): marca, textos y entrega activa leídos de variables
+- [packages/shared/cupones.ts](./packages/shared/cupones.ts): vigencia, usos y descuento de cupones
+- [packages/shared/asistente.ts](./packages/shared/asistente.ts): asistente de IA interno (proveedores, contexto por rol y defensas)
+- [storefront/app/actions/checkout.ts](./storefront/app/actions/checkout.ts): checkout en el servidor (recalcula precios, stock y envío)
+- [backoffice/lib/auth.ts](./backoffice/lib/auth.ts): control de acceso del panel (requireStaff, requireAdmin)
+- [supabase/migrations/](./supabase/migrations/): esquema, RLS y funciones SQL numeradas
+
+## Opcional
+
+- [docs/OPERACION.md](./docs/OPERACION.md): respaldos, monitoreo y recuperación
+- [e2e/README.md](./e2e/README.md): pruebas de punta a punta con Playwright
+- [packages/shared/apariencia.ts](./packages/shared/apariencia.ts): temas y tokens de diseño
+- [storefront/lib/pagos-en-linea/](./storefront/lib/pagos-en-linea/): adaptadores de Stripe y Mercado Pago
+- [scripts/mapa/mapa.mjs](./scripts/mapa/mapa.mjs): generador del mapa y de `npm run impacto`

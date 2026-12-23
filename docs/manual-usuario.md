@@ -24,7 +24,7 @@ computadora y en celular.
 6. [Equipo: entrar al panel](#6-equipo-entrar-al-panel)
 7. [Equipo: atender pedidos](#7-equipo-atender-pedidos)
 8. [Equipo: productos, inventario y cupones](#8-equipo-productos-inventario-y-cupones)
-9. [Equipo: clientes, contenido, apariencia y configuración](#9-equipo-clientes-contenido-apariencia-y-configuración)
+9. [Equipo: clientes, contenido, apariencia y configuración](#9-equipo-clientes-contenido-apariencia-y-configuración) (incluye el [Asistente de IA](#asistente-de-ia))
 10. [Adaptar a tu negocio: ejemplos por tipo](#10-adaptar-a-tu-negocio-ejemplos-por-tipo) (incluye [cómo pedirle ayuda a una IA](#cómo-pedirle-a-una-ia-que-te-ayude-a-editarlo-o-adaptarlo-a-tu-negocio))
 11. [Recorridos completos (ejemplos de uso)](#11-recorridos-completos-ejemplos-de-uso)
 12. [Dueño de la tienda: instalar y personalizar sin código](#12-dueño-de-la-tienda-instalar-y-personalizar-sin-código)
@@ -129,6 +129,7 @@ flowchart LR
 | Editar textos de la portada | | | ✓ | ✓ |
 | Apariencia: colores, fuentes y portada | | | | ✓ |
 | Configuración: zonas, envío y ajustes | | | | ✓ |
+| Usar el asistente de IA (si está activado) | | | ✓ | ✓ |
 | Marcar un pedido como **Pagado** | | | | |
 
 > [!IMPORTANT]
@@ -570,6 +571,78 @@ flowchart LR
 | Descuento para suscriptores | Reservado para cuando se activen las suscripciones. |
 | **Zonas de entrega** | Colonias o zonas a las que entregas a domicilio. Agrega o elimina. Si una zona no está, el checkout no acepta pedidos a domicilio ahí. |
 
+### Asistente de IA
+
+Un chat dentro del panel que te explica cómo usar cada pantalla y te ayuda a
+redactar textos. Solo aparece si quien instaló la tienda lo activó (ver
+[Si no está activado](#si-no-está-activado)).
+
+**Cómo abrirlo**
+
+1. En cualquier pantalla del panel, toca el botón **Asistente** (abajo a la derecha).
+2. Se abre un panel a la derecha; en el celular ocupa toda la pantalla.
+3. Escribe tu pregunta y toca **Enviar**, o toca una de las preguntas de ejemplo.
+   Enter también envía; Shift + Enter hace un salto de línea.
+4. Para cerrarlo, toca la **X** o la tecla Esc. Para empezar de cero, toca el bote
+   de basura (**Borrar conversación**).
+
+| En la computadora | En el celular |
+|---|---|
+| ![Asistente abierto con una pregunta y su respuesta](img/escritorio/asistente.png) | <img src="img/celular/asistente.png" width="200" alt="Asistente en celular"> |
+
+*Capturas en modo de prueba (demo): la respuesta es un texto fijo que repite la
+pregunta. Con un proveedor de IA configurado, el asistente responde de verdad.*
+
+**Qué puedes preguntarle** (ejemplos de la panadería de las capturas):
+
+- "¿Cómo marco un pedido como entregado?"
+- "Un cliente quiere cancelar su pedido, ¿qué pasa con el inventario?"
+- "Llegaron 30 conchas, ¿cómo las sumo al inventario?"
+- "¿Cómo hago un cupón de 10 % para clientes nuevos que venza a fin de mes?"
+- "Escribe la descripción de un pan de muerto de 500 g, en tono cálido y en tres líneas."
+- "Ayúdame a responderle a un cliente que su pedido llega mañana en la tarde."
+
+En otros negocios: "Escribe la descripción de una playera de algodón con tallas
+CH a G" (ropa), "Redacta un aviso de que cerramos el lunes por inventario"
+(cualquiera) o "¿Qué significa Listo para entregar?".
+
+**Qué no hace**
+
+- **No ve tus datos.** No conoce tus pedidos, productos ni clientes. Si le preguntas
+  "¿cuántos pedidos tengo hoy?", te dice en qué pantalla verlo.
+- **No hace cambios.** No confirma pedidos, no cambia precios ni crea cupones: te
+  dice los pasos y tú los haces.
+- **No guarda la conversación.** Se borra al recargar la página o cerrar la pestaña.
+- **Puede equivocarse.** Revisa lo que te diga, sobre todo si tiene que ver con
+  dinero o inventario.
+
+> [!WARNING]
+> No escribas datos personales de clientes (nombre completo, teléfono, dirección,
+> correo). No hacen falta: escribe "el cliente" o "la clienta". El aviso arriba del
+> chat te dice a dónde va lo que escribes: al proveedor de IA que eligió tu
+> organización, o a su propio servidor si usa un modelo propio.
+
+**Qué ve cada rol**
+
+| | Personal | Administración |
+|---|:-:|:-:|
+| Botón **Asistente** cuando está activado | ✓ | ✓ |
+| Ayuda con pedidos, productos, inventario, clientes, cupones y contenido | ✓ | ✓ |
+| Ayuda con **Apariencia** y **Configuración** | | ✓ |
+| Botón **Asistente** cuando falta activarlo, con lo que falta | | ✓ |
+
+Si alguien del personal pregunta por Apariencia o Configuración, el asistente
+responde que esa sección no está disponible para su cuenta y que lo pida a
+administración.
+
+#### Si no está activado
+
+El personal no ve el botón. Administración sí lo ve: al abrirlo dice "El
+asistente aún no está activado" y qué falta. Para activarlo, quien instaló la
+tienda agrega unas variables en el hosting del panel; los pasos, con OpenAI,
+Claude, Gemini o un modelo propio, están en el
+[manual técnico, sección 19](manual-tecnico.md#19-asistente-de-ia).
+
 ---
 
 ## 10. Adaptar a tu negocio: ejemplos por tipo
@@ -828,6 +901,8 @@ En el panel, las tablas anchas (pedidos, inventario) se deslizan de lado con el 
 | Pagué en línea y el pedido dice "Pendiente" | El **estado del pedido** lo avanza la tienda; el **pago** se ve en el detalle | En el detalle, el pago debe decir **Pagado**. Si después de unos minutos sigue pendiente, la tienda revisa el aviso del proveedor (manual técnico, 14.5). |
 | No deja confirmar un pedido | No alcanza el inventario | Ajusta existencias y vuelve a confirmar. |
 | El envío sale "gratis" | No hay costo de envío configurado | **Configuración → Costo del envío a todo el país**. |
+| No veo el botón **Asistente** | No está activado (mientras falta configurarlo, solo administración lo ve) | Administración lo abre para ver qué falta (manual técnico, sección 19). |
+| El asistente dice que no pudo responder | Falla la conexión con el proveedor de IA o su configuración | Intenta en un momento. Si sigue, avisa a administración. |
 | Cambié una variable y no se ve | Falta volver a desplegar | *Redeploy* en tu hosting, en la tienda y en el panel. |
 
 ---
@@ -850,6 +925,10 @@ hacer otro. Después, escríbele a la tienda.
 
 **Equipo: ¿puedo borrar un pedido?** No. Se cancela, para que quede el historial y
 el inventario regrese.
+
+**Equipo: ¿el asistente ve mis pedidos o mis clientes?** No. Solo sabe cómo se
+usa el panel y lo que tú le escribes; no puede hacer cambios
+([Asistente de IA](#asistente-de-ia)).
 
 **Equipo: ¿cómo doy de alta a alguien más?** Administración lo hace como dice el
 manual técnico (4.2), con rol `staff` o `admin`.
@@ -893,4 +972,5 @@ dominio y la comisión del proveedor de pago en línea. Detalle en el README.
 | Tipo de negocio (nicho) | La configuración que adapta palabras, categorías y campos a tu giro. |
 | Variable de entorno | Un ajuste que se escribe en el hosting (Vercel, Render) y que cambia la tienda sin tocar código. |
 | Redeploy | Volver a publicar la tienda para que tome los cambios de variables. |
+| Asistente de IA | El chat del panel que explica cómo usar cada pantalla y ayuda a redactar textos. |
 | `/instalar` | La página del panel que revisa la instalación y crea la primera cuenta. |

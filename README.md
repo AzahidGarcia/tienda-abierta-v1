@@ -5,6 +5,12 @@ carrito, checkout con cupones, cuentas de cliente y un panel para pedidos,
 inventario y productos. Se instala sin programar, se adapta a tu tipo de negocio
 y el pago en línea es opcional.
 
+> **En 30 segundos**
+> - **Qué es:** una tienda en línea con su panel de administración (pedidos, inventario, productos, cupones), de código abierto.
+> - **Para quién:** comercios pequeños que venden por WhatsApp o redes y quieren su propia tienda, y quien se la instala.
+> - **Cómo se instala:** pegas un archivo SQL en Supabase y publicas las dos apps con un botón ([sin programar](#sin-programar-emprendedor)).
+> - **Si programas o eres un agente de IA:** empieza por [AGENTS.md](./AGENTS.md) (y [llms.txt](./llms.txt)).
+
 | La tienda que ven tus clientes | El panel donde atiendes los pedidos |
 |---|---|
 | ![Portada de la tienda](./docs/img/escritorio/tienda-inicio.png) | ![Panel de control](./docs/img/escritorio/panel-inicio.png) |
@@ -14,7 +20,7 @@ y el pago en línea es opcional.
 > de ejemplo con nombres inventados.
 
 **Índice:** [Para quién es](#para-quién-es) · [Qué incluye](#qué-incluye-funciones) ·
-[Galería](#galería) · [Apariencia](#tu-propia-apariencia) · [Con ayuda de una IA](#adaptarla-con-ayuda-de-una-ia) ·
+[Galería](#galería) · [Apariencia](#tu-propia-apariencia) · [Asistente de IA](#asistente-de-ia-opcional) · [Con ayuda de una IA](#adaptarla-con-ayuda-de-una-ia) ·
 [Cómo funciona](#cómo-funciona-en-un-minuto) ·
 [Instalar sin programar](#sin-programar-emprendedor) · [Para programadores](#para-programadores) ·
 [Requisitos](#requisitos-y-dispositivos-compatibles) · [Manuales](#manuales) · [Licencia](#licencia)
@@ -55,6 +61,7 @@ y el pago en línea es opcional.
 | Cuenta opcional: historial, detalle y cancelar un pedido pendiente | Cupones, clientes, textos de la portada y zonas de entrega |
 | Aviso de privacidad con tus datos | `/instalar`: revisa la instalación y crea la primera cuenta |
 | Tu propia apariencia: colores, fuentes y portada | Editor de apariencia con vista previa y 5 temas |
+| | Asistente de IA opcional: explica el panel y ayuda a redactar (OpenAI, Claude, Gemini o un modelo propio) |
 
 Funciona en celular, tableta y computadora con cualquier sistema operativo y un
 navegador actual ([requisitos](#requisitos-y-dispositivos-compatibles)). Está
@@ -109,6 +116,20 @@ colores mal escritos. Solo administración puede guardar cambios.
 
 ---
 
+## Asistente de IA (opcional)
+
+Un chat dentro del panel que le explica al equipo cómo usar cada pantalla y le
+ayuda a redactar descripciones, avisos y respuestas. Viene apagado y se activa con
+variables del panel: OpenAI o cualquier API compatible, Claude, Gemini o un modelo
+propio (Ollama, LM Studio). Solo responde con texto: no lee la base de datos, no
+hace cambios y solo conoce las pantallas que el rol de cada cuenta puede usar.
+
+![Asistente de IA en el panel (modo de prueba)](./docs/img/escritorio/asistente.png)
+
+Variables, proveedores y defensas: [manual técnico, sección 19](./docs/manual-tecnico.md#19-asistente-de-ia).
+
+---
+
 ## Adaptarla con ayuda de una IA
 
 Cualquier asistente de IA (ChatGPT, Claude, Gemini, Copilot u otro) puede ayudarte
@@ -149,7 +170,7 @@ flowchart LR
 | Manual | Para quién | Qué trae |
 |---|---|---|
 | [Manual de usuario](./docs/manual-usuario.md) | Clientes, equipo y dueño | Cada pantalla con capturas, diagramas de flujo, roles y permisos, ejemplos por tipo de negocio, solución de problemas, preguntas frecuentes y glosario. |
-| [Manual técnico](./docs/manual-tecnico.md) | Quien instala o mantiene | Arquitectura en diagramas, instalación con capturas, variables, correo, respaldos, pago en línea, pruebas y glosario técnico. |
+| [Manual técnico](./docs/manual-tecnico.md) | Quien instala o mantiene | Arquitectura en diagramas, instalación con capturas, variables, correo, respaldos, pago en línea, asistente de IA, pruebas y glosario técnico. |
 | [Decisiones por defecto](./docs/DECISIONES.md) | Quien la adapta | Por qué viene configurada así. |
 | [Operación](./docs/OPERACION.md) | Quien la mantiene | Respaldos, monitoreo y recuperación. |
 
@@ -273,7 +294,7 @@ navegador y se puede agregar un acceso directo a la pantalla de inicio.
 | Carpeta | Qué es |
 |---|---|
 | `storefront/` | Next.js 16: tienda pública, carrito, checkout y cuenta del cliente (puerto 3000). |
-| `backoffice/` | Next.js 16: panel del equipo: pedidos, inventario, productos, cupones, ajustes y `/instalar` (puerto 3001). |
+| `backoffice/` | Next.js 16: panel del equipo: pedidos, inventario, productos, cupones, ajustes, asistente de IA y `/instalar` (puerto 3001). |
 | `packages/shared/` | Reglas de negocio compartidas por las dos apps (ver *Estructura*). |
 | `supabase/migrations/` | Esquema, RLS, funciones y buckets compartidos por las dos apps. |
 | `supabase/instalacion-completa.sql` | Todas las migraciones en un archivo (generado) para instalar sin CLI. |
