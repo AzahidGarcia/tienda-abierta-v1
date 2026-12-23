@@ -126,20 +126,29 @@
 
 | Función | Usos | Quién la llama (archivo → función) |
 | --- | ---: | --- |
+| `CAPACIDADES_ASISTENTE` | 1 | `backoffice/components/asistente/asistente.tsx` → Asistente [Componente] |
+| `rolDelPanel` | 2 | `backoffice/app/api/asistente/route.ts` → (nivel de módulo) [API]<br>`backoffice/app/api/asistente/route.ts` → POST [API] |
 | `PROVEEDORES_ASISTENTE` | 2 | `packages/shared/asistente.ts` → (nivel de módulo) [Módulo]<br>`packages/shared/asistente.ts` → leerConfigAsistente [Módulo] |
 | `URL_POR_DEFECTO` | 1 | `packages/shared/asistente.ts` → leerConfigAsistente [Módulo] |
 | `MAX_TOKENS_POR_DEFECTO` | 1 | `packages/shared/asistente.ts` → leerConfigAsistente [Módulo] |
 | `leerConfigAsistente` | 1 | `backoffice/lib/asistente.ts` → configAsistente [Módulo] |
 | `esProveedorLocal` | 1 | `backoffice/app/(dashboard)/layout.tsx` → DashboardLayout [Infra] |
-| `LIMITES_ASISTENTE` | 13 | `backoffice/app/api/asistente/route.ts` → (nivel de módulo) [API]<br>`backoffice/app/api/asistente/route.ts` → POST [API]<br>`backoffice/components/asistente/asistente.tsx` → Asistente [Componente]<br>`packages/shared/asistente.ts` → validarMensajes [Módulo]<br>`packages/shared/asistente.ts` → prepararHistorial [Módulo] |
+| `LIMITES_ASISTENTE` | 14 | `backoffice/app/api/asistente/route.ts` → (nivel de módulo) [API]<br>`backoffice/app/api/asistente/route.ts` → POST [API]<br>`backoffice/components/asistente/asistente.tsx` → Asistente [Componente]<br>`backoffice/lib/limite-uso.ts` → permitirUsoAsistente [Módulo]<br>`packages/shared/asistente.ts` → validarMensajes [Módulo]<br>`packages/shared/asistente.ts` → prepararHistorial [Módulo] |
 | `validarMensajes` | 2 | `backoffice/app/api/asistente/route.ts` → (nivel de módulo) [API]<br>`backoffice/app/api/asistente/route.ts` → POST [API] |
 | `prepararHistorial` | 1 | `packages/shared/asistente.ts` → armarPeticion [Módulo] |
 | `armarPeticion` | 2 | `backoffice/app/api/asistente/route.ts` → (nivel de módulo) [API]<br>`backoffice/app/api/asistente/route.ts` → POST [API] |
 | `leerRespuesta` | 2 | `backoffice/app/api/asistente/route.ts` → (nivel de módulo) [API]<br>`backoffice/app/api/asistente/route.ts` → POST [API] |
 | `respuestaDemo` | 2 | `backoffice/app/api/asistente/route.ts` → (nivel de módulo) [API]<br>`backoffice/app/api/asistente/route.ts` → POST [API] |
-| `GUIA_PANEL` | 4 | `packages/shared/asistente.ts` → guiaDeRuta [Módulo]<br>`packages/shared/asistente.ts` → instruccionesSistema [Módulo] |
+| `GUIA_PANEL` | 2 | `packages/shared/asistente.ts` → guiaParaRol [Módulo]<br>`packages/shared/asistente.ts` → guiaDeRuta [Módulo] |
+| `guiaParaRol` | 2 | `packages/shared/asistente.ts` → guiaDeRuta [Módulo]<br>`packages/shared/asistente.ts` → instruccionesSistema [Módulo] |
 | `guiaDeRuta` | 1 | `packages/shared/asistente.ts` → instruccionesSistema [Módulo] |
+| `REGLAS_SEGURIDAD` | 1 | `packages/shared/asistente.ts` → instruccionesSistema [Módulo] |
 | `instruccionesSistema` | 2 | `backoffice/app/api/asistente/route.ts` → (nivel de módulo) [API]<br>`backoffice/app/api/asistente/route.ts` → POST [API] |
+| `detalleParaConsola` | 3 | `backoffice/app/api/asistente/route.ts` → (nivel de módulo) [API]<br>`backoffice/app/api/asistente/route.ts` → POST [API] |
+| `esContenidoJson` | 2 | `backoffice/app/api/asistente/route.ts` → (nivel de módulo) [API]<br>`backoffice/app/api/asistente/route.ts` → POST [API] |
+| `origenPermitido` | 2 | `backoffice/app/api/asistente/route.ts` → (nivel de módulo) [API]<br>`backoffice/app/api/asistente/route.ts` → POST [API] |
+| `leerCuerpoConLimite` | 2 | `backoffice/app/api/asistente/route.ts` → (nivel de módulo) [API]<br>`backoffice/app/api/asistente/route.ts` → POST [API] |
+| `crearLimiteUso` | 1 | `backoffice/lib/limite-uso.ts` → permitirUsoAsistente [Módulo] |
 
 ## Funciones SQL
 
