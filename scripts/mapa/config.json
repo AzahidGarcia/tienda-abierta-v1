@@ -17,6 +17,7 @@
     "packages/shared/pagos-config.ts",
     "packages/shared/firmas-pago.ts",
     "storefront/lib/pagos-en-linea/tipos.ts",
-    "backoffice/lib/instalacion.ts"
+    "backoffice/lib/instalacion.ts",
+    "packages/shared/asistente.ts"
   ]
 }
