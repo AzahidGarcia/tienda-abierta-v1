@@ -103,12 +103,13 @@ export function Asistente({ activo, local, problema }: AsistenteProps) {
     }
   }
 
+  // z-30: queda debajo del menú de celular (z-40) y de los diálogos del panel (z-50)
   if (!abierto) {
     return (
       <button
         type="button"
         onClick={() => setAbierto(true)}
-        className="fixed bottom-4 right-4 z-40 flex items-center gap-2 px-4 py-3 rounded-tema shadow-lg bg-primary text-primary-foreground text-sm font-semibold hover:opacity-90 transition-opacity focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+        className="fixed bottom-4 right-4 z-30 flex items-center gap-2 px-4 py-3 rounded-tema shadow-lg bg-primary text-primary-foreground text-sm font-semibold hover:opacity-90 transition-opacity focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
       >
         <Sparkles size={18} aria-hidden />
         Asistente
