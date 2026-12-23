@@ -209,7 +209,7 @@ export function Asistente({ activo, local, problema }: AsistenteProps) {
           // conviertas Markdown a HTML aquí (lo que responde el modelo podría
           // traer código; e2e/pruebas/27-asistente.spec.ts lo comprueba).
           mensajes.map((m, i) => (
-            <div key={i}className={cn('flex', m.rol === 'usuario' ? 'justify-end' : 'justify-start')}>
+            <div key={i} className={cn('flex', m.rol === 'usuario' ? 'justify-end' : 'justify-start')}>
               <div
                 className={cn(
                   'max-w-[85%] px-3 py-2 rounded-tema text-sm whitespace-pre-wrap break-words',
