@@ -44,7 +44,12 @@ export async function updateSession(request: NextRequest) {
                        request.nextUrl.pathname.startsWith('/auth') ||
                        request.nextUrl.pathname.startsWith('/instalar')
 
+  // Las rutas de API (app/api/*) contestan JSON: redirigir a /login le
+  // devolvería una página HTML a un fetch(). Cada ruta vuelve a verificar.
+  const esApi = request.nextUrl.pathname.startsWith('/api/')
+
   if (!user && !isPublicPath) {
+    if (esApi) return NextResponse.json({ error: 'Inicia sesión en el panel.' }, { status: 401 })
     const url = request.nextUrl.clone()
     url.pathname = '/login'
     return NextResponse.redirect(url)
@@ -61,6 +66,7 @@ export async function updateSession(request: NextRequest) {
 
     if (!staff) {
       await supabase.auth.signOut()
+      if (esApi) return NextResponse.json({ error: 'Tu cuenta no es del equipo.' }, { status: 403 })
       const url = request.nextUrl.clone()
       url.pathname = '/login'
       url.searchParams.set('error', 'unauthorized')
