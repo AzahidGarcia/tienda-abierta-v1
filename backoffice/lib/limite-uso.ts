@@ -1,5 +1,10 @@
+import { crearLimiteUso, LIMITES_ASISTENTE } from '@tienda/shared/asistente'
+
 // ============================================================
-// Límite de uso sencillo, en memoria: "máximo N veces por minuto por llave".
+// Límite de uso del asistente: máximo 20 mensajes por minuto por persona.
+// La regla (y su prueba) vive en packages/shared/asistente.ts → crearLimiteUso;
+// la ruta /api/asistente le pasa el user_id de la sesión como llave, así la
+// cuenta de una persona nunca afecta a otra.
 //
 // Ojo: la memoria es de cada proceso. En un hosting serverless (Vercel y
 // similares) cada instancia lleva su propia cuenta, así que el límite real
@@ -7,23 +12,4 @@
 // límite exacto, guarda la cuenta en Redis o en la base.
 // ============================================================
 
-const cuentas = new Map<string, { veces: number; reinicio: number }>()
-
-/** Devuelve true si todavía se permite; false si ya se pasó del límite. */
-export function permitirUso(llave: string, maximo: number, ventanaMs = 60_000): boolean {
-  const ahora = Date.now()
-
-  // Limpieza ocasional para que el mapa no crezca sin fin
-  if (cuentas.size > 1000) {
-    for (const [k, v] of cuentas) if (ahora > v.reinicio) cuentas.delete(k)
-  }
-
-  const cuenta = cuentas.get(llave)
-  if (!cuenta || ahora > cuenta.reinicio) {
-    cuentas.set(llave, { veces: 1, reinicio: ahora + ventanaMs })
-    return true
-  }
-  if (cuenta.veces >= maximo) return false
-  cuenta.veces++
-  return true
-}
+export const permitirUsoAsistente = crearLimiteUso(LIMITES_ASISTENTE.mensajesPorMinuto)
