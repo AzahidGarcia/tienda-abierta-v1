@@ -10,7 +10,7 @@ Monorepo con dos apps: `storefront/` (tienda pública, puerto 3000) y `backoffic
 - [README.md](./README.md): qué es, funciones, instalación sin programar y para programadores
 - [docs/MAPA.md](./docs/MAPA.md): mapa generado de quién llama a cada función central, funciones SQL y políticas
 - [docs/DECISIONES.md](./docs/DECISIONES.md): decisiones por defecto y por qué
-- [docs/manual-tecnico.md](./docs/manual-tecnico.md): arquitectura, variables de entorno, instalación, pago en línea y pruebas
+- [docs/manual-tecnico.md](./docs/manual-tecnico.md): arquitectura, variables de entorno, instalación, pago en línea, pruebas y asistente de IA (sección 19: proveedores, variables ASISTENTE_* y defensas)
 - [docs/manual-usuario.md](./docs/manual-usuario.md): cada pantalla de la tienda y del panel, roles y permisos
 - [SECURITY.md](./SECURITY.md): cómo reportar fallas de seguridad
 

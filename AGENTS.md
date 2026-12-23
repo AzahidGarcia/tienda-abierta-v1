@@ -95,7 +95,7 @@ cd e2e && npx playwright test --project=escritorio-chromium   # e2e (necesita Su
 
 - [docs/MAPA.md](./docs/MAPA.md): quién llama a cada función central, funciones SQL, triggers y políticas.
 - [docs/DECISIONES.md](./docs/DECISIONES.md): por qué viene configurada así.
-- [docs/manual-tecnico.md](./docs/manual-tecnico.md): arquitectura, variables, instalación, pago, asistente, pruebas.
+- [docs/manual-tecnico.md](./docs/manual-tecnico.md): arquitectura, variables, instalación, pago, pruebas y [Asistente de IA](./docs/manual-tecnico.md#19-asistente-de-ia) (proveedores y defensas).
 - [docs/manual-usuario.md](./docs/manual-usuario.md): cada pantalla explicada, roles y permisos.
 - [docs/OPERACION.md](./docs/OPERACION.md): respaldos, monitoreo y recuperación.
 - [SECURITY.md](./SECURITY.md) y [e2e/README.md](./e2e/README.md).
