@@ -43,6 +43,13 @@ jobs:
           psql -v ON_ERROR_STOP=1 -q -f supabase/seed.sql
       - name: Pruebas de RLS
         run: psql -v ON_ERROR_STOP=1 -f supabase/tests/rls_test.sql
+      # Con max_connections de fábrica (100) no caben 100 confirmaciones a la vez.
+      - name: La última pieza (100 pedidos a la vez)
+        run: |
+          psql -c "ALTER SYSTEM SET max_connections = 200"
+          docker restart ${{ job.services.postgres.id }}
+          until pg_isready -q; do sleep 1; done
+          bash supabase/tests/ultima_pieza.sh
       # El archivo de instalación sin programar (todas las migraciones juntas) también
       # debe correr completo en una base nueva, en una sola petición como el SQL Editor.
       - name: Instalación completa en una base nueva
