@@ -482,6 +482,7 @@ nuevo se agrega en `scripts/mapa/config.json`.
 | Tipos | `npm run type-check` |
 | Lint | `npm run lint` |
 | Permisos (RLS) | `psql "$DB_URL" -f supabase/tests/rls_test.sql` |
+| La última pieza (100 pedidos a la vez) | `bash supabase/tests/ultima_pieza.sh` en una base de prueba con `max_connections` de 150 o más |
 | Mapa al día | `npm run mapa:check` |
 | Archivo de instalación al día | `npm run sql:instalacion:check` |
 | De punta a punta en navegadores reales (Playwright) | `e2e/README.md` |
