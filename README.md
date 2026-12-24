@@ -1,5 +1,7 @@
 # Tienda Abierta
 
+![Una tienda de barrio con su catálogo en un celular, junto al panel de pedidos con datos de ejemplo](./docs/img/portada.png)
+
 **Tu tienda en línea y su panel de administración, listos para vender.** Catálogo,
 carrito, checkout con cupones, cuentas de cliente y un panel para pedidos,
 inventario y productos. Se instala sin programar, se adapta a tu tipo de negocio
