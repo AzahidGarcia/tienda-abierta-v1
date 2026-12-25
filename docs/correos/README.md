@@ -19,6 +19,15 @@ computadora y lo abre en el celular).
 
 Sin el paso 4 Supabase cambia el destino por la *Site URL* y el enlace queda roto.
 
+## En otro idioma
+
+Supabase usa una sola plantilla para todas las personas, así que los correos van
+en el idioma por defecto de la tienda. Para tenerlos en otro:
+
+```bash
+node scripts/idiomas/genera-correos.mjs en   # escribe docs/correos/en/ y dice el asunto
+```
+
 ## Por qué funcionan
 
 Las dos apps mandan el correo con un destino `…/auth/confirm?next=…`. La plantilla

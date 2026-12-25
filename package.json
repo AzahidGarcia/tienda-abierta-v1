@@ -18,6 +18,8 @@
     "lint": "npm run lint -w storefront && npm run lint -w backoffice",
     "type-check": "npm run type-check --workspaces --if-present",
     "test": "npm test -w @tienda/shared",
+    "idiomas:extrae": "node scripts/idiomas/extrae-textos.mjs",
+    "idiomas:revisa": "node scripts/idiomas/revisa-textos.mjs && node scripts/idiomas/sin-traducir.mjs",
     "mapa": "node scripts/mapa/mapa.mjs",
     "mapa:check": "node scripts/mapa/mapa.mjs --check",
     "impacto": "node scripts/mapa/mapa.mjs impacto",
