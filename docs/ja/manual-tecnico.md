@@ -1,4 +1,4 @@
-<!-- fuente: docs/manual-tecnico.md c9be73ce7e2d -->
+<!-- fuente: docs/manual-tecnico.md 16d451ce9438 -->
 # 技術マニュアル · Tienda Abierta
 
 [Español](../manual-tecnico.md) · [English](../en/manual-tecnico.md) · [简体中文](../zh-CN/manual-tecnico.md) · **日本語** · [Português](../pt-BR/manual-tecnico.md) · [Deutsch](../de/manual-tecnico.md)
@@ -171,7 +171,7 @@ npm run dev:panel                        # http://localhost:3001（別のター�
 
 サンプルのスタッフ：`admin@example.org` / `dev-password-123`（ローカル専用）。ローカルのメールはInbucket/Mailpitで確認できます。アドレスは`supabase start`の実行時に表示されます。
 
-サンプルデータ（`seed.sql`）はジュース店のものです。カテゴリーと商品ページが合うように、2つの`.env.local`に`NEXT_PUBLIC_NICHO=alimentos`を設定してください。
+サンプルデータ（`seed.sql`）は、食料品と飲料も扱うパン屋のものです。カテゴリーと商品ページが合うように、2つの`.env.local`に`NEXT_PUBLIC_NICHO=alimentos`を設定してください。
 
 ---
 
@@ -436,7 +436,7 @@ flowchart LR
 | お客様が登録したのに、確認メールが届かない | 自前のSMTPがない | 第6節 |
 | "Email address not authorized" | 自前のSMTPがない | 第6節 |
 | メールのリンクを開くとトップページに移動する | *Redirect URLs*にアドレスがない | 4.1の手順3 |
-| 「リンクが無効か、有効期限が切れています」 | すでに使ったか、期限が切れた | 新しいリンクを取得する |
+| 「メールのリンクが無効か、有効期限が切れています」 | すでに使ったか、期限が切れた | 新しいリンクを取得する |
 | 「このアカウントでは管理画面を利用できません」 | `staff_profiles`に登録されていないか、無効になっている | 4.2 |
 | 「申し訳ございません。この地区への配達にはまだ対応していません」 | 地区が登録されていない | *設定 → 配達地区* |
 | 注文の状態が進まない | 許可されていない遷移か、在庫不足 | メッセージを確認する。遷移表は`cambiar_estado_pedido()`にある |
@@ -463,7 +463,7 @@ flowchart LR
 | `abarrotes` | 街の食料品店 | 規格 | 原材料、栄養成分表、表示ラベル、内容量、注意事項 | zonas、recoger |
 | `belleza` | 美容・パーソナルケア | 規格 | 成分、表示ラベル、内容量、注意事項 | envio、recoger |
 
-各プリセットで決めているのは、キャッチフレーズと説明の例、カテゴリー（名前と色）、バリエーションの呼び方、商品の種類の表示名、商品ページに表示するセクション、各表示ラベルの文言、推奨の受け取り方法です。
+各プリセットで決めているのは、キャッチフレーズと説明の例、カテゴリー（名前と色）、バリエーションの呼び方、商品の種類の表示名、商品ページに表示するセクション、各表示ラベルの文言、推奨の受け取り方法です。説明と*使い方とお手入れ*はプリセットに左右されず、商品に入力されていれば、どの業種でも商品ページに表示されます。
 
 **優先順位**（`packages/shared/site-config.ts`に記載）：`NEXT_PUBLIC_*`の環境変数に値があれば、それが優先されます。なければ業種のプリセット、それもなければファイル内のデフォルト値が使われます。
 
@@ -832,7 +832,7 @@ AIサービスに送られるのは、次のものだけです。利用者が入
 ```text
 利用者: 確定済みの注文をキャンセルするには？
 アシスタント: 1. 「注文」を開き、対象の注文を選びます。
-              2. 「注文の状態」で「キャンセル済み」を選びます（「お渡し済み」になる前ならできます）。
+              2. 「注文の状態」で「注文をキャンセル」を選びます（「お渡し済み」になる前ならできます）。
               3. 在庫は自動で戻ります。
 ```
 
@@ -968,22 +968,22 @@ flowchart TD
 
 ### 19.6 セキュリティとプライバシー
 
-いちばんの防御は、**引き出せるものが何もない**ことです。アシスタントはツールを持たず、データベースを読まず、モデルに見える内容にキーが入ることもありません。誰かがモデルをうまく「説得」しても、その人がもともと見られる範囲を超えて、何かをしたり見たりすることはできません。そのほかの層にも、それぞれテストがあります（`npm test`は`packages/shared/asistente.test.ts`を実行し、e2eは`e2e/pruebas/27-asistente.spec.ts`です）。
+いちばんの防御は、**引き出せるものが何もない**ことです。アシスタントはツールを持たず、データベースを読まず、モデルに見える内容にキーが入ることもありません。誰かがモデルをうまく「説得」しても、その人がもともと見られる範囲を超えて、何かをしたり見たりすることはできません。そのほかの層にも、それぞれテストがあります（`npm test`は`packages/shared/asistente.test.ts`を実行し、e2eは`e2e/pruebas/27-asistente.spec.ts`です）。テスト名はコードのとおりスペイン語で書き、かっこ内に意味を添えています。
 
 | 防御策 | 仕組み | テスト（コード上の名前） |
 |---|---|---|
-| サーバー側でのロール別の権限 | スタッフとしての有効なログインが必要です（`leerSesionStaff`）。未ログインなら401、スタッフでないアカウントなら403。ロールはログイン情報から取得し（`rolDelPanel`）、ブラウザーからは決して受け取りません。不明な値は`staff`とみなします。スタッフには外観と設定のガイドを送らず、管理者用のパスを指定されたらダッシュボードのガイドを使います | "un rol desconocido se trata como staff"、"el personal (staff) no recibe Apariencia ni Configuración"、"si el personal manda una ruta de administración…"、"solo administración: /apariencia y /settings…"、e2e "sin sesión la API del asistente responde 401"と"mandar proveedor, url o rol en el cuerpo no cambia nada" |
-| ツールも操作もなし | どのリクエストにも、`tools`、`functions`、`tool_choice`や、ClaudeとGeminiでそれにあたるものを含めません。AIサービスがツールの使用を求めてきても、`leerRespuesta`が無視し、テキストだけを取り出します | "capacidades: solo responde texto…"、"ninguna petición declara herramientas…"、"si el proveedor pide usar una herramienta, se ignora" |
-| *プロンプトインジェクション* | リクエスト本文から読み取るのは`mensajes`と`ruta`だけです。各メッセージの送り手は`usuario`か`asistente`に限られます（システムメッセージを紛れ込ませることはできません）。ブラウザーから届いたパスは指示に入れず、ガイド側のパスを書き込みます。さらにもう一層の備えとして、指示にはセキュリティのルール（`REGLAS_SEGURIDAD`）を含めます | "validarMensajes ignora campos extra del cuerpo…"、"los mensajes solo pueden ser de usuario o asistente…"、"la ruta que manda el navegador no entra en las instrucciones"、"las instrucciones traen la sección de Seguridad" |
-| `Origin`によるCSRF対策 | ブラウザーが`Origin`を送ってきた場合、そのホストは管理画面のもの（`Host`または`X-Forwarded-Host`）でなければなりません。違えば403 | "CSRF: un Origin de otro sitio se rechaza…"、e2e "la API rechaza lo que no es JSON (415), cuerpos enormes (413) y otros sitios (403)" |
-| 415 | `Content-Type: application/json`だけを受け付けます | "solo se acepta Content-Type: application/json"、上と同じe2e |
-| 413 | 本文が64 KBを超える場合。`Content-Length`が偽りでも、実際のバイト数で数えます | "cuerpo: se lee si cabe; null si pasa de 64 KB…"、上と同じe2e |
-| 400 | 壊れたJSON、メッセージなし、21件以上のメッセージ、空のメッセージ、2000文字を超えるメッセージ、最後のメッセージが利用者のものでない場合 | "rechaza cuerpos y mensajes inválidos"、"máximo 20 mensajes"、e2e "la API rechaza mensajes inválidos" |
-| 429 | 1人あたり1分間に20件を超えた場合（`user_id`ごとに数えるので、ほかの人には影響しません） | "el límite de uso cuenta por persona y se reinicia con la ventana" |
+| サーバー側でのロール別の権限 | スタッフとしての有効なログインが必要です（`leerSesionStaff`）。未ログインなら401、スタッフでないアカウントなら403。ロールはログイン情報から取得し（`rolDelPanel`）、ブラウザーからは決して受け取りません。不明な値は`staff`とみなします。スタッフには外観と設定のガイドを送らず、管理者用のパスを指定されたらダッシュボードのガイドを使います | "un rol desconocido se trata como staff"（不明なロールはstaffとして扱う）、"el personal (staff) no recibe Apariencia ni Configuración"（スタッフには外観と設定を送らない）、"si el personal manda una ruta de administración…"（スタッフが管理者用のパスを送ると…）、"solo administración: /apariencia y /settings…"（管理者専用：/aparienciaと/settings…）、e2e "sin sesión la API del asistente responde 401"（未ログインならアシスタントのAPIは401を返す）と"mandar proveedor, url o rol en el cuerpo no cambia nada"（本文でサービス、url、ロールを送っても何も変わらない） |
+| ツールも操作もなし | どのリクエストにも、`tools`、`functions`、`tool_choice`や、ClaudeとGeminiでそれにあたるものを含めません。AIサービスがツールの使用を求めてきても、`leerRespuesta`が無視し、テキストだけを取り出します | "capacidades: solo responde texto…"（できること：テキストで答えるだけ…）、"ninguna petición declara herramientas…"（どのリクエストもツールを宣言しない…）、"si el proveedor pide usar una herramienta, se ignora"（AIサービスがツールの使用を求めても無視する） |
+| *プロンプトインジェクション* | リクエスト本文から読み取るのは`mensajes`と`ruta`だけです。各メッセージの送り手は`usuario`か`asistente`に限られます（システムメッセージを紛れ込ませることはできません）。ブラウザーから届いたパスは指示に入れず、ガイド側のパスを書き込みます。さらにもう一層の備えとして、指示にはセキュリティのルール（`REGLAS_SEGURIDAD`）を含めます | "validarMensajes ignora campos extra del cuerpo…"（validarMensajesは本文の余分なフィールドを無視する…）、"los mensajes solo pueden ser de usuario o asistente…"（メッセージの送り手は利用者かアシスタントだけ…）、"la ruta que manda el navegador no entra en las instrucciones"（ブラウザーから届いたパスは指示に入らない）、"las instrucciones traen la sección de Seguridad"（指示にセキュリティの項がある） |
+| `Origin`によるCSRF対策 | ブラウザーが`Origin`を送ってきた場合、そのホストは管理画面のもの（`Host`または`X-Forwarded-Host`）でなければなりません。違えば403 | "CSRF: un Origin de otro sitio se rechaza…"（CSRF：ほかのサイトのOriginは拒否する…）、e2e "la API rechaza lo que no es JSON (415), cuerpos enormes (413) y otros sitios (403)"（APIはJSON以外、大きすぎる本文、ほかのサイトを拒否する） |
+| 415 | `Content-Type: application/json`だけを受け付けます | "solo se acepta Content-Type: application/json"（Content-Type: application/jsonだけを受け付ける）、上と同じe2e |
+| 413 | 本文が64 KBを超える場合。`Content-Length`が偽りでも、実際のバイト数で数えます | "cuerpo: se lee si cabe; null si pasa de 64 KB…"（本文：収まれば読み取り、64 KBを超えたらnull…）、上と同じe2e |
+| 400 | 壊れたJSON、メッセージなし、21件以上のメッセージ、空のメッセージ、2000文字を超えるメッセージ、最後のメッセージが利用者のものでない場合 | "rechaza cuerpos y mensajes inválidos"（無効な本文とメッセージを拒否する）、"máximo 20 mensajes"（メッセージは最大20件）、e2e "la API rechaza mensajes inválidos"（APIは無効なメッセージを拒否する） |
+| 429 | 1人あたり1分間に20件を超えた場合（`user_id`ごとに数えるので、ほかの人には影響しません） | "el límite de uso cuenta por persona y se reinicia con la ventana"（利用の上限は人ごとに数え、時間枠ごとにリセットする） |
 | `no-store` | すべての応答に`Cache-Control: no-store`と`X-Content-Type-Options: nosniff`を付けます | 415/413/403のe2eと"mandar proveedor, url o rol…" |
-| XSS | メッセージはReactでテキストとして表示します。HTMLには一切変換しません（Markdownも同じです） | e2e "XSS: el código que se escribe se muestra como texto y no se ejecuta" |
-| SSRF | AIサービス、URL、モデルは、サーバーの環境変数だけから決まります。本文に`url`フィールドがあっても無視します | "SSRF: un campo url en el cuerpo no cambia a dónde se llama"、e2e "mandar proveedor, url o rol…" |
-| キーをログに残さない | キーはヘッダーだけに入れます（URL、本文、指示には決して入れません）。コンソールには、コードと、キーを取り除いたAIサービスのエラーを最大500文字まで記録します（`detalleParaConsola`）。ネットワークの障害なら、ホスト名だけです。メッセージは決して記録しません | "la llave nunca va en la URL"、"la llave solo va en los encabezados…"、"detalleParaConsola quita la llave y recorta…" |
+| XSS | メッセージはReactでテキストとして表示します。HTMLには一切変換しません（Markdownも同じです） | e2e "XSS: el código que se escribe se muestra como texto y no se ejecuta"（XSS：入力したコードはテキストとして表示され、実行されない） |
+| SSRF | AIサービス、URL、モデルは、サーバーの環境変数だけから決まります。本文に`url`フィールドがあっても無視します | "SSRF: un campo url en el cuerpo no cambia a dónde se llama"（SSRF：本文にurlフィールドがあっても呼び出し先は変わらない）、e2e "mandar proveedor, url o rol…" |
+| キーをログに残さない | キーはヘッダーだけに入れます（URL、本文、指示には決して入れません）。コンソールには、コードと、キーを取り除いたAIサービスのエラーを最大500文字まで記録します（`detalleParaConsola`）。ネットワークの障害なら、ホスト名だけです。メッセージは決して記録しません | "la llave nunca va en la URL"（キーは決してURLに入れない）、"la llave solo va en los encabezados…"（キーはヘッダーだけに入れる…）、"detalleParaConsola quita la llave y recorta…"（detalleParaConsolaはキーを取り除いて切り詰める…） |
 
 そのほかの上限：AIサービスに送るのは直近12件のメッセージだけ、1回の回答は`ASISTENTE_MAX_TOKENS`まで、待ち時間は最長30秒です（それを超えると504）。
 

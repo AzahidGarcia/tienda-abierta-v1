@@ -1,4 +1,4 @@
-<!-- fuente: docs/OPERACION.md d5f7fd9def5c -->
+<!-- fuente: docs/OPERACION.md 273e8ad521c9 -->
 # 运维：备份、监控与恢复
 
 [Español](../OPERACION.md) · [English](../en/OPERACION.md) · **简体中文** · [日本語](../ja/OPERACION.md) · [Português](../pt-BR/OPERACION.md) · [Deutsch](../de/OPERACION.md)

@@ -195,7 +195,7 @@ npm run dev:panel                        # http://localhost:3001 (otra terminal)
 Staff de ejemplo: `admin@example.org` / `dev-password-123` (solo local). Los
 correos locales se ven en Inbucket/Mailpit, en la dirección que imprime `supabase start`.
 
-Los datos de ejemplo (`seed.sql`) son de una juguería: pon `NEXT_PUBLIC_NICHO=alimentos`
+Los datos de ejemplo (`seed.sql`) son de una panadería con despensa y bebidas: pon `NEXT_PUBLIC_NICHO=alimentos`
 en los dos `.env.local` para que categorías y fichas coincidan.
 
 ---
@@ -515,7 +515,7 @@ flowchart LR
 | El cliente se registra y nunca llega la confirmación | Sin SMTP propio | Sección 6 |
 | "Email address not authorized" | Sin SMTP propio | Sección 6 |
 | El enlace del correo cae en la página de inicio | Falta la dirección en *Redirect URLs* | Sección 4.1 paso 3 |
-| "El enlace no es válido o ya expiró" | Ya se usó o venció | Pedir otro |
+| "El enlace del correo no es válido o ya expiró" | Ya se usó o venció | Pedir otro |
 | "Tu cuenta no tiene acceso al panel" | No está en `staff_profiles` o está inactiva | Sección 4.2 |
 | "Lo sentimos, todavía no entregamos en esa zona" | Zona sin dar de alta | *Configuración → Zonas de entrega* |
 | Un pedido no avanza de estado | La transición no está permitida o no hay inventario | Revisa el mensaje; la tabla vive en `cambiar_estado_pedido()` |
@@ -546,6 +546,8 @@ el panel, con el mismo valor) elige un *preset* de `packages/shared/nichos.ts`:
 Cada preset define: eslogan y descripción de ejemplo, categorías (nombre y color),
 cómo se llama la variante, las etiquetas de los tipos de producto, qué secciones
 de la ficha se muestran, el texto de cada sello y los modos de entrega sugeridos.
+La descripción y *Modo de uso y cuidados* no dependen del preset: la ficha las muestra
+en todos los nichos si el producto las tiene.
 
 **Prioridad** (la documenta `packages/shared/site-config.ts`): gana la variable
 `NEXT_PUBLIC_*` si tiene algo escrito; si no, el preset del nicho; si no, el valor
@@ -596,7 +598,7 @@ a la migración 006 quedan como `zonas` con envío 0.
 ## 14. Pago en línea (opcional)
 
 Apagado por defecto. Cuando está apagado o le falta algo, la tienda funciona como
-siempre ("te contactamos para el pago") y el motivo queda en el log de la tienda
+siempre ("Te contactaremos para el pago") y el motivo queda en el log de la tienda
 (solo nombres de variables).
 
 ### 14.1 Cómo funciona
@@ -995,7 +997,7 @@ Ejemplo de uso (la respuesta real depende del modelo):
 ```text
 Persona: ¿Cómo cancelo un pedido que ya confirmé?
 Asistente: 1. Abre Pedidos y entra al pedido.
-           2. En "Estado del pedido" elige Cancelado (se puede antes de Entregado).
+           2. En "Estado del pedido" elige "Cancelar pedido" (se puede antes de Entregado).
            3. Las existencias regresan solas al inventario.
 ```
 
@@ -1239,7 +1241,7 @@ sea de estas versiones o más nuevo:
 | Firefox | 111 (marzo 2023) | |
 | Safari | 16.4 (marzo 2023) | iPhone y iPad con iOS/iPadOS 16.4 o más nuevo; en iPhone todos los navegadores usan el motor de Safari |
 
-Las versiones salen de lo que exigen Next.js 16 ([navegadores soportados](https://nextjs.org/docs/architecture/supported-browsers)); están
+Las versiones salen de lo que exige Next.js 16 ([navegadores soportados](https://nextjs.org/docs/architecture/supported-browsers)); están
 fijadas en `browserslist` de `storefront/package.json` y `backoffice/package.json`. Internet Explorer y navegadores más
 viejos no funcionan.
 

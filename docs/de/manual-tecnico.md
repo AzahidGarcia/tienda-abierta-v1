@@ -1,4 +1,4 @@
-<!-- fuente: docs/manual-tecnico.md c9be73ce7e2d -->
+<!-- fuente: docs/manual-tecnico.md 16d451ce9438 -->
 # Technisches Handbuch · Tienda Abierta
 
 [Español](../manual-tecnico.md) · [English](../en/manual-tecnico.md) · [简体中文](../zh-CN/manual-tecnico.md) · [日本語](../ja/manual-tecnico.md) · [Português](../pt-BR/manual-tecnico.md) · **Deutsch**
@@ -201,7 +201,7 @@ npm run dev:panel                        # http://localhost:3001 (zweites Termin
 Beispielkonto für das Team: `admin@example.org` / `dev-password-123` (nur lokal). Lokal
 verschickte E-Mails siehst du in Inbucket/Mailpit unter der Adresse, die `supabase start` ausgibt.
 
-Die Beispieldaten (`seed.sql`) stammen von einer Saftbar: Setze `NEXT_PUBLIC_NICHO=alimentos`
+Die Beispieldaten (`seed.sql`) stammen von einer Bäckerei mit Lebensmitteln und Getränken: Setze `NEXT_PUBLIC_NICHO=alimentos`
 in beiden `.env.local`, damit Kategorien und Produktseiten zusammenpassen.
 
 ---
@@ -529,7 +529,7 @@ flowchart LR
 | Jemand registriert sich, und die Bestätigung kommt nie an | Kein eigenes SMTP | Abschnitt 6 |
 | "Email address not authorized" | Kein eigenes SMTP | Abschnitt 6 |
 | Der Link aus der E-Mail landet auf der Startseite | Die Adresse fehlt in den *Redirect URLs* | Abschnitt 4.1, Schritt 3 |
-| „Der Link ist ungültig oder abgelaufen“ | Er wurde schon benutzt oder ist abgelaufen | Einen neuen anfordern |
+| „Der Link aus der E-Mail ist ungültig oder abgelaufen“ | Er wurde schon benutzt oder ist abgelaufen | Einen neuen anfordern |
 | „Dein Konto hat keinen Zugang zum Verwaltungsbereich“ | Es steht nicht in `staff_profiles` oder ist inaktiv | Abschnitt 4.2 |
 | „In dieses Gebiet liefern wir leider noch nicht“ | Gebiet nicht angelegt | *Einstellungen → Liefergebiete* |
 | Eine Bestellung wechselt nicht in den nächsten Status | Der Übergang ist nicht erlaubt, oder der Bestand fehlt | Lies die Meldung; die Tabelle steckt in `cambiar_estado_pedido()` |
@@ -560,6 +560,8 @@ Verwaltungsbereich mit demselben Wert) wählt ein *Preset* aus `packages/shared/
 Jedes Preset legt fest: Slogan und Beispielbeschreibung, Kategorien (Name und Farbe),
 wie die Variante heißt, die Bezeichnungen der Produkttypen, welche Abschnitte die
 Produktseite zeigt, den Text jedes Siegels und die vorgeschlagenen Lieferarten.
+Beschreibung sowie *Anwendung und Pflege* hängen nicht vom Preset ab: Die Produktseite
+zeigt sie in jeder Branche, wenn sie beim Produkt ausgefüllt sind.
 
 **Priorität** (dokumentiert in `packages/shared/site-config.ts`): Zuerst gilt die
 Variable `NEXT_PUBLIC_*`, wenn etwas darin steht, sonst das Preset der Branche, sonst
@@ -913,44 +915,44 @@ flowchart TD
 **Farben**
 
 ```text
-Uso Tienda Abierta (Next.js + Tailwind). Te paso packages/shared/apariencia.ts.
-Agrega un tema "Olivo" para una tienda de productos naturales: acento verde olivo,
-fondo arena claro, títulos con Fraunces y texto con Manrope, 3 productos por fila.
-Respeta el formato de TEMAS y un contraste de 4.5:1 o más. Solo cambia ese archivo
-y comenta lo que agregues.
+Ich nutze Tienda Abierta (Next.js + Tailwind). Hier ist packages/shared/apariencia.ts.
+Füge ein Thema „Olivo“ für einen Shop mit Naturprodukten hinzu: Akzent in Olivgrün,
+Hintergrund in hellem Sand, Überschriften in Fraunces und Text in Manrope, 3 Produkte pro Reihe.
+Halte dich an das Format von TEMAS und einen Kontrast von mindestens 4,5:1. Ändere nur
+diese Datei und kommentiere, was du hinzufügst.
 ```
 
 **Texte**
 
 ```text
-Te paso packages/shared/nichos.ts. Reescribe tagline, descripción y categorías del
-preset `artesanias` para un taller de cerámica en Puebla. Tono cálido y claro.
-Mantén la estructura del preset para que pase `npm test`.
+Hier ist packages/shared/nichos.ts. Schreib Tagline, Beschreibung und Kategorien des
+Presets `artesanias` für eine Keramikwerkstatt in Puebla neu. Warmer, klarer Ton.
+Behalte die Struktur des Presets bei, damit `npm test` durchläuft.
 ```
 
 **Neue Branche**
 
 ```text
-Quiero usar Tienda Abierta para una florería. Te paso nichos.ts y la sección 12 del
-manual técnico. Crea el preset `floreria` (categorías, variante "Tamaño", secciones
-de la ficha y entrega sugerida), agrégalo a NOMBRES_NICHO y dime qué pruebas correr.
+Ich möchte Tienda Abierta für ein Blumengeschäft nutzen. Hier sind nichos.ts und Abschnitt 12
+des technischen Handbuchs. Erstelle das Preset `floreria` (Kategorien, Variante „Größe“, Abschnitte
+der Produktseite und vorgeschlagene Lieferart), trage es in NOMBRES_NICHO ein und sag mir, welche Tests ich ausführen soll.
 ```
 
 **Neues Feld**
 
 ```text
-Necesito guardar "mensaje para la tarjeta" en cada pedido. Te paso
-storefront/app/actions/checkout.ts, el formulario del checkout y el detalle del
-pedido en el panel. Propón primero un plan (migración nueva, validación, checkout,
-panel). Después escribe el código con comentarios, la migración y una prueba.
+Ich möchte zu jeder Bestellung eine „Nachricht für die Grußkarte“ speichern. Hier sind
+storefront/app/actions/checkout.ts, das Formular des Checkouts und die Details der
+Bestellung im Verwaltungsbereich. Schlag zuerst einen Plan vor (neue Migration, Prüfung, Checkout,
+Verwaltungsbereich). Schreib danach den Code mit Kommentaren, die Migration und einen Test.
 ```
 
 **Ablauf**
 
 ```text
-Te paso docs/MAPA.md y packages/shared/cupones.ts con sus pruebas. Quiero cupones
-que solo apliquen a una categoría. Explica qué archivos afecta según el mapa antes
-de cambiar nada.
+Hier sind docs/MAPA.md und packages/shared/cupones.ts mit den Tests. Ich möchte Gutscheine,
+die nur für eine Kategorie gelten. Erkläre anhand der Karte, welche Dateien betroffen sind,
+bevor du etwas änderst.
 ```
 
 ### So prüfst du, was die KI geändert hat
@@ -1011,10 +1013,10 @@ Datenbank.
 Ein Anwendungsbeispiel (die tatsächliche Antwort hängt vom Modell ab):
 
 ```text
-Persona: ¿Cómo cancelo un pedido que ya confirmé?
-Asistente: 1. Abre Pedidos y entra al pedido.
-           2. En "Estado del pedido" elige Cancelado (se puede antes de Entregado).
-           3. Las existencias regresan solas al inventario.
+Person: Wie storniere ich eine Bestellung, die ich schon bestätigt habe?
+Assistent: 1. Öffne Bestellungen und dann die Bestellung.
+           2. Wähle unter „Status der Bestellung“ die Option „Bestellung stornieren“ (das geht, solange sie nicht Übergeben ist).
+           3. Der Bestand wird automatisch zurückgebucht.
 ```
 
 Fragt jemand „Wie viele Bestellungen hatte ich heute?“, antwortet der Assistent, dass er
@@ -1038,7 +1040,7 @@ Fehlt etwas, fällt der Verwaltungsbereich nicht aus: Der Assistent bleibt aus, 
 Administration sieht beim Öffnen, was fehlt (zum Beispiel „Der Name des Modells fehlt in
 der Variable ASISTENTE_MODELO.“).
 
-### 19.3 Aktivieren, Anbieter für Anbieter
+### 19.3 So aktivierst du ihn bei jedem Anbieter
 
 Die Modellnamen in den Beispielen sind Platzhalter: Sieh in der Dokumentation des
 Anbieters nach, welche aktuell sind, und trage den Namen genau so ein. Deinen echten
@@ -1052,7 +1054,7 @@ ASISTENTE_MODELO=nombre-del-modelo
 ASISTENTE_LLAVE=tu-llave-aqui
 ```
 
-**Jede mit OpenAI kompatible API** (OpenRouter, Groq, Together, Mistral, DeepSeek…). Du
+**Jede OpenAI-kompatible API** (OpenRouter, Groq, Together, Mistral, DeepSeek…). Du
 nimmst `openai` und änderst `ASISTENTE_URL`:
 
 ```bash
@@ -1117,8 +1119,8 @@ ASISTENTE_MODELO=<modelo>
 ```
 
 > [!IMPORTANT]
-> „Lokal“ meint **den Server, auf dem der Verwaltungsbereich läuft**, nicht deinen
-> Computer. Läuft der Verwaltungsbereich bei einem Cloud-Hoster (Vercel, Render…), dann
+> „Lokal“ heißt: **auf dem Server, auf dem der Verwaltungsbereich läuft**, nicht auf
+> deinem Computer. Läuft der Verwaltungsbereich bei einem Cloud-Hoster (Vercel, Render…), dann
 > ist `localhost` dieser Hoster, und dort gibt es kein Ollama: Die URL muss vom Hoster aus
 > erreichbar sein. Laufen Verwaltungsbereich und Modell auf demselben Server oder im
 > selben Docker-Netzwerk, nimm `localhost` oder den Namen des Dienstes (`http://ollama:11434/v1`).
@@ -1135,15 +1137,15 @@ KI-Anbieter gesendet wird, den deine Organisation eingerichtet hat“.
 
 | Modus | Wie | Was passiert |
 |---|---|---|
-| `desactivado` | `ASISTENTE_PROVEEDOR` ist leer, `desactivado` oder hat einen unbekannten Wert. Auch wenn Modell oder Schlüssel fehlen | Mitarbeitende sehen den Button nicht. Die Administration sieht ihn, mit dem, was fehlt, und wie man ihn aktiviert. `/api/asistente` antwortet mit 503 |
+| `desactivado` | `ASISTENTE_PROVEEDOR` ist leer, `desactivado` oder hat einen unbekannten Wert. Auch wenn Modell oder Schlüssel fehlen | Mitarbeitende sehen den Button nicht. Die Administration sieht ihn, samt Hinweis, was fehlt und wie sie ihn aktiviert. `/api/asistente` antwortet mit 503 |
 | `demo` | `ASISTENTE_PROVEEDOR=demo` (ohne Modell und Schlüssel) | Antwortet mit einem festen Text, der die Frage wiederholt, ohne Netzwerk und ohne Modell. Gedacht zum Testen der Seite, für die CI (`.github/workflows/ci.yml`) und für die Screenshots der Handbücher. Die Schutzmaßnahmen der API gelten genauso |
 
 Antwort im Demomodus:
 
 ```text
-Respuesta de prueba (modo demo): el asistente está funcionando, pero no se consultó
-ningún modelo de IA. Tu pregunta fue: «¿Qué significa Pendiente?». Para respuestas
-reales, configura un proveedor en ASISTENTE_PROVEEDOR.
+Testantwort (Demomodus): Der Assistent funktioniert, aber es wurde kein KI-Modell
+befragt. Deine Frage war: „Was bedeutet Ausstehend?“. Für echte Antworten richte
+einen Anbieter in ASISTENTE_PROVEEDOR ein.
 ```
 
 ### 19.5 Der Weg einer Frage
@@ -1171,26 +1173,26 @@ flowchart TD
 ### 19.6 Sicherheit und Datenschutz
 
 Der wichtigste Schutz ist, dass es **nichts zu holen gibt**: Der Assistent hat keine
-Werkzeuge, liest die Datenbank nicht, und der Schlüssel kommt nie in das, was das Modell
-sieht. Selbst wenn jemand das Modell „überreden“ würde, könnte es nicht mehr tun oder
-sehen als die Person selbst. Hier sind die weiteren Schichten, jede mit ihrem Test
+Werkzeuge, er liest die Datenbank nicht, und das Modell bekommt den Schlüssel nie zu
+sehen. Selbst wenn jemand das Modell „überreden“ würde, könnte es nicht mehr tun oder
+sehen als die Person selbst. Dazu kommen weitere Schichten, jede mit eigenem Test
 (`npm test` führt `packages/shared/asistente.test.ts` aus; der E2E-Test ist
-`e2e/pruebas/27-asistente.spec.ts`; die Testnamen stehen hier wie im Code auf Spanisch):
+`e2e/pruebas/27-asistente.spec.ts`; die Testnamen stehen wie im Code auf Spanisch, die Bedeutung steht in Klammern):
 
 | Schutz | Wie er funktioniert | Test |
 |---|---|---|
-| Berechtigungen je Rolle auf dem Server | Nötig ist eine aktive Sitzung aus dem Team (`leerSesionStaff`): ohne Sitzung 401, Konto außerhalb des Teams 403. Die Rolle kommt aus der Sitzung (`rolDelPanel`), nie aus dem Browser; ein unbekannter Wert zählt als `staff`. Mitarbeitende bekommen die Anleitung zu Erscheinungsbild und Einstellungen nicht, und wenn sie eine Route der Administration anfragen, erhalten sie die Anleitung zum Dashboard | "un rol desconocido se trata como staff", "el personal (staff) no recibe Apariencia ni Configuración", "si el personal manda una ruta de administración…", "solo administración: /apariencia y /settings…"; E2E "sin sesión la API del asistente responde 401" und "mandar proveedor, url o rol en el cuerpo no cambia nada" |
-| Keine Werkzeuge, keine Aktionen | Keine Anfrage enthält `tools`, `functions`, `tool_choice` oder die Entsprechungen von Claude und Gemini. Wollte der Anbieter ein Werkzeug nutzen, ignoriert `leerRespuesta` das und übernimmt nur Text | "capacidades: solo responde texto…", "ninguna petición declara herramientas…", "si el proveedor pide usar una herramienta, se ignora" |
-| *Prompt injection* | Aus dem Body werden nur `mensajes` und `ruta` gelesen; jede Nachricht kann nur von `usuario` oder `asistente` stammen (niemand schmuggelt eine Systemnachricht ein). Die Route aus dem Browser landet nicht in den Anweisungen (dort steht die aus der Anleitung). Als zusätzliche Schicht enthalten die Anweisungen Sicherheitsregeln (`REGLAS_SEGURIDAD`) | "validarMensajes ignora campos extra del cuerpo…", "los mensajes solo pueden ser de usuario o asistente…", "la ruta que manda el navegador no entra en las instrucciones", "las instrucciones traen la sección de Seguridad" |
-| CSRF über `Origin` | Schickt der Browser `Origin` mit, muss der Host der des Verwaltungsbereichs sein (`Host` oder `X-Forwarded-Host`); sonst 403 | "CSRF: un Origin de otro sitio se rechaza…"; E2E "la API rechaza lo que no es JSON (415), cuerpos enormes (413) y otros sitios (403)" |
-| 415 | Nur `Content-Type: application/json` | "solo se acepta Content-Type: application/json"; derselbe E2E-Test |
-| 413 | Body über 64 KB; gezählt werden die echten Bytes, auch wenn `Content-Length` etwas anderes behauptet | "cuerpo: se lee si cabe; null si pasa de 64 KB…"; derselbe E2E-Test |
-| 400 | Kaputtes JSON, keine Nachrichten, mehr als 20 Nachrichten, leere Nachrichten oder solche mit über 2000 Zeichen, oder die letzte stammt nicht von der Person | "rechaza cuerpos y mensajes inválidos", "máximo 20 mensajes"; E2E "la API rechaza mensajes inválidos" |
-| 429 | Mehr als 20 Nachrichten pro Minute und Person (gezählt nach `user_id`; eine Person beeinflusst die andere nicht) | "el límite de uso cuenta por persona y se reinicia con la ventana" |
+| Berechtigungen je Rolle auf dem Server | Nötig ist eine aktive Sitzung aus dem Team (`leerSesionStaff`): ohne Sitzung 401, Konto außerhalb des Teams 403. Die Rolle kommt aus der Sitzung (`rolDelPanel`), nie aus dem Browser; ein unbekannter Wert zählt als `staff`. Mitarbeitende bekommen die Anleitung zu Erscheinungsbild und Einstellungen nicht, und wenn sie eine Route der Administration anfragen, erhalten sie die Anleitung zum Dashboard | "un rol desconocido se trata como staff" (eine unbekannte Rolle gilt als staff), "el personal (staff) no recibe Apariencia ni Configuración" (Mitarbeitende bekommen weder Erscheinungsbild noch Einstellungen), "si el personal manda una ruta de administración…" (wenn Mitarbeitende eine Route der Administration senden …), "solo administración: /apariencia y /settings…" (nur Administration: /apariencia und /settings …); E2E "sin sesión la API del asistente responde 401" (ohne Sitzung antwortet die API des Assistenten mit 401) und "mandar proveedor, url o rol en el cuerpo no cambia nada" (Anbieter, URL oder Rolle im Body zu senden ändert nichts) |
+| Keine Werkzeuge, keine Aktionen | Keine Anfrage enthält `tools`, `functions`, `tool_choice` oder die Entsprechungen von Claude und Gemini. Will der Anbieter ein Werkzeug nutzen, ignoriert `leerRespuesta` das und übernimmt nur Text | "capacidades: solo responde texto…" (Fähigkeiten: antwortet nur mit Text …), "ninguna petición declara herramientas…" (keine Anfrage deklariert Werkzeuge …), "si el proveedor pide usar una herramienta, se ignora" (will der Anbieter ein Werkzeug nutzen, wird das ignoriert) |
+| *Prompt injection* | Aus dem Body werden nur `mensajes` und `ruta` gelesen; jede Nachricht kann nur von `usuario` oder `asistente` stammen (niemand schmuggelt eine Systemnachricht ein). Die Route aus dem Browser landet nicht in den Anweisungen (dort steht die aus der Anleitung). Als zusätzliche Schicht enthalten die Anweisungen Sicherheitsregeln (`REGLAS_SEGURIDAD`) | "validarMensajes ignora campos extra del cuerpo…" (validarMensajes ignoriert zusätzliche Felder im Body …), "los mensajes solo pueden ser de usuario o asistente…" (Nachrichten können nur von Nutzer oder Assistent stammen …), "la ruta que manda el navegador no entra en las instrucciones" (die Route aus dem Browser landet nicht in den Anweisungen), "las instrucciones traen la sección de Seguridad" (die Anweisungen enthalten den Abschnitt zur Sicherheit) |
+| CSRF über `Origin` | Schickt der Browser `Origin` mit, muss der Host der des Verwaltungsbereichs sein (`Host` oder `X-Forwarded-Host`); sonst 403 | "CSRF: un Origin de otro sitio se rechaza…" (CSRF: ein Origin einer anderen Website wird abgelehnt …); E2E "la API rechaza lo que no es JSON (415), cuerpos enormes (413) y otros sitios (403)" (die API lehnt alles außer JSON, riesige Bodys und andere Websites ab) |
+| 415 | Nur `Content-Type: application/json` | "solo se acepta Content-Type: application/json" (nur Content-Type: application/json wird akzeptiert); derselbe E2E-Test |
+| 413 | Body über 64 KB; gezählt werden die echten Bytes, auch wenn `Content-Length` etwas anderes behauptet | "cuerpo: se lee si cabe; null si pasa de 64 KB…" (Body: wird gelesen, wenn er passt; null über 64 KB …); derselbe E2E-Test |
+| 400 | Fehlerhaftes JSON, keine Nachrichten, mehr als 20 Nachrichten, leere Nachrichten oder solche mit über 2000 Zeichen, oder die letzte stammt nicht von der Person | "rechaza cuerpos y mensajes inválidos" (lehnt ungültige Bodys und Nachrichten ab), "máximo 20 mensajes" (höchstens 20 Nachrichten); E2E "la API rechaza mensajes inválidos" (die API lehnt ungültige Nachrichten ab) |
+| 429 | Mehr als 20 Nachrichten pro Minute und Person (gezählt nach `user_id`; eine Person beeinflusst die andere nicht) | "el límite de uso cuenta por persona y se reinicia con la ventana" (das Limit zählt pro Person und beginnt mit jedem Zeitfenster neu) |
 | `no-store` | Jede Antwort trägt `Cache-Control: no-store` und `X-Content-Type-Options: nosniff` | E2E zu 415/413/403 und "mandar proveedor, url o rol…" |
-| XSS | Nachrichten werden mit React als Text ausgegeben; nichts wird in HTML umgewandelt (auch kein Markdown) | E2E "XSS: el código que se escribe se muestra como texto y no se ejecuta" |
-| SSRF | Anbieter, URL und Modell kommen nur aus den Variablen des Servers; ein Feld `url` im Body wird ignoriert | "SSRF: un campo url en el cuerpo no cambia a dónde se llama"; E2E "mandar proveedor, url o rol…" |
-| Schlüssel nicht in Logs | Der Schlüssel steht nur in Headern (nie in der URL, im Body oder in den Anweisungen). In der Konsole landen der Code und bis zu 500 Zeichen der Fehlermeldung des Anbieters ohne den Schlüssel (`detalleParaConsola`); fällt das Netzwerk aus, nur der Host. Niemals die Nachrichten | "la llave nunca va en la URL", "la llave solo va en los encabezados…", "detalleParaConsola quita la llave y recorta…" |
+| XSS | Nachrichten werden mit React als Text ausgegeben; nichts wird in HTML umgewandelt (auch kein Markdown) | E2E "XSS: el código que se escribe se muestra como texto y no se ejecuta" (XSS: eingegebener Code erscheint als Text und wird nicht ausgeführt) |
+| SSRF | Anbieter, URL und Modell kommen nur aus den Variablen des Servers; ein Feld `url` im Body wird ignoriert | "SSRF: un campo url en el cuerpo no cambia a dónde se llama" (SSRF: ein Feld url im Body ändert nicht, wohin der Aufruf geht); E2E "mandar proveedor, url o rol…" |
+| Schlüssel nicht in Logs | Der Schlüssel steht nur in Headern (nie in der URL, im Body oder in den Anweisungen). In der Konsole landen der Code und bis zu 500 Zeichen der Fehlermeldung des Anbieters ohne den Schlüssel (`detalleParaConsola`); fällt das Netzwerk aus, nur der Host. Niemals die Nachrichten | "la llave nunca va en la URL" (der Schlüssel steht nie in der URL), "la llave solo va en los encabezados…" (der Schlüssel steht nur in den Headern …), "detalleParaConsola quita la llave y recorta…" (detalleParaConsola entfernt den Schlüssel und kürzt …) |
 
 Weitere Grenzen: An den Anbieter gehen nur die letzten 12 Nachrichten, jede Antwort hat
 die Obergrenze aus `ASISTENTE_MAX_TOKENS`, und gewartet wird höchstens 30 s (danach 504).
@@ -1243,7 +1245,7 @@ nichts programmieren: Nimm `openai` mit seiner `ASISTENTE_URL`. Wenn nicht:
 4. Teste in `asistente.test.ts` die Form seiner Anfrage und das Einlesen der Antwort, und
    nimm ihn in `configs` auf, damit ihn die Tests zu Werkzeugen und Schlüsseln abdecken.
 5. Dokumentiere ihn in `backoffice/.env.example` und in diesem Abschnitt.
-6. `npm test`, `npm run type-check` und `npm run mapa:check` (schlägt es fehl: `npm run mapa`).
+6. `npm test`, `npm run type-check` und `npm run mapa:check` (schlägt das fehl: `npm run mapa`).
 
 ---
 
@@ -1267,7 +1269,7 @@ und ältere Browser funktionieren nicht.
 Monitor: Am Handy öffnest du das Menü des Verwaltungsbereichs mit dem Button ☰, Checkout
 und Formulare werden einspaltig, und Tabellen lassen sich seitlich scrollen. Der
 Verwaltungsbereich (Bestellungen, Bestand, Produkte) ist am Tablet oder Computer bequem
-und am Handy brauchbar; ein Tablet im Querformat genügt. Es ist keine App aus dem
+und am Handy gut nutzbar; ein Tablet im Querformat genügt. Es ist keine App aus dem
 App-Store (und keine PWA): Du nutzt es im Browser und kannst dir eine Verknüpfung auf den
 Startbildschirm legen.
 

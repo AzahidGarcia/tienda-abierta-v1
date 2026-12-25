@@ -1,4 +1,4 @@
-<!-- fuente: docs/manual-usuario.md d23227d52c8a -->
+<!-- fuente: docs/manual-usuario.md 9c1d65030f9a -->
 # Manual do usuário · Tienda Abierta
 
 [Español](../manual-usuario.md) · [English](../en/manual-usuario.md) · [简体中文](../zh-CN/manual-usuario.md) · [日本語](../ja/manual-usuario.md) · **Português** · [Deutsch](../de/manual-usuario.md)
@@ -32,7 +32,7 @@ computador e no celular.
 8. [Equipe: produtos, estoque e cupons](#8-equipe-produtos-estoque-e-cupons)
 9. [Equipe: clientes, conteúdo, aparência e configurações](#9-equipe-clientes-conteúdo-aparência-e-configurações) (inclui o [Assistente de IA](#assistente-de-ia))
 10. [Adaptar ao seu negócio: exemplos por tipo](#10-adaptar-ao-seu-negócio-exemplos-por-tipo) (inclui [como pedir ajuda a uma IA](#como-pedir-a-uma-ia-que-ajude-você-a-editar-ou-adaptar-a-loja-ao-seu-negócio))
-11. [Percursos completos (exemplos de uso)](#11-percursos-completos-exemplos-de-uso)
+11. [Exemplos completos de uso](#11-exemplos-completos-de-uso)
 12. [Dono da loja: instalar e personalizar sem código](#12-dono-da-loja-instalar-e-personalizar-sem-código)
 13. [Usar no celular](#13-usar-no-celular)
 14. [Solução de problemas](#14-solução-de-problemas)
@@ -46,7 +46,7 @@ computador e no celular.
 | Se você é… | Leia primeiro | Depois |
 |---|---|---|
 | Cliente | [4. Comprar](#4-clientes-comprar-na-loja) | [5. Sua conta](#5-clientes-sua-conta) e [15. Perguntas](#15-perguntas-frequentes) |
-| Da equipe que atende os pedidos | [6. Entrar no painel](#6-equipe-entrar-no-painel) e [7. Pedidos](#7-equipe-atender-pedidos) | [11. Percursos](#11-percursos-completos-exemplos-de-uso) |
+| Da equipe e atende pedidos | [6. Entrar no painel](#6-equipe-entrar-no-painel) e [7. Pedidos](#7-equipe-atender-pedidos) | [11. Exemplos completos](#11-exemplos-completos-de-uso) |
 | Da administração | [3. Perfis](#3-perfis-e-permissões) e [9. Configurações](#9-equipe-clientes-conteúdo-aparência-e-configurações) | Todo o resto |
 | Dono e vai instalar a loja | [12. Instalar sem código](#12-dono-da-loja-instalar-e-personalizar-sem-código) | [10. Adaptar ao seu negócio](#10-adaptar-ao-seu-negócio-exemplos-por-tipo) |
 
@@ -56,7 +56,7 @@ Os avisos em destaque querem dizer:
 > Um atalho ou uma boa prática.
 
 > [!IMPORTANT]
-> Algo que não convém deixar passar.
+> Algo que é melhor não deixar passar.
 
 > [!WARNING]
 > Algo que pode causar um problema (dinheiro, estoque ou privacidade) se for feito errado.
@@ -106,7 +106,7 @@ flowchart LR
 | Carrinho | Meus pedidos e detalhes | Estoque |
 | Checkout | Meu perfil | Cupons |
 | Pagamento: obrigado / não concluído | Minhas assinaturas (reservado) | Clientes |
-| Aviso de privacidade | | Conteúdo · Aparência · Configurações · Verificar instalação |
+| Aviso de privacidade | | Conteúdo · Aparência · Configurações · Instalação |
 
 ---
 
@@ -139,7 +139,7 @@ flowchart LR
 | Marcar um pedido como **Pago** | | | | |
 
 > [!IMPORTANT]
-> Ninguém marca um pagamento como **Pago** à mão. Só a notificação do provedor de
+> Ninguém marca um pagamento como **Pago** manualmente. Só a notificação do provedor de
 > pagamento online (Stripe ou Mercado Pago) faz isso, e só se o valor cobrado
 > bater com o total. Se você cobra por fora (transferência, dinheiro), basta
 > confirmar o pedido.
@@ -152,7 +152,7 @@ conta do painel*.
 
 ## 4. Clientes: comprar na loja
 
-### O percurso da compra
+### A jornada de compra
 
 ```mermaid
 flowchart TD
@@ -199,7 +199,7 @@ toque em **Adicionar ao carrinho**.
 
 Quando você adiciona um produto, o carrinho se abre sozinho à direita. Ali você muda
 quantidades, tira produtos e vê o subtotal. **Ir para o checkout** leva ao pagamento;
-**Continuar comprando** fecha o carrinho. O ícone do carrinho, no alto à direita, abre de novo.
+**Continuar comprando** fecha o carrinho. Para reabrir, toque no ícone do carrinho, no alto à direita.
 
 ![Carrinho aberto](../img/escritorio/tienda-carrito.png)
 
@@ -217,10 +217,10 @@ quantidades, tira produtos e vê o subtotal. **Ir para o checkout** leva ao paga
 **Passo 2. Como você quer receber o pedido.** A loja decide quais destas três
 opções oferece:
 
-| Opção | O que é pedido | Custo | Quando convém |
+| Opção | O que a loja pede | Custo | Quando escolher |
 |---|---|---|---|
 | **Entrega em casa** | Rua, número, **zona de entrega** e código postal | Sem custo | Você mora em uma das zonas que a loja atende |
-| **Retirar na loja** | Mais nada; o endereço da loja aparece na tela | Sem custo | Você prefere passar para buscar |
+| **Retirar na loja** | Nada; a tela mostra o endereço da loja | Sem custo | Você prefere passar para buscar |
 | **Envio para todo o país** | Endereço completo com cidade e estado | O que a loja definir (no exemplo, $150) | Você está em outra cidade |
 
 | Entrega em casa | Envio para todo o país | Retirar na loja |
@@ -238,7 +238,7 @@ desconto antes de pagar. O cupom vale para os produtos, não para o frete.
 
 **Passo 4. Como você prefere pagar.**
 
-| Pagar online agora | Entramos em contato para o pagamento |
+| Pagar online agora | Vamos entrar em contato para o pagamento |
 |---|---|
 | ![Pagar online](../img/escritorio/checkout-6-pago-en-linea.png) | ![Escolher SPEI](../img/escritorio/checkout-7-te-contactamos.png) |
 | Só aparece se a loja tiver ativado. O botão diz **Ir para o pagamento** e leva à página segura do Stripe ou do Mercado Pago. Os dados do seu cartão nunca passam pela loja. | Você escolhe PayPal, SPEI (transferência bancária no México) ou OXXO (dinheiro, em uma rede mexicana de lojas de conveniência). O botão diz **Enviar pedido**: nada é cobrado nessa hora, e a loja entra em contato com você. |
@@ -255,7 +255,7 @@ Se você escolheu pagar online, ao terminar volta para uma destas duas páginas:
 | Pagamento concluído | Pagamento não concluído |
 |---|---|
 | ![Obrigado pela sua compra](../img/escritorio/pago-gracias.png) | ![O pagamento não foi concluído](../img/escritorio/pago-cancelado.png) |
-| O pagamento é confirmado em alguns segundos e aparece em **Meus pedidos**. | Seu pedido **ficou**, sim, registrado, sem cobrança. A loja entra em contato para concluir o pagamento. |
+| O pagamento é confirmado em alguns segundos e aparece em **Meus pedidos**. | Seu pedido **foi** registrado, mas nada foi cobrado. A loja entra em contato para concluir o pagamento. |
 
 > [!IMPORTANT]
 > Preços, estoque e cupom são recalculados quando você envia o pedido. Se algo
@@ -283,7 +283,7 @@ de novo. Entre por **Minha conta**, no rodapé de qualquer página.
 
 1. Em **Entrar**, toque em **Esqueceu sua senha?**
 2. Digite seu e-mail e toque em **Enviar link**. Se houver uma conta, você recebe um e-mail.
-3. Abra-o e defina sua nova senha. O link serve uma vez e vence logo.
+3. Abra o e-mail e crie sua nova senha. O link funciona uma única vez e expira logo.
 
 ### O que você vê em Minha conta
 
@@ -297,7 +297,7 @@ de novo. Entre por **Minha conta**, no rodapé de qualquer página.
 |---|---|---|
 | ![Histórico de pedidos](../img/escritorio/cuenta-pedidos.png) | ![Detalhes de um pedido](../img/escritorio/cuenta-pedido-detalle.png) | ![Meu perfil](../img/escritorio/cuenta-perfil.png) |
 
-Os detalhes mostram uma barra de progresso (Recebido → Confirmado → Em preparação →
+Os detalhes mostram uma barra de progresso (Recebido → Confirmado → Em prep. →
 Pronto → Entregue), os produtos, o desconto, o frete, o endereço e o
 status do pagamento.
 
@@ -321,7 +321,7 @@ stateDiagram-v2
 | Status | O que significa para o cliente |
 |---|---|
 | Pendente | A loja recebeu. Se você não pagou online, ela vai entrar em contato para o pagamento. Você ainda pode cancelar. |
-| Confirmado | O pagamento foi recebido ou combinado. Já não dá para cancelar pela sua conta: escreva para a loja. |
+| Confirmado | O pagamento foi recebido ou combinado. Não dá mais para cancelar pela sua conta: escreva para a loja. |
 | Em preparação | O pedido está sendo preparado. |
 | Pronto para entrega | Pronto para sair ou para você passar e buscar. |
 | Entregue | Você recebeu. |
@@ -389,16 +389,16 @@ total e **Ver**, para abrir os detalhes. Em telas estreitas, algumas colunas fic
 
 ### 7.4 Avançar um pedido
 
-Abra o pedido e mude a lista **Status**. O painel só oferece os passos
+Abra o pedido e escolha o próximo passo na lista **Status**. O painel só oferece os passos
 permitidos, e o banco de dados confere cada mudança, então não dá para pular um
 passo nem reabrir um pedido entregue.
 
 | De | Pode passar para | O que acontece com o estoque |
 |---|---|---|
-| Pendente | Confirmado ou Cancelado | Ao confirmar, é dada a baixa. |
-| Confirmado | Em preparação ou Cancelado | Se cancelar, volta sozinho. |
-| Em preparação | Pronto para entrega ou Cancelado | Se cancelar, volta sozinho. |
-| Pronto para entrega | Entregue ou Cancelado | Se cancelar, volta sozinho. |
+| Pendente | Confirmado ou Cancelado | Ao confirmar, as unidades saem do estoque. |
+| Confirmado | Em preparação ou Cancelado | Se cancelar, as unidades voltam sozinhas. |
+| Em preparação | Pronto para entrega ou Cancelado | Se cancelar, as unidades voltam sozinhas. |
+| Pronto para entrega | Entregue ou Cancelado | Se cancelar, as unidades voltam sozinhas. |
 | Entregue ou Cancelado | (fim) | |
 
 > [!WARNING]
@@ -541,7 +541,7 @@ flowchart LR
 | Tema | Como é | Para que tipo de negócio |
 |---|---|---|
 | **Linho** (padrão) | Terracota sobre creme, títulos com serifa | Padarias, cafés, produtos feitos à mão |
-| **Grafite** | Azul intenso e cinza, letra moderna, 4 por linha | Tecnologia, papelaria, catálogos grandes |
+| **Grafite** | Azul intenso e cinza, fonte moderna, 4 por linha | Tecnologia, papelaria, catálogos grandes |
 | **Bosque** | Verde profundo, serifa elegante, cantos redondos | Produtos naturais, plantas, cosméticos |
 | **Coral** | Vermelho coral, títulos em maiúsculas, 4 por linha | Roupas, acessórios, marcas jovens |
 | **Areia** | Ocre e areia, serifa clássica, cantos retos | Artesanato, decoração, presentes |
@@ -572,7 +572,7 @@ flowchart LR
 
 | Configuração | O que faz |
 |---|---|
-| Limite geral de estoque baixo | Com quantas unidades aparece "estoque baixo" se o produto não tiver o próprio limite. |
+| Limite geral de estoque baixo | Com quantas unidades aparece "Estoque baixo" se o produto não tiver o próprio limite. |
 | Custo do envio para todo o país | É somado ao total quando o cliente escolhe envio. Vazio = o valor da variável da hospedagem. |
 | Desconto para assinantes | Reservado para quando as assinaturas forem ativadas. |
 | **Zonas de entrega** | Bairros ou zonas em que você entrega em casa. Adicione ou exclua. Se uma zona não estiver na lista, o checkout não aceita pedidos com entrega em casa ali. |
@@ -624,7 +624,7 @@ P a G" (roupas), "Redija um aviso de que fechamos na segunda-feira para balanço
 
 > [!WARNING]
 > Não escreva dados pessoais de clientes (nome completo, telefone, endereço,
-> e-mail). Não são necessários: escreva "o cliente" ou "a cliente". O aviso no alto do
+> e-mail). Não é preciso: escreva "o cliente" ou "a cliente". O aviso no alto do
 > chat diz para onde vai o que você escreve: para o provedor de IA que a sua
 > organização escolheu, ou para o servidor dela, se usar um modelo próprio.
 
@@ -635,7 +635,7 @@ P a G" (roupas), "Redija um aviso de que fechamos na segunda-feira para balanço
 | Botão **Assistente** quando está ativado | ✓ | ✓ |
 | Ajuda com pedidos, produtos, estoque, clientes, cupons e conteúdo | ✓ | ✓ |
 | Ajuda com **Aparência** e **Configurações** | | ✓ |
-| Botão **Assistente** quando falta ativar, com o que está faltando | | ✓ |
+| Botão **Assistente** antes de ser ativado, com o que está faltando | | ✓ |
 
 Se um funcionário perguntar sobre Aparência ou Configurações, o assistente
 responde que essa seção não está disponível para a conta dele e que ele deve pedir à
@@ -645,7 +645,7 @@ administração.
 
 Os funcionários não veem o botão. A administração vê: ao abrir, aparece "O
 assistente ainda não está ativado" e o que falta. Para ativar, quem instalou a
-loja acrescenta algumas variáveis na hospedagem do painel; os passos, com OpenAI,
+loja adiciona algumas variáveis na hospedagem do painel; os passos, com OpenAI,
 Claude, Gemini ou um modelo próprio, estão no
 [manual técnico, seção 19](manual-tecnico.md#19-assistente-de-ia).
 
@@ -665,21 +665,22 @@ muda as categorias, as palavras do formulário e as seções da página do produ
 | `abarrotes` | Despensa, Bebidas, Limpeza, Salgadinhos | Apresentação | Ingredientes, tabela nutricional, selos, conteúdo líquido, advertências | Zonas, retirada |
 | `belleza` | Pele, Cabelo, Maquiagem, Kits | Apresentação | Ingredientes, selos, conteúdo líquido, advertências | Envio, retirada |
 
-A entrega sugerida só é usada se você não definir `NEXT_PUBLIC_ENTREGA`.
+Em todos os tipos, a página do produto também mostra a descrição e **Modo de uso e cuidados**,
+se você preencher. A entrega sugerida só é usada se você não definir `NEXT_PUBLIC_ENTREGA`.
 
 ### Exemplos de uso
 
 - **Padaria de bairro (alimentos).** Entrega em casa em 5 bairros próximos e
   retirada no local. Sem pagamento online: cobra por transferência ao confirmar.
   Usa um cupom de 10% para clientes novos.
-- **Marca de roupas (roupas).** Envio para todo o país por $150 e pagamento online com
+- **Marca de roupas (ropa).** Envio para todo o país por $150 e pagamento online com
   o Mercado Pago. Ativa *Ocultar automaticamente quando acabar* para não vender
   peças sem estoque.
-- **Ateliê de cerâmica (artesanato).** Peças únicas com 1 unidade em estoque e
-  "ocultar quando acabar". Envio nacional e retirada no ateliê.
-- **Mercadinho (mercearia).** Retirada e entrega no bairro; os clientes compram
+- **Ateliê de cerâmica (artesanias).** Peças únicas com 1 unidade em estoque e
+  *Ocultar automaticamente quando acabar*. Envio nacional e retirada no ateliê.
+- **Mercadinho (abarrotes).** Retirada e entrega no bairro; os clientes compram
   como convidados. A equipe confere **Pedidos → Pendentes** toda manhã.
-- **Produtos de beleza (beleza).** Kits, pagamento com o Stripe e um
+- **Produtos de beleza (belleza).** Kits, pagamento com o Stripe e um
   cupom de valor fixo com pedido mínimo ($50 de desconto a partir de $200).
 
 ### Como pedir a uma IA que ajude você a editar ou adaptar a loja ao seu negócio
@@ -700,7 +701,7 @@ flowchart LR
 
 - O que você vende, para quem e em qual cidade; como entrega e cobra.
 - Que você usa a **Tienda Abierta**, uma loja virtual de código aberto.
-- O que você quer conseguir ("que fique mais elegante", "que a variação diga *tamanho*").
+- O que você quer conseguir ("que fique mais elegante", "que a variação se chame *tamanho*").
 - O que não deve mudar (por exemplo, os preços ou o pagamento online).
 
 **2. O que compartilhar**
@@ -737,9 +738,9 @@ flowchart LR
 
 ---
 
-## 11. Percursos completos (exemplos de uso)
+## 11. Exemplos completos de uso
 
-### Percurso A: pedido com pagamento online
+### Exemplo A: pedido com pagamento online
 
 ```mermaid
 sequenceDiagram
@@ -768,21 +769,21 @@ sequenceDiagram
 4. Quando está pronto, ela marca **Pronto para entrega**; Sofía passa para buscar e o
    pedido fica **Entregue**.
 
-### Percurso B: pedido com transferência (sem pagamento online)
+### Exemplo B: pedido com transferência (sem pagamento online)
 
 1. Carmen pede um pão e uma geleia com **Entrega em casa** na Zona Centro e escolhe **SPEI**.
 2. O pedido chega como **Pendente**. Mariana escreve para ela com os dados da conta.
 3. Carmen faz a transferência; Mariana confere no banco e confirma o pedido.
 4. Em preparação → Pronto para entrega → Entregue.
 
-### Percurso C: um cliente cancela
+### Exemplo C: um cliente cancela
 
 1. Luis fez um pedido e mudou de ideia. Entra em **Minha conta → Meus pedidos**.
 2. Como ainda está **Pendente**, ele cancela pelos detalhes. Fica **Cancelado**.
 3. Se já estivesse **Confirmado**, ele teria que escrever para a loja; a equipe
    cancela pelo painel e o estoque volta sozinho.
 
-### Percurso D: chegou produção nova
+### Exemplo D: chegou produção nova
 
 1. Restam 3 pacotes de **Granola da casa** e o painel de controle mostra o alerta.
 2. Em **Estoque**, Mariana toca em **Ajustar** na granola, soma 30 e escreve
@@ -806,7 +807,7 @@ flowchart LR
 ### A verificação de `/instalar`
 
 Abra `https://tu-panel/instalar`. A lista marca com **✓** o que está pronto, com **✗** o
-que falta e com **!** o que convém conferir: variáveis, banco de dados, conta de
+que falta e com **!** o que vale a pena conferir: variáveis, banco de dados, conta de
 administração, tipo de negócio, entrega, pagamento online, e-mail e aviso de
 privacidade. Cada item diz o que fazer.
 
@@ -822,7 +823,7 @@ você colocou na hospedagem), seu nome, e-mail e uma senha de 12 caracteres ou m
 
 > [!WARNING]
 > Depois de criar sua conta, apague a variável `CLAVE_INSTALACION` da sua hospedagem
-> e publique de novo. O formulário já não aparece quando existe uma conta de
+> e publique de novo. O formulário não aparece mais quando existe uma conta de
 > administração, mas assim não fica uma chave sobrando.
 
 ### O que você pode mudar sem programar
@@ -854,7 +855,7 @@ Depois de mudar uma variável na sua hospedagem, **publique de novo** (botão
 | Decisão | Opções | Recomendação |
 |---|---|---|
 | Vai usar? | Desativado (padrão) ou ativado | Comece desativado se você já cobra por transferência. |
-| Com quem? | Stripe ou Mercado Pago | Cada um cobra uma taxa por venda, que muda com o tempo: confira no site deles. |
+| Com quem? | Stripe ou Mercado Pago | Cada um cobra uma taxa por venda, que muda com o tempo: confira no site de cada um. |
 | Onde publicar a loja? | Vercel, Render ou outra | O plano gratuito da Vercel é para uso não comercial; o Render grátis entra em repouso sem visitas. Detalhes no README. |
 | Modo de teste ou real? | Primeiro as chaves de teste | Faça uma compra de teste completa antes de usar as chaves reais. |
 
@@ -898,15 +899,15 @@ No painel, as tabelas largas (pedidos, estoque) deslizam para o lado com o dedo.
 | O que acontece | Por que costuma acontecer | O que fazer |
 |---|---|---|
 | O e-mail de confirmação ou de recuperação não chega | Está no spam, ou a loja ainda não configurou o servidor de e-mail | Confira o spam. Enquanto isso, dá para comprar como convidado. Equipe: manual técnico, *E-mail*. |
-| "O link não é válido" | Já foi usado ou venceu | Peça um novo. |
+| "O link do e-mail não é válido ou já expirou" | Já foi usado ou expirou | Peça um novo. |
 | "Sua conta não tem acesso ao painel" | A conta não está cadastrada como equipe ou está inativa | A administração faz o cadastro (manual técnico, 4.2). |
 | **Configurações** não aparece ou você volta para o início | Sua conta é de funcionário, não de administração | Peça à administração a mudança de perfil. |
-| Um produto não aparece na loja | Está desativado, ou acabou com *ocultar quando acabar* ligado | Confira **Produtos** e **Estoque**. |
+| Um produto não aparece na loja | Está desativado, ou acabou com *Ocultar automaticamente quando acabar* ligado | Confira **Produtos** e **Estoque**. |
 | O checkout diz que a sua zona não tem entrega | O bairro não está em **Zonas de entrega** | Adicione em **Configurações** ou escolha outra forma de entrega. |
 | "Pagar online agora" não aparece | A loja não ativou ou faltam as chaves | Manual técnico, seção 14. |
-| Paguei online e o pedido diz "Pendente" | O **status do pedido** é a loja que avança; o **pagamento** aparece nos detalhes | Nos detalhes, o pagamento deve dizer **Pago**. Se depois de alguns minutos continuar pendente, a loja confere a notificação do provedor (manual técnico, 14.5). |
-| Não deixa confirmar um pedido | O estoque não é suficiente | Ajuste o estoque e confirme de novo. |
-| O envio sai "grátis" | Não há custo de envio configurado | **Configurações → Custo do envio para todo o país**. |
+| Paguei online e o pedido diz "Pendente" | Quem avança o **status do pedido** é a loja; o **pagamento** aparece nos detalhes | Nos detalhes, o pagamento deve dizer **Pago**. Se depois de alguns minutos continuar pendente, a loja confere a notificação do provedor (manual técnico, 14.5). |
+| Não consigo confirmar um pedido | O estoque não é suficiente | Ajuste o estoque e confirme de novo. |
+| O envio aparece como "grátis" | Não há custo de envio configurado | **Configurações → Custo do envio para todo o país**. |
 | Não vejo o botão **Assistente** | Não está ativado (enquanto falta configurar, só a administração vê) | A administração abre para ver o que falta (manual técnico, seção 19). |
 | O assistente diz que não conseguiu responder | Falha na conexão com o provedor de IA ou na configuração | Tente daqui a pouco. Se continuar, avise a administração. |
 | Mudei uma variável e nada mudou na tela | Falta publicar de novo | *Redeploy* na sua hospedagem, na loja e no painel. |
@@ -921,16 +922,16 @@ só serve para ver seu histórico.
 **Posso pagar online?** Se a loja ativou, você verá "Pagar online agora".
 Se não, a loja entra em contato para o pagamento.
 
-**A loja vê o meu cartão?** Não. O pagamento online acontece na página do Stripe ou
-do Mercado Pago; a loja só recebe a notificação de que foi cobrado.
+**A loja vê os dados do meu cartão?** Não. O pagamento online acontece na página do Stripe ou
+do Mercado Pago; a loja só recebe o aviso de que o pagamento foi feito.
 
 **O cupom dá desconto no frete?** Não, só nos produtos.
 
 **Posso mudar meu pedido?** Enquanto estiver **Pendente**, você pode cancelar e
 fazer outro. Depois disso, escreva para a loja.
 
-**Equipe: posso apagar um pedido?** Não. Ele é cancelado, para que o histórico fique
-guardado e o estoque volte.
+**Equipe: posso apagar um pedido?** Não. O certo é cancelar: assim o histórico fica
+guardado e as unidades voltam ao estoque.
 
 **Equipe: o assistente vê meus pedidos ou meus clientes?** Não. Ele só sabe como se
 usa o painel e o que você escreve; não pode fazer mudanças
@@ -974,7 +975,7 @@ domínio e a taxa do provedor de pagamento online. Detalhes no README.
 | Status do pagamento | Se o pagamento online foi confirmado: pendente, pago ou falhou. |
 | Pagamento online | Cobrança com cartão na página do Stripe ou do Mercado Pago. |
 | SPEI | Transferência bancária no México. |
-| Slug | A parte do endereço web que identifica um produto, como `verde-clasico`. |
+| Slug | A parte do endereço web que identifica um produto, como `pan-masa-madre`. |
 | Tipo de negócio (nicho) | A configuração que adapta palavras, categorias e campos ao seu ramo. |
 | Variável de ambiente | Uma configuração que se escreve na hospedagem (Vercel, Render) e que muda a loja sem mexer no código. |
 | Redeploy | Publicar a loja de novo para que ela use as variáveis alteradas. |

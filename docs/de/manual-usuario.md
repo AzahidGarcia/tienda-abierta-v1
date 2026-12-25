@@ -1,4 +1,4 @@
-<!-- fuente: docs/manual-usuario.md d23227d52c8a -->
+<!-- fuente: docs/manual-usuario.md 9c1d65030f9a -->
 # Benutzerhandbuch · Tienda Abierta
 
 [Español](../manual-usuario.md) · [English](../en/manual-usuario.md) · [简体中文](../zh-CN/manual-usuario.md) · [日本語](../ja/manual-usuario.md) · [Português](../pt-BR/manual-usuario.md) · **Deutsch**
@@ -107,7 +107,7 @@ flowchart LR
 | Warenkorb | Meine Bestellungen und Details | Bestand |
 | Checkout | Mein Profil | Gutscheine |
 | Zahlung: Danke / nicht abgeschlossen | Meine Abos (reserviert) | Kundschaft |
-| Datenschutzhinweise | | Inhalte · Erscheinungsbild · Einstellungen · Installation prüfen |
+| Datenschutzhinweise | | Inhalte · Erscheinungsbild · Einstellungen · Installation |
 
 ---
 
@@ -302,8 +302,8 @@ jeder Seite.
 |---|---|---|
 | ![Bestellverlauf](../img/escritorio/cuenta-pedidos.png) | ![Details einer Bestellung](../img/escritorio/cuenta-pedido-detalle.png) | ![Mein Profil](../img/escritorio/cuenta-perfil.png) |
 
-In den Details siehst du einen Fortschrittsbalken (Eingegangen → Bestätigt → In
-Vorbereitung → Bereit → Übergeben), die Produkte, den Rabatt, den Versand, die Adresse
+In den Details siehst du einen Fortschrittsbalken (Eingegangen → Bestätigt → In Vorber.
+→ Bereit → Übergeben), die Produkte, den Rabatt, den Versand, die Adresse
 und den Zahlungsstatus.
 
 ### Status einer Bestellung
@@ -582,7 +582,7 @@ flowchart LR
 
 | Einstellung | Was sie bewirkt |
 |---|---|
-| Allgemeine Schwelle für knappen Bestand | Ab wie vielen Einheiten „wenig Bestand“ gilt, wenn das Produkt keine eigene Schwelle hat. |
+| Allgemeine Schwelle für knappen Bestand | Ab wie vielen Einheiten „Knapper Bestand“ gilt, wenn das Produkt keine eigene Schwelle hat. |
 | Kosten für landesweiten Versand | Werden zur Gesamtsumme addiert, wenn Versand gewählt wird. Leer = der Wert aus der Variable beim Hoster. |
 | Rabatt für Abos | Reserviert für die Zeit, wenn Abos eingeschaltet werden. |
 | **Liefergebiete** | Stadtviertel oder Gebiete, in die du nach Hause lieferst. Du kannst sie hinzufügen oder entfernen. Fehlt ein Gebiet, nimmt der Checkout dort keine Bestellungen mit Lieferung nach Hause an. |
@@ -679,7 +679,8 @@ Produktseite.
 | `abarrotes` | Vorräte, Getränke, Putzmittel, Snacks | Packungsgröße | Zutaten, Nährwerttabelle, Siegel, Nettofüllmenge, Warnhinweise | Liefergebiete, Abholung |
 | `belleza` | Haut, Haare, Make-up, Sets | Packungsgröße | Inhaltsstoffe, Siegel, Nettofüllmenge, Warnhinweise | Versand, Abholung |
 
-Die vorgeschlagene Lieferart gilt nur, wenn du `NEXT_PUBLIC_ENTREGA` nicht festlegst.
+In jeder Branche zeigt die Produktseite außerdem die Beschreibung und **Anwendung und
+Pflege**, wenn du beides ausfüllst. Die vorgeschlagene Lieferart gilt nur, wenn du `NEXT_PUBLIC_ENTREGA` nicht festlegst.
 
 ### Anwendungsbeispiele
 
@@ -690,7 +691,7 @@ Die vorgeschlagene Lieferart gilt nur, wenn du `NEXT_PUBLIC_ENTREGA` nicht festl
   Mercado Pago. *Bei Ausverkauf automatisch ausblenden* ist eingeschaltet, damit nichts
   verkauft wird, was nicht mehr da ist.
 - **Keramikwerkstatt (artesanias).** Einzelstücke mit 1 Einheit Bestand und
-  „bei Ausverkauf ausblenden“. Landesweiter Versand und Abholung in der Werkstatt.
+  *Bei Ausverkauf automatisch ausblenden*. Landesweiter Versand und Abholung in der Werkstatt.
 - **Kleiner Lebensmittelladen (abarrotes).** Abholung und Lieferung im Viertel;
   bestellt wird als Gast. Das Team sieht jeden Morgen unter **Bestellungen → Ausstehend** nach.
 - **Kosmetik (belleza).** Sets als Pakete, Zahlung mit Stripe und ein Gutschein über
@@ -916,10 +917,10 @@ Im Verwaltungsbereich wischst du breite Tabellen (Bestellungen, Bestand) mit dem
 | Was passiert | Woran es meistens liegt | Was du tun kannst |
 |---|---|---|
 | Die E-Mail zum Bestätigen oder Zurücksetzen kommt nicht an | Sie liegt im Spam, oder der Shop hat seinen Mailserver noch nicht eingerichtet | Sieh im Spam nach. Bis dahin kannst du als Gast einkaufen. Team: technisches Handbuch, *E-Mail*. |
-| „Der Link ist ungültig“ | Er wurde schon benutzt oder ist abgelaufen | Fordere einen neuen an. |
+| „Der Link aus der E-Mail ist ungültig oder abgelaufen“ | Er wurde schon benutzt oder ist abgelaufen | Fordere einen neuen an. |
 | „Dein Konto hat keinen Zugang zum Verwaltungsbereich“ | Das Konto ist nicht für das Team angelegt oder ist inaktiv | Die Administration legt es an (technisches Handbuch, 4.2). |
 | **Einstellungen** fehlt, oder du landest wieder auf der Startseite | Dein Konto hat die Rolle für Mitarbeitende, nicht für die Administration | Bitte die Administration, deine Rolle zu ändern. |
-| Ein Produkt erscheint nicht im Shop | Es ist deaktiviert, oder es ist ausverkauft und *bei Ausverkauf ausblenden* ist an | Sieh unter **Produkte** und **Bestand** nach. |
+| Ein Produkt erscheint nicht im Shop | Es ist deaktiviert, oder es ist ausverkauft und *Bei Ausverkauf automatisch ausblenden* ist an | Sieh unter **Produkte** und **Bestand** nach. |
 | Der Checkout sagt, dass in dein Gebiet nicht geliefert wird | Das Stadtviertel steht nicht unter **Liefergebiete** | Trage es unter **Einstellungen** ein oder wähle eine andere Lieferart. |
 | „Jetzt online bezahlen“ wird nicht angezeigt | Der Shop hat es nicht aktiviert, oder es fehlen Schlüssel | Technisches Handbuch, Abschnitt 14. |
 | Ich habe online bezahlt, und bei der Bestellung steht „Ausstehend“ | Den **Status der Bestellung** führt der Shop weiter; die **Zahlung** siehst du in den Details | In den Details muss bei der Zahlung **Bezahlt** stehen. Steht sie nach ein paar Minuten immer noch aus, prüft der Shop die Meldung des Anbieters (technisches Handbuch, 14.5). |
@@ -993,7 +994,7 @@ Details im README.
 | Zahlungsstatus | Ob die Online-Zahlung bestätigt ist: ausstehend, bezahlt oder fehlgeschlagen. |
 | Online-Zahlung | Kartenzahlung auf der Seite von Stripe oder Mercado Pago. |
 | SPEI | Banküberweisung in Mexiko. |
-| Slug | Der Teil der Webadresse, der ein Produkt kennzeichnet, etwa `verde-clasico`. |
+| Slug | Der Teil der Webadresse, der ein Produkt kennzeichnet, etwa `pan-masa-madre`. |
 | Branche | Die Einstellung, die Bezeichnungen, Kategorien und Felder an dein Geschäft anpasst. |
 | Umgebungsvariable | Eine Einstellung, die du beim Hoster (Vercel, Render) einträgst und die den Shop ändert, ohne dass du Code anfasst. |
 | Redeploy | Den Shop neu veröffentlichen, damit er geänderte Variablen übernimmt. |

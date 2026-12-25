@@ -1,4 +1,4 @@
-<!-- fuente: docs/manual-usuario.md d23227d52c8a -->
+<!-- fuente: docs/manual-usuario.md 9c1d65030f9a -->
 # User manual · Tienda Abierta
 
 [Español](../manual-usuario.md) · **English** · [简体中文](../zh-CN/manual-usuario.md) · [日本語](../ja/manual-usuario.md) · [Português](../pt-BR/manual-usuario.md) · [Deutsch](../de/manual-usuario.md)
@@ -105,7 +105,7 @@ flowchart LR
 | Cart | My orders and order details | Inventory |
 | Checkout | My profile | Coupons |
 | Payment: thank you / not completed | My subscriptions (reserved) | Customers |
-| Privacy notice | | Content · Appearance · Settings · Check installation |
+| Privacy notice | | Content · Appearance · Settings · Installation |
 
 ---
 
@@ -296,7 +296,7 @@ your details again. Go to **My account** at the bottom of any page.
 |---|---|---|
 | ![Order history](../img/escritorio/cuenta-pedidos.png) | ![Details of an order](../img/escritorio/cuenta-pedido-detalle.png) | ![My profile](../img/escritorio/cuenta-perfil.png) |
 
-The details page shows a progress bar (Received → Confirmed → In preparation →
+The details page shows a progress bar (Received → Confirmed → In prep. →
 Ready → Delivered), the products, the discount, shipping, the address and the
 payment status.
 
@@ -572,7 +572,7 @@ flowchart LR
 
 | Setting | What it does |
 |---|---|
-| Global low stock threshold | How many units count as "low stock" if the product doesn't have its own threshold. |
+| Global low stock threshold | How many units count as "Low stock" if the product doesn't have its own threshold. |
 | Nationwide shipping cost | Added to the total when the customer chooses shipping. Blank = the value of the hosting variable. |
 | Subscriber discount | Reserved for when subscriptions are turned on. |
 | **Delivery zones** | Neighborhoods or zones where you offer local delivery. Add or remove them. If a zone isn't listed, checkout won't accept local delivery orders there. |
@@ -665,7 +665,8 @@ changes the categories, the words in the forms and the sections of the product p
 | `abarrotes` | Pantry, Drinks, Cleaning, Snacks | Pack size | Ingredients, nutrition facts, badges, net contents, warnings | Zones, pickup |
 | `belleza` | Skin, Hair, Makeup, Kits | Pack size | Ingredients, badges, net contents, warnings | Shipping, pickup |
 
-The suggested delivery is used only if you don't set `NEXT_PUBLIC_ENTREGA`.
+For every type, the product page also shows the description and **How to use and care**
+if you fill them in. The suggested delivery is used only if you don't set `NEXT_PUBLIC_ENTREGA`.
 
 ### Usage examples
 
@@ -676,7 +677,7 @@ The suggested delivery is used only if you don't set `NEXT_PUBLIC_ENTREGA`.
   Mercado Pago. It turns on *Hide automatically when sold out* so it never sells items
   that aren't in stock.
 - **Ceramics studio (artesanias).** One-of-a-kind pieces with 1 unit of inventory and
-  "hide when sold out". Nationwide shipping and pickup at the studio.
+  *Hide automatically when sold out*. Nationwide shipping and pickup at the studio.
 - **Corner store (abarrotes).** Pickup and delivery in the neighborhood; customers buy
   as guests. The team checks **Orders → Pending** every morning.
 - **Beauty products (belleza).** Kits sold as bundles, payment with Stripe and a
@@ -896,10 +897,10 @@ In the panel, you can swipe wide tables (orders, inventory) sideways.
 | What happens | Why it usually happens | What to do |
 |---|---|---|
 | The confirmation or password reset email doesn't arrive | It's in spam, or the store hasn't set up its mail server yet | Check your spam folder. In the meantime you can buy as a guest. Team: technical manual, *Email*. |
-| "The link isn't valid" | It was already used or it expired | Request a new one. |
+| "The link in the email isn't valid or has expired" | It was already used or it expired | Request a new one. |
 | "Your account doesn't have access to the panel" | The account isn't set up as a team member or is inactive | An admin sets it up (technical manual, 4.2). |
 | **Settings** doesn't appear, or you're sent back to the home screen | Your account is staff, not admin | Ask an admin to change your role. |
-| A product doesn't appear in the store | It's deactivated, or it sold out with *hide when sold out* on | Check **Products** and **Inventory**. |
+| A product doesn't appear in the store | It's deactivated, or it sold out with *Hide automatically when sold out* on | Check **Products** and **Inventory**. |
 | Checkout says there's no delivery to your zone | The neighborhood isn't in **Delivery zones** | Add it in **Settings** or choose another delivery method. |
 | "Pay online now" doesn't show up | The store hasn't turned it on or its keys are missing | Technical manual, section 14. |
 | I paid online and the order says "Pending" | The store moves the **order status** forward; the **payment** is shown in the details | In the details, the payment should say **Paid**. If it's still pending after a few minutes, the store checks the provider's notification (technical manual, 14.5). |
@@ -972,7 +973,7 @@ hosting, the domain and the online payment provider's fee. Details in the README
 | Payment status | Whether the online payment was confirmed: pending, paid or failed. |
 | Online payment | A card payment on the Stripe or Mercado Pago page. |
 | SPEI | Bank transfer in Mexico. |
-| Slug | The part of the web address that identifies a product, such as `verde-clasico`. |
+| Slug | The part of the web address that identifies a product, such as `pan-masa-madre`. |
 | Business type | The configuration that adapts words, categories and fields to what you do. |
 | Environment variable | A setting you enter in your hosting (Vercel, Render) that changes the store without touching code. |
 | Redeploy | Publishing the store again so it picks up changes to the variables. |

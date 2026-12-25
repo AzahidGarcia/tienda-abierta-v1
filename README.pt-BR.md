@@ -1,9 +1,9 @@
-<!-- fuente: README.md 51d0435f1a64 -->
+<!-- fuente: README.md a2b91202ecf3 -->
 # Tienda Abierta
 
 [Español](README.md) · [English](README.en.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · **Português** · [Deutsch](README.de.md)
 
-> O aplicativo, os manuais e as capturas de tela com link nesta página ainda estão em espanhol e estão sendo traduzidos. Se alguma frase soar estranha, abra uma issue com a correção.
+> Os manuais já estão em português. As telas do aplicativo e as capturas continuam em espanhol por enquanto. Se alguma frase soar estranha, abra uma issue com a correção.
 
 ![Uma loja de bairro com seu catálogo no celular, ao lado do painel de pedidos com dados de exemplo](docs/img/portada.png)
 
@@ -64,7 +64,7 @@ negócio e o pagamento online é opcional. O nome quer dizer "loja aberta".
 | Carrinho que fica salvo no navegador | Pedidos com filtros por status e todos os detalhes |
 | Checkout com três formas de entrega: em casa por zonas, retirada na loja ou envio para todo o país | Mudança de status passo a passo; a baixa e a devolução do estoque são automáticas |
 | Cupons de porcentagem ou de valor fixo | Produtos com campos que se adaptam ao seu tipo de negócio |
-| Pagamento online com Stripe ou Mercado Pago (opcional) ou "entramos em contato para o pagamento" | Estoque com ajustes registrados e opção de ocultar o produto quando acaba |
+| Pagamento online com Stripe ou Mercado Pago (opcional) ou "vamos entrar em contato para o pagamento" | Estoque com ajustes registrados e opção de ocultar o produto quando acaba |
 | Conta opcional: histórico, detalhes e cancelamento de um pedido pendente | Cupons, clientes, textos da página inicial e zonas de entrega |
 | Aviso de privacidade com os seus dados | `/instalar`: confere a instalação e cria a primeira conta |
 | A aparência da sua marca: cores, fontes e página inicial | Editor de aparência com prévia e 5 temas |
@@ -97,7 +97,7 @@ desktop ([testes](e2e/README.md)).
 |---|---|---|---|
 | <img src="docs/img/celular/tienda-catalogo.png" width="180" alt="Catálogo no celular"> | <img src="docs/img/celular/checkout-4-recoger.png" width="180" alt="Checkout no celular"> | <img src="docs/img/celular/cuenta-pedidos.png" width="180" alt="Meus pedidos no celular"> | <img src="docs/img/celular/panel-pedido-detalle.png" width="180" alt="Painel no celular"> |
 
-Todas as telas, explicadas passo a passo, estão no [manual do usuário](docs/manual-usuario.md).
+Todas as telas, explicadas passo a passo, estão no [manual do usuário](docs/pt-BR/manual-usuario.md).
 
 ---
 
@@ -115,8 +115,8 @@ antes de salvar, e a loja se atualiza em alguns segundos.
 
 | Quem | O que pode mudar | Onde |
 |---|---|---|
-| Sem programar | Tema, 5 cores, fonte dos títulos e do texto, maiúsculas, cantos, produtos por linha, ordem e visibilidade das seções da página inicial | Painel → Aparência ([manual](docs/manual-usuario.md#apariencia-solo-administración)) |
-| Programando | Novos temas, novas fontes, novas seções da página inicial, tokens de design | `packages/shared/apariencia.ts`, `globals.css` e `lib/fuentes.ts` de cada aplicativo ([manual técnico](docs/manual-tecnico.md#17-apariencia-temas-y-tokens-de-diseño)) |
+| Sem programar | Tema, 5 cores, fonte dos títulos e do texto, maiúsculas, cantos, produtos por linha, ordem e visibilidade das seções da página inicial | Painel → Aparência ([manual](docs/pt-BR/manual-usuario.md#aparência-só-administração)) |
+| Programando | Novos temas, novas fontes, novas seções da página inicial, tokens de design | `packages/shared/apariencia.ts`, `globals.css` e `lib/fuentes.ts` de cada aplicativo ([manual técnico](docs/pt-BR/manual-tecnico.md#17-aparência-temas-e-tokens-de-design)) |
 
 O editor avisa quando uma cor fica difícil de ler (contraste menor que 4,5:1) e recusa
 cores escritas de forma errada. Só a administração pode salvar mudanças.
@@ -133,7 +133,7 @@ só conhece as telas que o perfil de cada conta pode usar.
 
 ![Assistente de IA no painel (modo de teste)](docs/img/escritorio/asistente.png)
 
-Variáveis, provedores e proteções: [manual técnico, seção 19](docs/manual-tecnico.md#19-asistente-de-ia).
+Variáveis, provedores e proteções: [manual técnico, seção 19](docs/pt-BR/manual-tecnico.md#19-assistente-de-ia).
 
 ---
 
@@ -153,8 +153,8 @@ contexto: o que você vende, o que quer mudar e os arquivos indicados.
 Antes de publicar o que a IA mudou: revise o diff, rode `npm test`,
 `npm run type-check` e os testes e2e, e experimente em uma branch. O guia completo,
 com exemplos de instruções para copiar, está no
-[manual do usuário](docs/manual-usuario.md#cómo-pedirle-a-una-ia-que-te-ayude-a-editarlo-o-adaptarlo-a-tu-negocio)
-(sem programar) e no [manual técnico](docs/manual-tecnico.md#18-cómo-pedirle-a-una-ia-que-te-ayude-a-editarlo-o-adaptarlo-a-tu-negocio) (programando).
+[manual do usuário](docs/pt-BR/manual-usuario.md#como-pedir-a-uma-ia-que-ajude-você-a-editar-ou-adaptar-a-loja-ao-seu-negócio)
+(sem programar) e no [manual técnico](docs/pt-BR/manual-tecnico.md#18-como-pedir-a-uma-ia-que-ajude-você-a-editar-ou-adaptar-a-loja-ao-seu-negócio) (programando).
 
 ---
 
@@ -176,10 +176,10 @@ flowchart LR
 
 | Manual | Para quem | O que traz |
 |---|---|---|
-| [Manual do usuário](docs/manual-usuario.md) | Clientes, equipe e dono | Cada tela com capturas, fluxogramas, perfis e permissões, exemplos por tipo de negócio, solução de problemas, perguntas frequentes e glossário. |
-| [Manual técnico](docs/manual-tecnico.md) | Quem instala ou mantém | Arquitetura em diagramas, instalação com capturas, variáveis, e-mail, backups, pagamento online, assistente de IA, testes e glossário técnico. |
-| [Decisões padrão](docs/DECISIONES.md) | Quem adapta | Por que ela vem configurada assim. |
-| [Operação](docs/OPERACION.md) | Quem mantém | Backups, monitoramento e recuperação. |
+| [Manual do usuário](docs/pt-BR/manual-usuario.md) | Clientes, equipe e dono | Cada tela com capturas, fluxogramas, perfis e permissões, exemplos por tipo de negócio, solução de problemas, perguntas frequentes e glossário. |
+| [Manual técnico](docs/pt-BR/manual-tecnico.md) | Quem instala ou mantém | Arquitetura em diagramas, instalação com capturas, variáveis, e-mail, backups, pagamento online, assistente de IA, testes e glossário técnico. |
+| [Decisões padrão](docs/pt-BR/DECISIONES.md) | Quem adapta | Por que ela vem configurada assim. |
+| [Operação](docs/pt-BR/OPERACION.md) | Quem mantém | Backups, monitoramento e recuperação. |
 
 ---
 
@@ -213,7 +213,7 @@ Render). Todas têm plano gratuito para começar; leia a observação sobre
 4. **Copie suas chaves do Supabase** em *Project Settings > API*: a URL do
    projeto, a chave `anon` e a chave `service_role` (esta é secreta).
 5. **Publique a loja e o painel** com os botões e preencha as variáveis que o
-   formulário pedir (o que é cada uma: [variáveis](docs/manual-tecnico.md#5-variables-de-entorno)).
+   formulário pedir (o que é cada uma: [variáveis](docs/pt-BR/manual-tecnico.md#5-variáveis-de-ambiente)).
 
    | Vercel (um botão por aplicativo) | Render (os dois aplicativos juntos) |
    |---|---|
@@ -237,7 +237,7 @@ Render). Todas têm plano gratuito para começar; leia a observação sobre
    (*Contenido*, os textos da página inicial) e *Configurações* (*Configuración*,
    zonas de entrega e frete).
 9. **Configure o e-mail** para que seus clientes recebam a confirmação da
-   conta ([manual técnico, seção 6](docs/manual-tecnico.md#6-correo-confirmar-cuenta-y-recuperar-contraseña)).
+   conta ([manual técnico, seção 6](docs/pt-BR/manual-tecnico.md#6-e-mail-confirmar-a-conta-e-recuperar-a-senha)).
 10. **(Opcional) Ative o pagamento online** com Stripe ou Mercado Pago:
     [Pagamento online](#pagamento-online-opcional).
 
@@ -257,7 +257,7 @@ Node.js. O que dizem hoje os planos gratuitos (consulta feita em 18 de dezembro 
 | Netlify Free | 300 créditos por mês com limite fixo, sem recarga automática; é descrito como ideal para experimentos pequenos. A página de preços não menciona uso comercial. | [Preços](https://netlify.com/pricing) e [planos por créditos](https://docs.netlify.com/manage/billing/billing-for-credit-based-plans/credit-based-pricing-plans/) |
 
 Na Netlify não há botão: crie dois sites a partir do mesmo repositório, um com
-*Base directory* `storefront` e outro com `backoffice` ([manual técnico, 4.3](docs/manual-tecnico.md#43-tienda-y-panel)).
+*Base directory* `storefront` e outro com `backoffice` ([manual técnico, 4.3](docs/pt-BR/manual-tecnico.md#43-loja-e-painel)).
 
 ---
 
@@ -361,7 +361,7 @@ por variáveis (`NEXT_PUBLIC_NOMBRE_NEGOCIO`, `NEXT_PUBLIC_ESLOGAN`, `NEXT_PUBLI
 | `belleza` | Pele, Cabelo, Maquiagem, Kits | Apresentação | O anterior mais ingredientes, selo "sem conservantes" e conteúdo líquido | envio, retirada |
 
 Para acrescentar um nicho, copie um preset em `packages/shared/nichos.ts`. Não é
-preciso mexer no banco de dados ([manual técnico, seção 12](docs/manual-tecnico.md#12-nichos-y-personalización-sin-código)).
+preciso mexer no banco de dados ([manual técnico, seção 12](docs/pt-BR/manual-tecnico.md#12-nichos-e-personalização-sem-código)).
 
 ### Comandos
 
@@ -428,11 +428,11 @@ STRIPE_WEBHOOK_SECRET=...       # ou MERCADOPAGO_WEBHOOK_SECRET=... (recomendado
 e cadastre no provedor a URL de notificação: `<url-de-tu-tienda>/api/pagos-en-linea/aviso`.
 Se faltar algo, a loja não cai: continua funcionando sem pagamento online e
 registra isso no log. Chaves de teste, modo real e taxas:
-[manual técnico, seção 14](docs/manual-tecnico.md#14-pago-en-línea-opcional).
+[manual técnico, seção 14](docs/pt-BR/manual-tecnico.md#14-pagamento-online-opcional).
 
 ## Operação
 
-Backups, monitoramento, recuperação e retenção de dados: [docs/OPERACION.md](docs/OPERACION.md).
+Backups, monitoramento, recuperação e retenção de dados: [docs/OPERACION.md](docs/pt-BR/OPERACION.md).
 
 ## Segurança
 

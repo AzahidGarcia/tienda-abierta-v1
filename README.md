@@ -61,7 +61,7 @@ y el pago en línea es opcional.
 | Carrito que se guarda en el navegador | Pedidos con filtros por estado y detalle completo |
 | Checkout con tres formas de entrega: a domicilio por zonas, recoger en tienda o envío a todo el país | Cambio de estado paso a paso; el inventario se descuenta y se devuelve solo |
 | Cupones de porcentaje o monto fijo | Productos con campos que se adaptan a tu tipo de negocio |
-| Pago en línea con Stripe o Mercado Pago (opcional) o "te contactamos para el pago" | Inventario con ajustes registrados y ocultar al agotarse |
+| Pago en línea con Stripe o Mercado Pago (opcional) o "te contactaremos para el pago" | Inventario con ajustes registrados y ocultar al agotarse |
 | Cuenta opcional: historial, detalle y cancelar un pedido pendiente | Cupones, clientes, textos de la portada y zonas de entrega |
 | Aviso de privacidad con tus datos | `/instalar`: revisa la instalación y crea la primera cuenta |
 | Tu propia apariencia: colores, fuentes y portada | Editor de apariencia con vista previa y 5 temas |
@@ -270,7 +270,7 @@ sea de estas versiones o más nuevo:
 | Firefox | 111 (marzo 2023) | |
 | Safari | 16.4 (marzo 2023) | iPhone y iPad con iOS/iPadOS 16.4 o más nuevo; en iPhone todos los navegadores usan el motor de Safari |
 
-Las versiones salen de lo que exigen Next.js 16 ([navegadores soportados](https://nextjs.org/docs/architecture/supported-browsers)); están
+Las versiones salen de lo que exige Next.js 16 ([navegadores soportados](https://nextjs.org/docs/architecture/supported-browsers)); están
 fijadas en `browserslist` de `storefront/package.json` y `backoffice/package.json`. Internet Explorer y navegadores más
 viejos no funcionan.
 

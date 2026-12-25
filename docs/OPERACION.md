@@ -23,7 +23,7 @@ pg_dump "$DB_URL" --schema=public --data-only   -Fc -f "respaldo_datos_$(date +%
   de Supabase. Contienen nombres, teléfonos y direcciones de clientes: nunca en un repo, un chat o una
   carpeta compartida sin cifrar.
 - Las imágenes de productos en Storage no van en
-  `pg_dump`. Descárgalos con la CLI de Supabase o desde el panel.
+  `pg_dump`. Descárgalas con la CLI de Supabase o desde el panel.
 - Frecuencia sugerida: diaria si hay movimiento diario; al menos semanal.
 - Conserva 4 semanales y 3 mensuales; borra los más viejos.
 

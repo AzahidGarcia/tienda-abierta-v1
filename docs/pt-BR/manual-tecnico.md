@@ -1,4 +1,4 @@
-<!-- fuente: docs/manual-tecnico.md c9be73ce7e2d -->
+<!-- fuente: docs/manual-tecnico.md 16d451ce9438 -->
 # Manual técnico · Tienda Abierta
 
 [Español](../manual-tecnico.md) · [English](../en/manual-tecnico.md) · [简体中文](../zh-CN/manual-tecnico.md) · [日本語](../ja/manual-tecnico.md) · **Português** · [Deutsch](../de/manual-tecnico.md)
@@ -8,14 +8,14 @@
 
 Para quem instala, publica ou mantém a Tienda Abierta. Traz diagramas da
 arquitetura e dos fluxos, e capturas reais da instalação guiada. As
-seções 4, 5, 12 a 14 e 19 também servem para quem não programa; as demais supõem que
+seções 4, 5, 12 a 14 e 19 também servem para quem não programa; as demais partem do princípio de que
 você sabe usar um terminal e Git, não que conhece este código. O uso diário (loja
 e painel) está no [manual do usuário](manual-usuario.md).
 
 **Índice**
 
-1. [Como está montado](#1-como-está-montado)
-2. [Stack gratuito e seus limites](#2-stack-gratuito-e-seus-limites)
+1. [Como tudo se encaixa](#1-como-tudo-se-encaixa)
+2. [A stack gratuita e seus limites](#2-a-stack-gratuita-e-seus-limites)
 3. [Instalação local](#3-instalação-local)
 4. [Instalação em produção, passo a passo](#4-instalação-em-produção-passo-a-passo)
 5. [Variáveis de ambiente](#5-variáveis-de-ambiente)
@@ -58,7 +58,7 @@ flowchart TD
 
 ---
 
-## 1. Como está montado
+## 1. Como tudo se encaixa
 
 ```mermaid
 flowchart LR
@@ -139,7 +139,7 @@ custo do envio), `cms_content` (textos da página inicial), `product_images`,
   `cambiar_estado_pedido()` (migração 004) valida cada transição. Um trigger
   dá baixa no estoque ao confirmar e devolve ao cancelar.
   `packages/shared/estados-pedido.ts` é a cópia para a interface, e um teste
-  verifica se as duas coincidem.
+  verifica se as duas são iguais.
 - **Staff**: tabela `staff_profiles` (perfis `admin` e `staff`). `backoffice/proxy.ts`
   tira do painel quem não é staff ativo, e cada página e ação confere de novo
   com `requireStaff()` ou `requireAdmin()` (`backoffice/lib/auth.ts`).
@@ -153,12 +153,12 @@ custo do envio), `cms_content` (textos da página inicial), `product_images`,
 
 ---
 
-## 2. Stack gratuito e seus limites
+## 2. A stack gratuita e seus limites
 
-Números lidos nas páginas oficiais em 18 de dezembro de 2026. Confira antes
+Números consultados nas páginas oficiais em 18 de dezembro de 2026. Confira antes
 de decidir: eles mudam sem aviso.
 
-| Peça | Serviço | O que dá de graça | O que é preciso saber |
+| Componente | Serviço | O que oferece de graça | O que é preciso saber |
 |---|---|---|---|
 | Banco, Auth e arquivos | Supabase Free | 500 MB de banco, 1 GB de arquivos, 5 GB de transferência, 50.000 usuários ativos por mês, 2 projetos ativos | **Sem backups automáticos** (seção 8). O projeto **é pausado depois de 1 semana sem atividade**. |
 | E-mail da conta | SMTP próprio (Resend, Brevo ou Gmail) | Resend: 3.000 por mês e 100 por dia com domínio verificado. Brevo: 300 por dia. Gmail pessoal: até 500 por dia. | O e-mail do Supabase **não chega aos seus clientes** (seção 6). |
@@ -169,9 +169,9 @@ de decidir: eles mudam sem aviso.
 | Avisos de pedido | Slack (webhook de entrada) | Incluído no Slack gratuito | Opcional. |
 | Domínio | Qualquer registrador | — | Tem custo anual. Você precisa dele para que os e-mails cheguem bem. |
 
-Observação honesta: com o stack 100% gratuito a loja funciona para testes e para
-volume baixo, mas a hospedagem de uma loja que vende não cabe no plano gratuito
-da Vercel, e o Render Free entra em repouso. É a peça que hoje obriga a pagar ou a
+Sendo sincero: com a stack 100% gratuita, a loja funciona para testes e para
+poucos pedidos, mas a hospedagem de uma loja que vende não cabe no plano gratuito
+da Vercel, e o Render Free entra em repouso. É o item que hoje obriga a pagar ou a
 escolher com cuidado. **Quem decide a hospedagem**: quem instala a loja; o
 código não depende de nenhuma.
 
@@ -182,7 +182,7 @@ provedor cobra a própria taxa por venda, que ele define e que muda com o tempo.
 
 ## 3. Instalação local
 
-Requisitos: Node.js 20.9 ou mais novo, [Supabase CLI](https://supabase.com/docs/guides/cli) e Docker.
+Requisitos: Node.js 20.9 ou superior, [Supabase CLI](https://supabase.com/docs/guides/cli) e Docker.
 
 ```bash
 git clone <este-repo> && cd tienda-abierta-v1
@@ -199,8 +199,8 @@ npm run dev:panel                        # http://localhost:3001 (outro terminal
 Staff de exemplo: `admin@example.org` / `dev-password-123` (só local). Os
 e-mails locais aparecem no Inbucket/Mailpit, no endereço que o `supabase start` mostra.
 
-Os dados de exemplo (`seed.sql`) são de uma casa de sucos: use `NEXT_PUBLIC_NICHO=alimentos`
-nos dois `.env.local` para que as categorias e as páginas de produto coincidam.
+Os dados de exemplo (`seed.sql`) são de uma padaria que também vende mantimentos e bebidas: use `NEXT_PUBLIC_NICHO=alimentos`
+nos dois `.env.local` para que as categorias e as páginas de produto fiquem de acordo.
 
 ---
 
@@ -217,7 +217,7 @@ O caminho curto, sem CLI nem terminal (o mesmo do README):
    uma única vez, em um projeto novo. Esse arquivo junta todas as migrações em
    ordem; ele é gerado de novo com `npm run sql:instalacion` e o CI confere se está atualizado.
 3. Publique a loja e o painel (botões do README ou seção 4.3) com as variáveis
-   da seção 5. No painel, acrescente `CLAVE_INSTALACION`.
+   da seção 5. No painel, adicione `CLAVE_INSTALACION`.
 4. Abra `https://<tu-panel>/instalar`.
 
 **Lista de verificação de `/instalar`**. Cada linha aparece com ✓ (pronto),
@@ -240,7 +240,7 @@ O caminho curto, sem CLI nem terminal (o mesmo do README):
 **Primeira conta**: enquanto não existir nenhum admin, `/instalar` mostra um
 formulário (chave de instalação, nome, e-mail e senha de 12 caracteres ou
 mais). Só funciona se `CLAVE_INSTALACION` existir no painel e a chave digitada
-coincidir; são permitidas 5 tentativas por IP a cada 15 minutos. Ele cria o usuário já
+for igual; são permitidas 5 tentativas por IP a cada 15 minutos. Ele cria o usuário já
 confirmado no Supabase Auth e a linha dele em `staff_profiles` com o perfil `admin`.
 Quando já há um admin, o formulário some: sem sessão, a página só diz
 que o sistema está instalado; com sessão de admin, mostra a lista completa.
@@ -275,7 +275,7 @@ que o sistema está instalado; com sessão de admin, mostra a lista completa.
 
 ### 4.2 Primeira conta do painel
 
-O mais fácil é `/instalar` (seção 4.0). À mão, pelo Supabase:
+O mais fácil é `/instalar` (seção 4.0). Manualmente, pelo Supabase:
 
 1. *Authentication → Users → Add user*: e-mail e senha, com **Auto Confirm User**.
 2. Com o `UID` da conta, no *SQL Editor*:
@@ -397,7 +397,7 @@ ser pouco em uma campanha: o Brevo dá mais margem de graça.
 
 ### Como configurar (exemplo com o Resend)
 
-1. Crie a conta, acrescente seu domínio e crie os registros DNS que ele pede.
+1. Crie a conta, adicione seu domínio e crie os registros DNS que ele pede.
 2. Crie uma API key.
 3. Supabase → *Authentication → Emails → SMTP Settings*: host `smtp.resend.com`,
    porta `465`, usuário `resend`, senha: a API key. Remetente
@@ -425,7 +425,7 @@ O Supabase inclui TOTP (código de um app autenticador) de graça em todos os pl
 **A Tienda Abierta ainda não usa.** Para o painel vale a pena: quem entra ali
 vê dados de clientes e muda pedidos. O Consultorio Abierto já tem isso implementado
 (`lib/mfa.ts`, `/seguridad`, `/verificar-2fa` e a migração 047); o mesmo
-padrão se aplica aqui sobre `staff_profiles`. Para clientes não é recomendado: acrescenta
+padrão se aplica aqui sobre `staff_profiles`. Para clientes não é recomendado: cria
 atrito à compra.
 
 ---
@@ -446,7 +446,7 @@ As imagens do Storage são copiadas à parte.
 
 ## 9. Mapa de dependências e `npm run impacto`
 
-- **`docs/MAPA.md`** é gerado sozinho: para cada módulo central (lista em
+- **`docs/MAPA.md`** é gerado automaticamente: para cada módulo central (lista em
   `scripts/mapa/config.json`), mostra cada função exportada, quantas vezes é usada
   e qual arquivo e função a chama (Página, API, Ação, Componente, Módulo ou Infra).
   No fim, lista as funções SQL, seus triggers e políticas, e o que chama o quê.
@@ -473,10 +473,10 @@ Fluxo para mudar uma regra:
 
 1. `npm run impacto -- <función>` e anote o que testar.
 2. Faça a mudança e teste essas telas.
-3. `npm run mapa` e suba `docs/MAPA.md` no mesmo commit.
+3. Rode `npm run mapa` e inclua `docs/MAPA.md` no mesmo commit.
 
 O CI roda `npm run mapa:check` e falha se o mapa ficou desatualizado. Um módulo central
-novo é acrescentado em `scripts/mapa/config.json`.
+novo é adicionado em `scripts/mapa/config.json`.
 
 ---
 
@@ -506,8 +506,8 @@ flowchart LR
   A --> V{Tudo verde?}
   D --> V
   E --> V
-  V -- Sim --> M[Pode ser unido à main]
-  V -- Não --> X[Corrige-se na branch]
+  V -- Sim --> M[Pode entrar na main]
+  V -- Não --> X[Corrija na branch]
 ```
 
 ---
@@ -519,16 +519,16 @@ flowchart LR
 | O cliente se cadastra e a confirmação nunca chega | Sem SMTP próprio | Seção 6 |
 | "Email address not authorized" | Sem SMTP próprio | Seção 6 |
 | O link do e-mail cai na página inicial | Falta o endereço em *Redirect URLs* | Seção 4.1, passo 3 |
-| "O link não é válido ou já expirou" | Já foi usado ou venceu | Pedir outro |
+| "O link do e-mail não é válido ou já expirou" | Já foi usado ou expirou | Pedir outro |
 | "Sua conta não tem acesso ao painel" | Não está em `staff_profiles` ou está inativa | Seção 4.2 |
 | "Desculpe, ainda não entregamos nessa zona" | Zona sem cadastro | *Configurações → Zonas de entrega* |
 | Um pedido não avança de status | A transição não é permitida ou não há estoque | Leia a mensagem; a tabela fica em `cambiar_estado_pedido()` |
 | O CI falha em `mapa:check` | Você mudou uma regra sem gerar o mapa de novo | `npm run mapa` |
-| O CI falha em `sql:instalacion:check` | Você acrescentou uma migração sem gerar o arquivo de novo | `npm run sql:instalacion` |
+| O CI falha em `sql:instalacion:check` | Você adicionou uma migração sem gerar o arquivo de novo | `npm run sql:instalacion` |
 | Mudei uma variável `NEXT_PUBLIC_*` e nada mudou na tela | Elas são copiadas na compilação | Publique de novo |
 | O painel mostra categorias diferentes das da loja | `NEXT_PUBLIC_NICHO` diferente em cada aplicativo | Coloque o mesmo valor nos dois e publique de novo |
 | "Pagar online agora" não aparece | Falta uma variável do pagamento | Log da loja (`[pagos] ... faltan: ...`) ou `/instalar` |
-| O pagamento foi feito, mas o pedido continua com o pagamento "Pendente" | A notificação não chegou ou a assinatura não coincide | Seção 14.5 |
+| O pagamento foi feito, mas o pedido continua com o pagamento "Pendente" | A notificação não chegou ou a assinatura não confere | Seção 14.5 |
 | `/instalar` diz "O sistema já está instalado" | Já há um admin | Entre com essa conta para ver a lista |
 
 ---
@@ -550,6 +550,8 @@ painel, com o mesmo valor) escolhe um *preset* de `packages/shared/nichos.ts`:
 Cada preset define: slogan e descrição de exemplo, categorias (nome e cor),
 como a variação se chama, os rótulos dos tipos de produto, quais seções
 da página do produto aparecem, o texto de cada selo e os modos de entrega sugeridos.
+A descrição e *Modo de uso e cuidados* não dependem do preset: a página do produto mostra
+as duas em todos os nichos, se o produto tiver esses dados.
 
 **Prioridade** (documentada em `packages/shared/site-config.ts`): vale a variável
 `NEXT_PUBLIC_*` se ela tiver algo escrito; se não, o preset do nicho; se não, o valor
@@ -574,8 +576,8 @@ oferece e como se chamam; um produto antigo com outro tipo continua aparecendo.
 **Dados que um nicho não usa**: ficam ocultos na loja e no painel, mas não são
 apagados do banco. Se você mudar de nicho, eles reaparecem.
 
-**Acrescentar um nicho**: copie um preset em `nichos.ts`, mude o nome e os textos e
-acrescente-o a `NOMBRES_NICHO`. Rode `npm test` (confere se o preset está completo).
+**Adicionar um nicho**: copie um preset em `nichos.ts`, mude o nome e os textos e
+adicione-o a `NOMBRES_NICHO`. Rode `npm test` (confere se o preset está completo).
 
 ---
 
@@ -600,7 +602,7 @@ frete. O cupom dá desconto só nos produtos, não no frete. Os pedidos anterior
 ## 14. Pagamento online (opcional)
 
 Desativado por padrão. Quando está desativado ou falta algo, a loja funciona como
-sempre ("entramos em contato para o pagamento") e o motivo fica no log da loja
+sempre ("Vamos entrar em contato para o pagamento") e o motivo fica no log da loja
 (só nomes de variáveis).
 
 ### 14.1 Como funciona
@@ -612,7 +614,7 @@ sempre ("entramos em contato para o pagamento") e o motivo fica no log da loja
    cliente vê que a loja vai entrar em contato.
 3. O provedor notifica `/api/pagos-en-linea/aviso`. A loja verifica a assinatura
    (400 se não for válida), busca o pedido, compara o valor com `total_cents` (se
-   não coincidir, não marca como pago e deixa um ALERTA no log) e marca
+   não for igual, não marca como pago e registra um ALERTA no log) e marca
    `payment_status` como `paid` ou `failed`. Se a mesma notificação chegar duas vezes,
    nada muda.
 4. A notificação **não muda o status do pedido**: a equipe confirma no painel,
@@ -634,9 +636,9 @@ sequenceDiagram
   P->>T: POST /api/pagos-en-linea/aviso (assinado)
   T->>T: Verifica a assinatura (400 se não for válida)
   T->>D: Compara o valor com total_cents
-  alt coincide
+  alt é igual
     T->>D: payment_status = paid
-  else não coincide
+  else não é igual
     T->>T: ALERTA no log, não marca como pago
   end
   P-->>C: Volta para /pago/gracias ou /pago/cancelado
@@ -702,7 +704,7 @@ Fontes: [criar preferência](https://www.mercadopago.com.br/developers/es/refere
 |---|---|
 | "Pagar online agora" não aparece | `/instalar` ou o log da loja: `[pagos] ... faltan: ...` |
 | O cliente pagou e continua "Pendente" | No provedor, o histórico do webhook: URL correta, resposta 200. Um 400 = segredo errado. |
-| ALERTA de valor no log | O valor cobrado não coincide com o total: confira a cobrança no provedor antes de entregar. |
+| ALERTA de valor no log | O valor cobrado não bate com o total: confira a cobrança no provedor antes de entregar. |
 | Pagamento "Falhou" | O provedor recusou a cobrança; o pedido continua pendente para ser cobrado por fora. |
 
 ---
@@ -711,7 +713,7 @@ Fontes: [criar preferência](https://www.mercadopago.com.br/developers/es/refere
 
 As imagens de `docs/img/` são capturas reais feitas com o Playwright sobre um
 banco local com dados inventados (`supabase/seed.sql` mais
-`scripts/manuales/datos-demo.sql`, que acrescenta nomes de exemplo, pedidos em cada
+`scripts/manuales/datos-demo.sql`, que adiciona nomes de exemplo, pedidos em cada
 status e um custo de envio). Para gerá-las de novo depois de mudar telas:
 
 1. Suba o Supabase local, a loja e o painel como em `e2e/README.md`, com
@@ -757,8 +759,8 @@ status e um custo de envio). Para gerá-las de novo depois de mudar telas:
 
 ## 17. Aparência: temas e tokens de design
 
-A aparência tem duas portas que usam a mesma coisa por dentro: o editor do painel
-(sem programar) e alguns poucos arquivos (programando). A loja e o painel leem a
+Há duas formas de mudar a aparência, e as duas usam a mesma base: o editor do painel
+(sem programar) e alguns poucos arquivos (com código). A loja e o painel leem a
 mesma configuração.
 
 ```mermaid
@@ -775,14 +777,14 @@ flowchart LR
 
 | Arquivo | O que há nele | Quando mexer |
 |---|---|---|
-| `packages/shared/apariencia.ts` | Temas, fontes, seções da página inicial, validação (`normalizarApariencia`), contraste e `variablesApariencia` | Acrescentar ou mudar um tema, uma fonte ou uma seção |
+| `packages/shared/apariencia.ts` | Temas, fontes, seções da página inicial, validação (`normalizarApariencia`), contraste e `variablesApariencia` | Adicionar ou mudar um tema, uma fonte ou uma seção |
 | `storefront/app/globals.css`, `backoffice/app/globals.css` | Tokens com os valores do tema padrão | Mudar o tema padrão sem o painel |
-| `storefront/tailwind.config.ts`, `backoffice/tailwind.config.ts` | Ligam os tokens às classes (`brand.accent`, `font-display`, `rounded-tema`) | Acrescentar um token |
-| `storefront/lib/fuentes.ts`, `backoffice/lib/fuentes.ts` | Fontes do Google com `next/font` (`preload: false`) | Acrescentar uma fonte |
+| `storefront/tailwind.config.ts`, `backoffice/tailwind.config.ts` | Ligam os tokens às classes (`brand.accent`, `font-display`, `rounded-tema`) | Adicionar um token |
+| `storefront/lib/fuentes.ts`, `backoffice/lib/fuentes.ts` | Fontes do Google com `next/font` (`preload: false`) | Adicionar uma fonte |
 | `storefront/lib/apariencia.ts`, `backoffice/lib/apariencia.ts` | `leerApariencia()`: lê a configuração com a chave pública e a guarda por 10 s | Raramente |
 | `backoffice/app/actions/apariencia.ts` | Salva (só admin) e atualiza as páginas | Raramente |
 | `backoffice/components/apariencia/editor-apariencia.tsx` | A tela do editor e a prévia | Mudar o editor |
-| `supabase/migrations/007_apariencia.sql` | Acrescenta `apariencia` às chaves de `app_config` que o público pode ler | Não é preciso |
+| `supabase/migrations/007_apariencia.sql` | Adiciona `apariencia` às chaves de `app_config` que o público pode ler | Não é preciso |
 
 **Tokens.** As telas usam classes que leem variáveis CSS, nunca cores fixas:
 
@@ -798,13 +800,13 @@ flowchart LR
 As cores são guardadas como `"R G B"` (por exemplo `180 83 42`) para que o Tailwind
 possa aplicar opacidade: `bg-brand-accent/10`.
 
-### Acrescentar um tema
+### Adicionar um tema
 
 1. Em `packages/shared/apariencia.ts`, copie um objeto de `TEMAS` e mude `id`,
    `nombre`, `descripcion`, cores, fontes, cantos e colunas.
 2. Rode `npm test`: o teste de contraste confere o texto sobre o fundo e o
    texto branco dos botões sobre a cor de destaque (4,5:1).
-3. O tema aparece sozinho no editor.
+3. O tema aparece automaticamente no editor.
 
 ```ts
 {
@@ -818,19 +820,19 @@ possa aplicar opacidade: `bg-brand-accent/10`.
 },
 ```
 
-### Acrescentar uma fonte
+### Adicionar uma fonte
 
 1. Em `storefront/lib/fuentes.ts` **e** `backoffice/lib/fuentes.ts`, importe a fonte de
    `next/font/google` com `preload: false` e uma `variable` nova. O `next/font`
    exige as opções escritas literalmente em cada chamada.
-2. Acrescente-a a `clasesFuentes` nos dois arquivos.
+2. Adicione-a a `clasesFuentes` nos dois arquivos.
 3. Registre-a em `FUENTES` de `packages/shared/apariencia.ts` com a mesma variável.
 
-### Acrescentar uma seção à página inicial
+### Adicionar uma seção à página inicial
 
-1. Acrescente-a a `SECCIONES_PORTADA` em `packages/shared/apariencia.ts`.
-2. Em `storefront/app/page.tsx`, crie o bloco dela e acrescente-o ao objeto de seções.
-3. Acrescente a miniatura dela em `VistaPrevia` do editor.
+1. Adicione-a a `SECCIONES_PORTADA` em `packages/shared/apariencia.ts`.
+2. Em `storefront/app/page.tsx`, crie o bloco dela e adicione-o ao objeto de seções.
+3. Adicione a miniatura dela em `VistaPrevia` do editor.
 4. As aparências salvas antes recebem a seção no fim (`normalizarApariencia`
    completa as que faltarem).
 
@@ -856,7 +858,7 @@ troque o quadrado por um `<Image>` de `next/image`.
 
 ## 18. Como pedir a uma IA que ajude você a editar ou adaptar a loja ao seu negócio
 
-Serve com qualquer assistente: ChatGPT, Claude, Gemini, Copilot, Cursor ou outro. A
+Funciona com qualquer assistente: ChatGPT, Claude, Gemini, Copilot, Cursor ou outro. A
 IA trabalha melhor quando sabe **o que é o projeto, o que você quer e no que ela não deve mexer**.
 
 ```mermaid
@@ -872,7 +874,7 @@ flowchart TD
   H --> I[Publique]
 ```
 
-### Contexto que convém dar sempre
+### Contexto que vale a pena dar sempre
 
 1. O que é: "Tienda Abierta, monorepo com Next.js 16 (loja em `storefront/`, painel
    em `backoffice/`), código compartilhado em `packages/shared/`, Supabase (Postgres
@@ -887,7 +889,7 @@ flowchart TD
 |---|---|---|
 | Cores, fontes, temas | `packages/shared/apariencia.ts`, `globals.css` e `lib/fuentes.ts` de cada aplicativo | Contraste de 4,5:1 (rode `npm test`), usar tokens e não cores fixas |
 | Textos, categorias, palavras | `packages/shared/nichos.ts`, `packages/shared/site-config.ts` | Que o preset fique completo (`npm test` confere) |
-| Novo tipo de negócio (nicho) | `packages/shared/nichos.ts` e a seção [12](#12-nichos-e-personalização-sem-código) | Acrescentá-lo a `NOMBRES_NICHO` |
+| Novo tipo de negócio (nicho) | `packages/shared/nichos.ts` e a seção [12](#12-nichos-e-personalização-sem-código) | Adicioná-lo a `NOMBRES_NICHO` |
 | Um campo novo em produtos ou pedidos | O formulário (`backoffice/components/...`), a ação (`backoffice/app/actions/products.ts` ou `orders.ts`), `storefront/app/actions/checkout.ts` se for o caso, uma migração nova em `supabase/migrations/` e `packages/shared/database.types.ts` | Migração nova numerada (não editar as antigas), RLS, `npm run sql:instalacion` |
 | Um fluxo (checkout, status, cupons, pagamentos) | `docs/MAPA.md`, `packages/shared/estados-pedido.ts`, `cupones.ts`, `dinero.ts` ou `pagos-config.ts` com os testes deles | Que a regra fique em `packages/shared` com teste; quem calcula o total é o servidor |
 | O que o assistente de IA sabe ou um provedor novo | `packages/shared/asistente.ts` com `asistente.test.ts` e a seção [19](#19-assistente-de-ia) | Sem ferramentas nem acesso ao banco; o guia de cada perfil igual ao menu |
@@ -901,44 +903,44 @@ flowchart TD
 **Cores**
 
 ```text
-Uso Tienda Abierta (Next.js + Tailwind). Te paso packages/shared/apariencia.ts.
-Agrega un tema "Olivo" para una tienda de productos naturales: acento verde olivo,
-fondo arena claro, títulos con Fraunces y texto con Manrope, 3 productos por fila.
-Respeta el formato de TEMAS y un contraste de 4.5:1 o más. Solo cambia ese archivo
-y comenta lo que agregues.
+Uso a Tienda Abierta (Next.js + Tailwind). Segue o arquivo packages/shared/apariencia.ts.
+Adicione um tema "Olivo" para uma loja de produtos naturais: destaque verde-oliva,
+fundo areia claro, títulos em Fraunces e texto em Manrope, 3 produtos por linha.
+Respeite o formato de TEMAS e um contraste de 4,5:1 ou mais. Mude só esse arquivo
+e comente o que você adicionar.
 ```
 
 **Textos**
 
 ```text
-Te paso packages/shared/nichos.ts. Reescribe tagline, descripción y categorías del
-preset `artesanias` para un taller de cerámica en Puebla. Tono cálido y claro.
-Mantén la estructura del preset para que pase `npm test`.
+Segue o arquivo packages/shared/nichos.ts. Reescreva a tagline, a descrição e as categorias do
+preset `artesanias` para um ateliê de cerâmica em Puebla. Tom acolhedor e claro.
+Mantenha a estrutura do preset para que `npm test` passe.
 ```
 
 **Novo nicho**
 
 ```text
-Quiero usar Tienda Abierta para una florería. Te paso nichos.ts y la sección 12 del
-manual técnico. Crea el preset `floreria` (categorías, variante "Tamaño", secciones
-de la ficha y entrega sugerida), agrégalo a NOMBRES_NICHO y dime qué pruebas correr.
+Quero usar a Tienda Abierta para uma floricultura. Seguem o nichos.ts e a seção 12 do
+manual técnico. Crie o preset `floreria` (categorias, variação "Tamanho", seções
+da página do produto e entrega sugerida), adicione-o a NOMBRES_NICHO e me diga quais testes rodar.
 ```
 
 **Campo novo**
 
 ```text
-Necesito guardar "mensaje para la tarjeta" en cada pedido. Te paso
-storefront/app/actions/checkout.ts, el formulario del checkout y el detalle del
-pedido en el panel. Propón primero un plan (migración nueva, validación, checkout,
-panel). Después escribe el código con comentarios, la migración y una prueba.
+Preciso salvar uma "mensagem para o cartão" em cada pedido. Seguem
+storefront/app/actions/checkout.ts, o formulário do checkout e a tela de detalhes do
+pedido no painel. Primeiro, proponha um plano (migração nova, validação, checkout,
+painel). Depois, escreva o código com comentários, a migração e um teste.
 ```
 
 **Fluxo**
 
 ```text
-Te paso docs/MAPA.md y packages/shared/cupones.ts con sus pruebas. Quiero cupones
-que solo apliquen a una categoría. Explica qué archivos afecta según el mapa antes
-de cambiar nada.
+Seguem docs/MAPA.md e packages/shared/cupones.ts com os testes. Quero cupons
+que valham só para uma categoria. Explique quais arquivos são afetados, segundo o mapa,
+antes de mudar qualquer coisa.
 ```
 
 ### Como conferir o que a IA mudou
@@ -955,7 +957,7 @@ de cambiar nada.
 
 > [!TIP]
 > Trabalhe em uma branch e abra um pull request: o CI roda todas as verificações antes
-> que a mudança chegue à `main`. Se algo falhar, passe à IA a mensagem de
+> de a mudança chegar à `main`. Se algo falhar, envie à IA a mensagem de
 > erro completa.
 
 ---
@@ -967,7 +969,7 @@ redigir textos (descrições de produto, avisos, respostas a clientes). Vem
 **desativado**. É ativado com variáveis de ambiente do painel e funciona com OpenAI,
 qualquer API compatível, Claude (Anthropic), Gemini ou um modelo próprio.
 
-| Peça | Arquivo |
+| Parte | Arquivo |
 |---|---|
 | Regras: configuração, requisições por provedor, guia por perfil, defesas | `packages/shared/asistente.ts` (testes em `asistente.test.ts`) |
 | API que chama o provedor | `backoffice/app/api/asistente/route.ts` |
@@ -988,19 +990,19 @@ confere se continua assim:
 | Ajuda a redigir textos | Não lê o banco de dados: não vê pedidos, produtos nem clientes reais |
 | Lembra a conversa enquanto a aba está aberta | Não guarda conversas no servidor nem compartilha memória entre pessoas |
 
-O provedor só recebe: o que a pessoa escreve (as últimas 12 mensagens
+O provedor só recebe o que a pessoa escreve (as últimas 12 mensagens
 da conversa), o nome da loja, as palavras do nicho (tipos de
 produto, nome da variação, categorias de exemplo), se a conta é de
 administração ou de funcionário, a tela em que ela está e o guia das
-telas do seu perfil. Nunca o e-mail da pessoa, a chave nem dados do banco.
+telas do perfil dela. Nunca o e-mail da pessoa, a chave nem dados do banco.
 
 Exemplo de uso (a resposta real depende do modelo):
 
 ```text
-Persona: ¿Cómo cancelo un pedido que ya confirmé?
-Asistente: 1. Abre Pedidos y entra al pedido.
-           2. En "Estado del pedido" elige Cancelado (se puede antes de Entregado).
-           3. Las existencias regresan solas al inventario.
+Pessoa: Como cancelo um pedido que já confirmei?
+Assistente: 1. Abra Pedidos e entre no pedido.
+            2. Em "Status do pedido", escolha "Cancelar pedido" (dá para fazer isso até antes de Entregue).
+            3. As unidades voltam sozinhas para o estoque.
 ```
 
 Se alguém pergunta "quantos pedidos tive hoje?", o assistente responde que não vê
@@ -1018,7 +1020,7 @@ a hospedagem a aplica ao reiniciar ou publicar o painel de novo.
 | `ASISTENTE_MODELO` | Nome do modelo exatamente como o provedor pede. Obrigatório, exceto com `demo` | (vazio) | Não |
 | `ASISTENTE_LLAVE` | Chave da API. Obrigatória com `anthropic` e `gemini`; opcional com `openai` (os modelos locais não usam) | (vazio) | **Sim** |
 | `ASISTENTE_URL` | Endereço base da API, sem `/` no final. Deve começar com `http://` ou `https://` | O do provedor: `https://api.openai.com/v1`, `https://api.anthropic.com/v1` ou `https://generativelanguage.googleapis.com/v1beta` | Não |
-| `ASISTENTE_MAX_TOKENS` | Tamanho máximo de cada resposta, em tokens (inteiro positivo, teto de 8000). Um valor estranho é ignorado | `800` | Não |
+| `ASISTENTE_MAX_TOKENS` | Tamanho máximo de cada resposta, em tokens (inteiro positivo, teto de 8000). Um valor inválido é ignorado | `800` | Não |
 
 Se faltar algo, o painel não cai: o assistente fica desativado e a administração vê
 o que falta ao abri-lo (por exemplo, "Falta o nome do modelo na variável
@@ -1056,7 +1058,7 @@ ASISTENTE_LLAVE=tu-llave-aqui
 | Mistral | `https://api.mistral.ai/v1` |
 | DeepSeek | `https://api.deepseek.com/v1` |
 
-Confirme a URL na documentação do provedor. O painel acrescenta
+Confirme a URL na documentação do provedor. O painel adiciona
 `/chat/completions`. Com a API oficial da OpenAI, o teto de tokens é enviado como
 `max_completion_tokens`; com as compatíveis, como `max_tokens`.
 
@@ -1126,9 +1128,9 @@ nuvem, diz que "é enviado ao provedor de IA que a sua organização configurou"
 Resposta do modo demo:
 
 ```text
-Respuesta de prueba (modo demo): el asistente está funcionando, pero no se consultó
-ningún modelo de IA. Tu pregunta fue: «¿Qué significa Pendiente?». Para respuestas
-reales, configura un proveedor en ASISTENTE_PROVEEDOR.
+Resposta de teste (modo demo): o assistente está funcionando, mas nenhum modelo de IA
+foi consultado. Sua pergunta foi: "O que significa Pendente?". Para respostas
+reais, configure um provedor em ASISTENTE_PROVEEDOR.
 ```
 
 ### 19.5 O caminho de uma pergunta
@@ -1159,22 +1161,23 @@ A defesa principal é que **não há nada para extrair**: o assistente não tem
 ferramentas, não lê o banco e a chave nunca entra no que o modelo vê. Mesmo que
 alguém "convença" o modelo, ele não pode fazer nem ver mais do que a
 pessoa já vê. As outras camadas, cada uma com seu teste (`npm test` roda
-`packages/shared/asistente.test.ts`; a e2e é `e2e/pruebas/27-asistente.spec.ts`):
+`packages/shared/asistente.test.ts`; a e2e é `e2e/pruebas/27-asistente.spec.ts`; os nomes dos testes estão em espanhol, como no
+código, com o significado entre parênteses):
 
 | Defesa | Como funciona | Teste |
 |---|---|---|
-| Permissões por perfil no servidor | É preciso ter sessão ativa da equipe (`leerSesionStaff`): sem sessão, 401; conta que não é da equipe, 403. O perfil sai da sessão (`rolDelPanel`), nunca do navegador; um valor desconhecido conta como `staff`. Os funcionários não recebem o guia de Aparência nem o de Configurações e, se pedirem uma rota de administração, recebem o do Painel de controle | "un rol desconocido se trata como staff", "el personal (staff) no recibe Apariencia ni Configuración", "si el personal manda una ruta de administración…", "solo administración: /apariencia y /settings…"; e2e "sin sesión la API del asistente responde 401" e "mandar proveedor, url o rol en el cuerpo no cambia nada" |
-| Sem ferramentas nem ações | Nenhuma requisição leva `tools`, `functions`, `tool_choice` nem os equivalentes do Claude e do Gemini. Se o provedor pedisse para usar uma ferramenta, `leerRespuesta` ignoraria o pedido e aproveitaria só o texto | "capacidades: solo responde texto…", "ninguna petición declara herramientas…", "si el proveedor pide usar una herramienta, se ignora" |
-| *Prompt injection* | Do corpo só são lidos `mensajes` e `ruta`; cada mensagem só pode ser de `usuario` ou `asistente` (ninguém consegue passar uma mensagem de sistema). A rota do navegador não entra nas instruções (escreve-se a do guia). As instruções trazem regras de segurança (`REGLAS_SEGURIDAD`) como camada extra | "validarMensajes ignora campos extra del cuerpo…", "los mensajes solo pueden ser de usuario o asistente…", "la ruta que manda el navegador no entra en las instrucciones", "las instrucciones traen la sección de Seguridad" |
-| CSRF por `Origin` | Se o navegador enviar `Origin`, o host dele deve ser o do painel (`Host` ou `X-Forwarded-Host`); se não, 403 | "CSRF: un Origin de otro sitio se rechaza…"; e2e "la API rechaza lo que no es JSON (415), cuerpos enormes (413) y otros sitios (403)" |
-| 415 | Só `Content-Type: application/json` | "solo se acepta Content-Type: application/json"; a mesma e2e |
-| 413 | Corpo com mais de 64 KB, contando os bytes reais mesmo que `Content-Length` minta | "cuerpo: se lee si cabe; null si pasa de 64 KB…"; a mesma e2e |
-| 400 | JSON inválido, sem mensagens, mais de 20 mensagens, mensagens vazias ou com mais de 2000 caracteres, ou a última não é da pessoa | "rechaza cuerpos y mensajes inválidos", "máximo 20 mensajes"; e2e "la API rechaza mensajes inválidos" |
-| 429 | Mais de 20 mensagens por minuto por pessoa (conta por `user_id`; uma pessoa não afeta outra) | "el límite de uso cuenta por persona y se reinicia con la ventana" |
+| Permissões por perfil no servidor | É preciso ter sessão ativa da equipe (`leerSesionStaff`): sem sessão, 401; conta que não é da equipe, 403. O perfil sai da sessão (`rolDelPanel`), nunca do navegador; um valor desconhecido conta como `staff`. Os funcionários não recebem o guia de Aparência nem o de Configurações e, se pedirem uma rota de administração, recebem o do Painel de controle | "un rol desconocido se trata como staff" (um perfil desconhecido é tratado como staff), "el personal (staff) no recibe Apariencia ni Configuración" (os funcionários não recebem Aparência nem Configurações), "si el personal manda una ruta de administración…" (se um funcionário enviar uma rota de administração…), "solo administración: /apariencia y /settings…" (só administração: /apariencia e /settings…); e2e "sin sesión la API del asistente responde 401" (sem sessão, a API do assistente responde 401) e "mandar proveedor, url o rol en el cuerpo no cambia nada" (enviar provedor, url ou perfil no corpo não muda nada) |
+| Sem ferramentas nem ações | Nenhuma requisição leva `tools`, `functions`, `tool_choice` nem os equivalentes do Claude e do Gemini. Se o provedor pedisse para usar uma ferramenta, `leerRespuesta` ignoraria o pedido e aproveitaria só o texto | "capacidades: solo responde texto…" (capacidades: só responde com texto…), "ninguna petición declara herramientas…" (nenhuma requisição declara ferramentas…), "si el proveedor pide usar una herramienta, se ignora" (se o provedor pedir para usar uma ferramenta, é ignorado) |
+| *Prompt injection* | Do corpo só são lidos `mensajes` e `ruta`; cada mensagem só pode ser de `usuario` ou `asistente` (ninguém consegue passar uma mensagem de sistema). A rota do navegador não entra nas instruções (escreve-se a do guia). As instruções trazem regras de segurança (`REGLAS_SEGURIDAD`) como camada extra | "validarMensajes ignora campos extra del cuerpo…" (validarMensajes ignora campos extras do corpo…), "los mensajes solo pueden ser de usuario o asistente…" (as mensagens só podem ser do usuário ou do assistente…), "la ruta que manda el navegador no entra en las instrucciones" (a rota enviada pelo navegador não entra nas instruções), "las instrucciones traen la sección de Seguridad" (as instruções trazem a seção de Segurança) |
+| CSRF por `Origin` | Se o navegador enviar `Origin`, o host dele deve ser o do painel (`Host` ou `X-Forwarded-Host`); se não, 403 | "CSRF: un Origin de otro sitio se rechaza…" (CSRF: um Origin de outro site é recusado…); e2e "la API rechaza lo que no es JSON (415), cuerpos enormes (413) y otros sitios (403)" (a API recusa o que não é JSON, corpos enormes e outros sites) |
+| 415 | Só `Content-Type: application/json` | "solo se acepta Content-Type: application/json" (só se aceita Content-Type: application/json); a mesma e2e |
+| 413 | Corpo com mais de 64 KB, contando os bytes reais mesmo que `Content-Length` minta | "cuerpo: se lee si cabe; null si pasa de 64 KB…" (corpo: é lido se couber; null se passar de 64 KB…); a mesma e2e |
+| 400 | JSON inválido, sem mensagens, mais de 20 mensagens, mensagens vazias ou com mais de 2000 caracteres, ou a última não é da pessoa | "rechaza cuerpos y mensajes inválidos" (recusa corpos e mensagens inválidos), "máximo 20 mensajes" (máximo de 20 mensagens); e2e "la API rechaza mensajes inválidos" (a API recusa mensagens inválidas) |
+| 429 | Mais de 20 mensagens por minuto por pessoa (conta por `user_id`; uma pessoa não afeta outra) | "el límite de uso cuenta por persona y se reinicia con la ventana" (o limite de uso conta por pessoa e reinicia com a janela de tempo) |
 | `no-store` | Toda resposta leva `Cache-Control: no-store` e `X-Content-Type-Options: nosniff` | e2e de 415/413/403 e "mandar proveedor, url o rol…" |
-| XSS | As mensagens são exibidas como texto com o React; nada vira HTML (nem Markdown) | e2e "XSS: el código que se escribe se muestra como texto y no se ejecuta" |
-| SSRF | Provedor, URL e modelo saem só das variáveis do servidor; um campo `url` no corpo é ignorado | "SSRF: un campo url en el cuerpo no cambia a dónde se llama"; e2e "mandar proveedor, url o rol…" |
-| Chaves fora dos logs | A chave só vai nos cabeçalhos (nunca na URL, no corpo nem nas instruções). No console são registrados o código e até 500 caracteres do erro do provedor, sem a chave (`detalleParaConsola`); se a rede falhar, só o host. Nunca as mensagens | "la llave nunca va en la URL", "la llave solo va en los encabezados…", "detalleParaConsola quita la llave y recorta…" |
+| XSS | As mensagens são exibidas como texto com o React; nada vira HTML (nem Markdown) | e2e "XSS: el código que se escribe se muestra como texto y no se ejecuta" (XSS: o código digitado aparece como texto e não é executado) |
+| SSRF | Provedor, URL e modelo saem só das variáveis do servidor; um campo `url` no corpo é ignorado | "SSRF: un campo url en el cuerpo no cambia a dónde se llama" (SSRF: um campo url no corpo não muda o destino da chamada); e2e "mandar proveedor, url o rol…" |
+| Chaves fora dos logs | A chave só vai nos cabeçalhos (nunca na URL, no corpo nem nas instruções). No console são registrados o código e até 500 caracteres do erro do provedor, sem a chave (`detalleParaConsola`); se a rede falhar, só o host. Nunca as mensagens | "la llave nunca va en la URL" (a chave nunca vai na URL), "la llave solo va en los encabezados…" (a chave só vai nos cabeçalhos…), "detalleParaConsola quita la llave y recorta…" (detalleParaConsola remove a chave e corta…) |
 
 Outros limites: o provedor só recebe as últimas 12 mensagens, cada resposta tem
 o teto de `ASISTENTE_MAX_TOKENS` e a espera máxima é de 30 s (depois, 504).
@@ -1188,7 +1191,7 @@ o teto de `ASISTENTE_MAX_TOKENS` e a espera máxima é de 30 s (depois, 504).
 Privacidade: o painel pede à equipe que não escreva dados pessoais de clientes, e
 as instruções pedem ao modelo que não os repita. Com um provedor na nuvem, o
 que se escreve sai para esse provedor e segue as condições dele; se isso não
-convier, use um modelo próprio.
+for adequado, use um modelo próprio.
 
 ### 19.7 Se algo não bate
 
@@ -1197,14 +1200,14 @@ convier, use um modelo próprio.
 | Os funcionários não veem o botão **Assistente** | Está desativado. Entre com uma conta de administração e abra o botão: ele diz o que falta |
 | "O assistente não conseguiu responder. Confira a configuração do provedor." (502) | O console do painel mostra `[asistente] <proveedor> respondió <código>: …`. Um 401 ou 403 costuma ser a chave; um 404, o nome do modelo ou a URL |
 | A resposta demora e aparece o mesmo erro (504) | O provedor não respondeu em 30 s: modelo local muito lento ou URL que a hospedagem não consegue acessar |
-| "Você enviou muitas mensagens seguidas. Espere um minuto." (429) | O limite por pessoa; ele se libera sozinho |
+| "Você enviou muitas mensagens seguidas. Espere um minuto." (429) | É o limite por pessoa; depois de um minuto, volta ao normal |
 
-### 19.8 Mudar o que o assistente sabe e acrescentar um provedor
+### 19.8 Mudar o que o assistente sabe e adicionar um provedor
 
 **O texto do guia.** Tudo o que o modelo "sabe" do painel está em
 `packages/shared/asistente.ts`:
 
-- `GUIA_PANEL`: uma entrada por tela (`ruta`, `titulo`, `ayuda`). Se você acrescentar ou
+- `GUIA_PANEL`: uma entrada por tela (`ruta`, `titulo`, `ayuda`). Se você adicionar ou
   mudar uma tela, atualize o texto dela aqui. Marque `soloAdmin: true` nas
   mesmas seções que o menu marca como só administração
   (`components/layout/sidebar.tsx` e `requireAdmin()`) e atualize o teste
@@ -1219,11 +1222,11 @@ Depois rode `npm test` e `npm run mapa:check`.
 **Outro provedor.** Se ele fala o formato da OpenAI (Chat Completions), não é preciso
 programar: use `openai` com a `ASISTENTE_URL` dele. Se não:
 
-1. Acrescente-o a `PROVEEDORES_ASISTENTE` e o endereço dele a `URL_POR_DEFECTO`.
+1. Adicione-o a `PROVEEDORES_ASISTENTE` e o endereço dele a `URL_POR_DEFECTO`.
 2. Em `leerConfigAsistente`, decida se ele exige chave.
-3. Acrescente o ramo dele em `armarPeticion` (sem ferramentas, chave só nos cabeçalhos)
+3. Adicione o ramo dele em `armarPeticion` (sem ferramentas, chave só nos cabeçalhos)
    e em `leerRespuesta` (só texto).
-4. Em `asistente.test.ts`, teste a forma da requisição e a leitura da resposta, e acrescente-o a
+4. Em `asistente.test.ts`, teste a forma da requisição e a leitura da resposta, e adicione-o a
    `configs` para que os testes de ferramentas e de chaves o cubram.
 5. Documente em `backoffice/.env.example` e nesta seção.
 6. `npm test`, `npm run type-check` e `npm run mapa:check` (se falhar, `npm run mapa`).
@@ -1247,16 +1250,16 @@ As versões vêm do que o Next.js 16 exige ([navegadores compatíveis](https://n
 definidas em `browserslist` de `storefront/package.json` e `backoffice/package.json`. O Internet Explorer e navegadores mais
 antigos não funcionam.
 
-**Telas.** O layout se adapta desde celulares de 360 px de largura até
+**Telas.** O layout se adapta a qualquer tela, de celulares com 360 px de largura a
 monitores grandes: no celular, o menu do painel abre com o botão ☰, o checkout e os
 formulários passam para uma coluna e as tabelas deslizam para o lado. O painel
 (pedidos, estoque, produtos) é confortável no tablet ou no computador e dá para usar no celular; um tablet
-na horizontal já basta. Não é um aplicativo de loja de apps (não é PWA): você usa pelo
+na horizontal já basta. Não é um app para baixar de uma loja de aplicativos (nem é PWA): você usa pelo
 navegador e pode criar um atalho na tela inicial.
 
 **Para instalar e hospedar.**
 
-- Servidor: qualquer hospedagem que rode **Node.js 20.9 ou mais novo** (recomendado: 22 LTS),
+- Servidor: qualquer hospedagem que rode **Node.js 20.9 ou superior** (recomendado: 22 LTS),
   em Linux, macOS ou Windows e em processadores x64 ou ARM64. O projeto não impõe uma arquitetura
   mínima: quem define é o Node.js ([plataformas compatíveis](https://github.com/nodejs/node/blob/main/BUILDING.md#platform-list)).
 - Banco de dados: um projeto do Supabase (plano gratuito ou pago).

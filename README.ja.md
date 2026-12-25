@@ -1,9 +1,9 @@
-<!-- fuente: README.md 51d0435f1a64 -->
+<!-- fuente: README.md a2b91202ecf3 -->
 # Tienda Abierta
 
 [Español](README.md) · [English](README.en.md) · [简体中文](README.zh-CN.md) · **日本語** · [Português](README.pt-BR.md) · [Deutsch](README.de.md)
 
-> アプリ本体と、リンク先のマニュアル・スクリーンショットは現在スペイン語で、順次翻訳を進めています。不自然な日本語を見つけたら、修正案を添えてissueでお知らせください。
+> マニュアルは日本語で読めます。アプリの画面とスクリーンショットは、今のところスペイン語のままです。不自然な日本語を見つけたら、修正案を添えてissueでお知らせください。
 
 ![スマートフォンに商品一覧を表示した街のお店と、サンプルデータが入った注文管理画面](docs/img/portada.png)
 
@@ -55,7 +55,7 @@
 | ブラウザーに保存されるカート | 状態で絞り込める注文一覧と詳しい注文内容 |
 | 3つの受け取り方法を選べる購入手続き：地区別の近隣配達、店頭受け取り、全国配送 | 段階を追った注文状態の変更。在庫は自動で引き落とされ、自動で戻る |
 | 割引率または定額のクーポン | 業種に合わせて項目が変わる商品登録 |
-| StripeまたはMercado Pagoでのオンライン決済（任意）、または「お支払いについてこちらからご連絡します」 | 調整の記録が残る在庫管理。売り切れたら非表示にする設定も可 |
+| StripeまたはMercado Pagoでのオンライン決済（任意）、または「お支払いについてご連絡します」 | 調整の記録が残る在庫管理。売り切れたら非表示にする設定も可 |
 | 任意のアカウント：注文履歴、注文の詳細、確認待ちの注文のキャンセル | クーポン、お客様、トップページの文言、配達地区の管理 |
 | お店の情報を載せたプライバシーポリシー | `/instalar`：インストール状態のチェックと最初のアカウント作成 |
 | お店らしい外観：色、フォント、トップページ | プレビューと5つのテーマがある外観エディター |
@@ -85,7 +85,7 @@
 |---|---|---|---|
 | <img src="docs/img/celular/tienda-catalogo.png" width="180" alt="スマートフォンで見た商品一覧"> | <img src="docs/img/celular/checkout-4-recoger.png" width="180" alt="スマートフォンで見た購入手続き"> | <img src="docs/img/celular/cuenta-pedidos.png" width="180" alt="スマートフォンで見た自分の注文"> | <img src="docs/img/celular/panel-pedido-detalle.png" width="180" alt="スマートフォンで見た管理画面"> |
 
-すべての画面の使い方は、[ユーザーマニュアル](docs/manual-usuario.md)で手順を追って説明しています。
+すべての画面の使い方は、[ユーザーマニュアル](docs/ja/manual-usuario.md)で手順を追って説明しています。
 
 ---
 
@@ -101,8 +101,8 @@
 
 | 方法 | 変更できるもの | 場所 |
 |---|---|---|
-| プログラミングなし | テーマ、5つの色、見出しと本文のフォント、大文字表示、角の丸み、1行に並べる商品数、トップページの各セクションの順番と表示・非表示 | 管理画面 → 外観（[マニュアル](docs/manual-usuario.md#apariencia-solo-administración)） |
-| プログラミングあり | 新しいテーマ、新しいフォント、トップページの新しいセクション、デザイントークン | `packages/shared/apariencia.ts`、各アプリの`globals.css`と`lib/fuentes.ts`（[技術マニュアル](docs/manual-tecnico.md#17-apariencia-temas-y-tokens-de-diseño)） |
+| プログラミングなし | テーマ、5つの色、見出しと本文のフォント、大文字表示、角の丸み、1行に並べる商品数、トップページの各セクションの順番と表示・非表示 | 管理画面 → 外観（[マニュアル](docs/ja/manual-usuario.md#外観管理者のみ)） |
+| プログラミングあり | 新しいテーマ、新しいフォント、トップページの新しいセクション、デザイントークン | `packages/shared/apariencia.ts`、各アプリの`globals.css`と`lib/fuentes.ts`（[技術マニュアル](docs/ja/manual-tecnico.md#17-外観テーマとデザイントークン)） |
 
 読みにくい配色（コントラスト比4.5:1未満）にはエディターが警告を出し、書式の正しくない色は受け付けません。変更を保存できるのは管理者だけです。
 
@@ -114,7 +114,7 @@
 
 ![管理画面のAIアシスタント（テストモード）](docs/img/escritorio/asistente.png)
 
-環境変数、対応サービス、安全対策：[技術マニュアル、第19節](docs/manual-tecnico.md#19-asistente-de-ia)
+環境変数、対応サービス、安全対策：[技術マニュアル、第19節](docs/ja/manual-tecnico.md#19-aiアシスタント)
 
 ---
 
@@ -129,7 +129,7 @@ ChatGPT、Claude、Gemini、Copilotなど、どのAIアシスタントでも、�
 | 商品や注文の項目 | そのフォーム、`backoffice/app/actions/`にある対応するアクション、新しいマイグレーション |
 | 業務フロー（購入手続き、注文状態、クーポン） | `docs/MAPA.md`と、`packages/shared/`のルールとそのテスト |
 
-AIが変更した内容を公開する前に、差分を確認し、`npm test`、`npm run type-check`、e2eテストを実行して、別ブランチで試してください。コピーして使える指示の例も載せた完全なガイドは、[ユーザーマニュアル](docs/manual-usuario.md#cómo-pedirle-a-una-ia-que-te-ayude-a-editarlo-o-adaptarlo-a-tu-negocio)（プログラミングなし）と[技術マニュアル](docs/manual-tecnico.md#18-cómo-pedirle-a-una-ia-que-te-ayude-a-editarlo-o-adaptarlo-a-tu-negocio)（プログラミングあり）にあります。
+AIが変更した内容を公開する前に、差分を確認し、`npm test`、`npm run type-check`、e2eテストを実行して、別ブランチで試してください。コピーして使える指示の例も載せた完全なガイドは、[ユーザーマニュアル](docs/ja/manual-usuario.md#編集やお店に合わせた調整をaiに手伝ってもらうには)（プログラミングなし）と[技術マニュアル](docs/ja/manual-tecnico.md#18-編集やお店に合わせた調整をaiに手伝ってもらうには)（プログラミングあり）にあります。
 
 ---
 
@@ -151,10 +151,10 @@ flowchart LR
 
 | マニュアル | 対象者 | 内容 |
 |---|---|---|
-| [ユーザーマニュアル](docs/manual-usuario.md) | お客様、スタッフ、オーナー | 全画面のスクリーンショット、フロー図、ロールと権限、業種別の例、トラブルシューティング、よくある質問、用語集。 |
-| [技術マニュアル](docs/manual-tecnico.md) | インストールや保守をする人 | 図で見るアーキテクチャ、スクリーンショットつきのインストール手順、環境変数、メール、バックアップ、オンライン決済、AIアシスタント、テスト、技術用語集。 |
-| [デフォルト設定の理由](docs/DECISIONES.md) | カスタマイズする人 | なぜ今の初期設定になっているか。 |
-| [運用](docs/OPERACION.md) | 保守をする人 | バックアップ、監視、復旧。 |
+| [ユーザーマニュアル](docs/ja/manual-usuario.md) | お客様、スタッフ、オーナー | 全画面のスクリーンショット、フロー図、ロールと権限、業種別の例、トラブルシューティング、よくある質問、用語集。 |
+| [技術マニュアル](docs/ja/manual-tecnico.md) | インストールや保守をする人 | 図で見るアーキテクチャ、スクリーンショットつきのインストール手順、環境変数、メール、バックアップ、オンライン決済、AIアシスタント、テスト、技術用語集。 |
+| [デフォルト設定の理由](docs/ja/DECISIONES.md) | カスタマイズする人 | なぜ今の初期設定になっているか。 |
+| [運用](docs/ja/OPERACION.md) | 保守をする人 | バックアップ、監視、復旧。 |
 
 ---
 
@@ -177,7 +177,7 @@ GitHub、Supabase、ホスティング（VercelまたはRender）のアカウン
 2. **Supabaseでプロジェクトを作成する**（無料）：[supabase.com](https://supabase.com)で作成します。データベースのパスワードは安全な場所に保管してください。
 3. **データベースを作成する**：[`supabase/instalacion-completa.sql`](supabase/instalacion-completa.sql)を開いて全文をコピーし、Supabaseの**SQL Editor**に貼り付けて、**Run**を一度だけ押します。「Success」と表示されれば成功です。
 4. **Supabaseのキーをコピーする**：*Project Settings > API*から、プロジェクトのURL、`anon`キー、`service_role`キー（こちらは秘密の情報です）をコピーします。
-5. **ショップと管理画面を公開する**：ボタンを押し、フォームで求められる環境変数を入力します（それぞれの意味は[環境変数](docs/manual-tecnico.md#5-variables-de-entorno)を参照）。
+5. **ショップと管理画面を公開する**：ボタンを押し、フォームで求められる環境変数を入力します（それぞれの意味は[環境変数](docs/ja/manual-tecnico.md#5-環境変数)を参照）。
 
    | Vercel（アプリごとにボタン1つ） | Render（2つのアプリをまとめて） |
    |---|---|
@@ -191,7 +191,7 @@ GitHub、Supabase、ホスティング（VercelまたはRender）のアカウン
    |---|---|
    | ![インストールのチェック](docs/img/instalacion/instalar-1-revision.png) | ![最初のアカウントの作成](docs/img/instalacion/instalar-2-formulario.png) |
 8. **商品を登録する**：管理画面の*商品 > 商品を追加*（Productos > Agregar producto）で登録し、*在庫*（Inventario）、*コンテンツ*（Contenido。トップページの文言）、*設定*（Configuración。配達地区と送料）を調整します。
-9. **メールを設定する**：お客様にアカウント確認メールが届くようになります（[技術マニュアル、第6節](docs/manual-tecnico.md#6-correo-confirmar-cuenta-y-recuperar-contraseña)）。
+9. **メールを設定する**：お客様にアカウント確認メールが届くようになります（[技術マニュアル、第6節](docs/ja/manual-tecnico.md#6-メールアカウントの確認とパスワードの再設定)）。
 10. **オンライン決済を有効にする**（任意）：StripeまたはMercado Pagoが使えます。[オンライン決済](#オンライン決済任意)をご覧ください。
 
 販売を始める前に、プライバシーポリシーの情報（`NEXT_PUBLIC_RAZON_SOCIAL`、`NEXT_PUBLIC_DOMICILIO`、`NEXT_PUBLIC_CORREO_PRIVACIDAD`）を入力し、**必ず弁護士に確認してもらってください**。`/aviso-de-privacidad`はひな形です。
@@ -206,7 +206,7 @@ GitHub、Supabase、ホスティング（VercelまたはRender）のアカウン
 | Render Free | 15分間アクセスがないとスリープし、復帰に約1分かかる。月750時間まで無料。Renderは"Do not use them for production applications"（本番アプリケーションには使わないこと）と記載している。 | [render.com/docs/free](https://render.com/docs/free) |
 | Netlify Free | 月300クレジットの固定上限で、自動追加はなし。小規模な実験に最適と説明されている。料金ページに商用利用についての記載はない。 | [料金](https://netlify.com/pricing)と[クレジット制プラン](https://docs.netlify.com/manage/billing/billing-for-credit-based-plans/credit-based-pricing-plans/) |
 
-Netlifyにはボタンがありません。同じリポジトリからサイトを2つ作成し、*Base directory*を一方は`storefront`、もう一方は`backoffice`にしてください（[技術マニュアル、4.3](docs/manual-tecnico.md#43-tienda-y-panel)）。
+Netlifyにはボタンがありません。同じリポジトリからサイトを2つ作成し、*Base directory*を一方は`storefront`、もう一方は`backoffice`にしてください（[技術マニュアル、4.3](docs/ja/manual-tecnico.md#43-ショップと管理画面)）。
 
 ---
 
@@ -285,7 +285,7 @@ Netlifyにはボタンがありません。同じリポジトリからサイト�
 | `abarrotes` | 保存食品、飲料、洗剤・掃除用品、スナック菓子 | 規格 | 上記に加えて、原材料、栄養成分表、表示ラベル（無糖、保存料不使用）、内容量 | zonas、recoger |
 | `belleza` | スキンケア、ヘアケア、メイク、キット | 規格 | 上記に加えて、成分、「保存料不使用」の表示ラベル、内容量 | envio、recoger |
 
-業種を追加するには、`packages/shared/nichos.ts`のプリセットをコピーします。データベースの変更は不要です（[技術マニュアル、第12節](docs/manual-tecnico.md#12-nichos-y-personalización-sin-código)）。
+業種を追加するには、`packages/shared/nichos.ts`のプリセットをコピーします。データベースの変更は不要です（[技術マニュアル、第12節](docs/ja/manual-tecnico.md#12-業種とコードなしのカスタマイズ)）。
 
 ### コマンド
 
@@ -348,11 +348,11 @@ STRIPE_SECRET_KEY=...           # またはMERCADOPAGO_ACCESS_TOKEN=...
 STRIPE_WEBHOOK_SECRET=...       # またはMERCADOPAGO_WEBHOOK_SECRET=...（推奨）
 ```
 
-あわせて、決済サービスに通知用のURL`<url-de-tu-tienda>/api/pagos-en-linea/aviso`を登録してください。設定が足りなくてもショップは止まりません。オンライン決済なしで動き続け、その内容をログに残します。テスト用のキー、本番モード、手数料については[技術マニュアル、第14節](docs/manual-tecnico.md#14-pago-en-línea-opcional)をご覧ください。
+あわせて、決済サービスに通知用のURL`<url-de-tu-tienda>/api/pagos-en-linea/aviso`を登録してください。設定が足りなくてもショップは止まりません。オンライン決済なしで動き続け、その内容をログに残します。テスト用のキー、本番モード、手数料については[技術マニュアル、第14節](docs/ja/manual-tecnico.md#14-オンライン決済任意)をご覧ください。
 
 ## 運用
 
-バックアップ、監視、復旧、データの保存期間：[docs/OPERACION.md](docs/OPERACION.md)
+バックアップ、監視、復旧、データの保存期間：[docs/OPERACION.md](docs/ja/OPERACION.md)
 
 ## セキュリティ
 

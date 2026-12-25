@@ -1,4 +1,4 @@
-<!-- fuente: docs/OPERACION.md d5f7fd9def5c -->
+<!-- fuente: docs/OPERACION.md 273e8ad521c9 -->
 # Operations: backups, monitoring and recovery
 
 [Español](../OPERACION.md) · **English** · [简体中文](../zh-CN/OPERACION.md) · [日本語](../ja/OPERACION.md) · [Português](../pt-BR/OPERACION.md) · [Deutsch](../de/OPERACION.md)

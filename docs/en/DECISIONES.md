@@ -1,4 +1,4 @@
-<!-- fuente: docs/DECISIONES.md 0651cc77b5ac -->
+<!-- fuente: docs/DECISIONES.md f8e8a5874b48 -->
 # Default decisions
 
 [Español](../DECISIONES.md) · **English** · [简体中文](../zh-CN/DECISIONES.md) · [日本語](../ja/DECISIONES.md) · [Português](../pt-BR/DECISIONES.md) · [Deutsch](../de/DECISIONES.md)
@@ -18,6 +18,7 @@ decision; this page tells you where.
 | 8 | Hosting | Chosen by whoever installs it | README, "Where to publish it" |
 | 9 | Privacy notice | Template with a visible note | Legal details variables and a lawyer's review |
 | 10 | Automatic backups | Off | The `RESPALDO_DB_URL` and `RESPALDO_CLAVE` secrets in GitHub ([OPERACION.md](OPERACION.md)) |
+| 11 | Visual identity | Neutral, with the Linen theme | Panel → Appearance |
 
 ---
 
@@ -103,7 +104,7 @@ TypeScript file. Priority: variable > business type preset > default value (docu
   text that changes often (home page) already lives in the panel
   (*Content*).
 - Colors and fonts no longer belong here: you choose them in the panel (*Appearance*, see
-  the decision "Its own visual identity and an appearance editor").
+  decision 11).
 
 ## 7. The database is installed with a single SQL file
 
@@ -134,7 +135,7 @@ law for private parties) with the business details in variables, shows a visible
 they're filled in and mentions the payment provider when online payment is on. A lawyer
 should always review it before you sell.
 
-## Automatic backups are off
+## 10. Automatic backups are off
 
 **Why:** the backup contains your customers' personal data. The
 `.github/workflows/respaldo.yml` workflow does nothing until you add its two secrets.
@@ -142,7 +143,7 @@ Once it's on, it encrypts each backup with a password only you know and keeps it
 days. Use it only in a private repository. Supabase Free doesn't make backups.
 
 
-## Its own visual identity and an appearance editor
+## 11. Its own visual identity and an appearance editor
 
 The project grew out of a real store with its own brand. So that the open version doesn't
 copy that identity, it was replaced with a neutral one: a light theme called "Linen", free

@@ -1,4 +1,4 @@
-<!-- fuente: docs/manual-tecnico.md c9be73ce7e2d -->
+<!-- fuente: docs/manual-tecnico.md 16d451ce9438 -->
 # Technical manual · Tienda Abierta
 
 [Español](../manual-tecnico.md) · **English** · [简体中文](../zh-CN/manual-tecnico.md) · [日本語](../ja/manual-tecnico.md) · [Português](../pt-BR/manual-tecnico.md) · [Deutsch](../de/manual-tecnico.md)
@@ -199,7 +199,7 @@ npm run dev:panel                        # http://localhost:3001 (another termin
 Sample staff user: `admin@example.org` / `dev-password-123` (local only). You can read
 local emails in Inbucket/Mailpit, at the address `supabase start` prints.
 
-The sample data (`seed.sql`) is for a juice shop: set `NEXT_PUBLIC_NICHO=alimentos`
+The sample data (`seed.sql`) is for a bakery that also sells pantry goods and drinks: set `NEXT_PUBLIC_NICHO=alimentos`
 in both `.env.local` files so the categories and product pages match.
 
 ---
@@ -517,7 +517,7 @@ flowchart LR
 | A customer signs up and the confirmation never arrives | No SMTP of your own | Section 6 |
 | "Email address not authorized" | No SMTP of your own | Section 6 |
 | The email link lands on the home page | The address is missing from *Redirect URLs* | Section 4.1, step 3 |
-| "The link isn't valid or has expired" | It was already used or it expired | Request another one |
+| "The link in the email isn't valid or has expired" | It was already used or it expired | Request another one |
 | "Your account doesn't have access to the panel" | It isn't in `staff_profiles` or is inactive | Section 4.2 |
 | "Sorry, we don't deliver to that zone yet" | The zone hasn't been added | *Settings → Delivery zones* |
 | An order won't move to the next status | The transition isn't allowed or there's no inventory | Check the message; the table lives in `cambiar_estado_pedido()` |
@@ -547,7 +547,9 @@ the panel, with the same value) selects a *preset* from `packages/shared/nichos.
 
 Each preset defines a sample tagline and description, the categories (name and color),
 what the variant is called, the labels for the product types, which product page sections
-are shown, the text of each badge and the suggested delivery methods.
+are shown, the text of each badge and the suggested delivery methods. The description
+and *How to use and care* don't depend on the preset: the product page shows them for
+every business type if the product has them.
 
 **Priority** (documented in `packages/shared/site-config.ts`): the
 `NEXT_PUBLIC_*` variable wins if it has a value; otherwise, the business type preset;
@@ -999,7 +1001,7 @@ Usage example (the actual answer depends on the model):
 ```text
 Person: How do I cancel an order I've already confirmed?
 Assistant: 1. Open Orders and go to the order.
-           2. Under "Order status", choose Canceled (you can do this any time before Delivered).
+           2. Under "Order status", choose "Cancel order" (you can do this any time before Delivered).
            3. The stock goes back to the inventory automatically.
 ```
 
@@ -1159,22 +1161,23 @@ The main defense is that **there is nothing to extract**: the assistant has no t
 doesn't read the database, and the key never becomes part of what the model sees. Even if
 someone "convinced" the model, it couldn't do or see more than that person already can. The
 other layers, each with its own test (`npm test` runs
-`packages/shared/asistente.test.ts`; the e2e test is `e2e/pruebas/27-asistente.spec.ts`):
+`packages/shared/asistente.test.ts`; the e2e test is `e2e/pruebas/27-asistente.spec.ts`; test names are in Spanish, as in the
+code, with their meaning in parentheses):
 
 | Safeguard | How it works | Test |
 |---|---|---|
-| Role permissions on the server | It requires an active team session (`leerSesionStaff`): 401 with no session, 403 for an account that isn't on the team. The role comes from the session (`rolDelPanel`), never from the browser; an unknown value counts as `staff`. Staff are not sent the guide for Appearance or Settings, and if they ask for an admin route they get the Dashboard guide instead | "un rol desconocido se trata como staff", "el personal (staff) no recibe Apariencia ni Configuración", "si el personal manda una ruta de administración…", "solo administración: /apariencia y /settings…"; e2e "sin sesión la API del asistente responde 401" and "mandar proveedor, url o rol en el cuerpo no cambia nada" |
-| No tools or actions | No request includes `tools`, `functions`, `tool_choice` or their Claude and Gemini equivalents. If the provider asked to use a tool, `leerRespuesta` ignores it and only takes text | "capacidades: solo responde texto…", "ninguna petición declara herramientas…", "si el proveedor pide usar una herramienta, se ignora" |
-| *Prompt injection* | Only `mensajes` and `ruta` are read from the body, and each message can only come from `usuario` or `asistente` (nobody can slip in a system message). The route sent by the browser doesn't go into the instructions (the one from the guide is written instead). The instructions include security rules (`REGLAS_SEGURIDAD`) as an extra layer | "validarMensajes ignora campos extra del cuerpo…", "los mensajes solo pueden ser de usuario o asistente…", "la ruta que manda el navegador no entra en las instrucciones", "las instrucciones traen la sección de Seguridad" |
-| CSRF through `Origin` | If the browser sends `Origin`, its host must be the panel's (`Host` or `X-Forwarded-Host`); otherwise, 403 | "CSRF: un Origin de otro sitio se rechaza…"; e2e "la API rechaza lo que no es JSON (415), cuerpos enormes (413) y otros sitios (403)" |
-| 415 | Only `Content-Type: application/json` | "solo se acepta Content-Type: application/json"; the same e2e test |
-| 413 | Body larger than 64 KB, counting the actual bytes even if `Content-Length` lies | "cuerpo: se lee si cabe; null si pasa de 64 KB…"; the same e2e test |
-| 400 | Broken JSON, no messages, more than 20 messages, messages that are empty or longer than 2000 characters, or a last message that isn't from the person | "rechaza cuerpos y mensajes inválidos", "máximo 20 mensajes"; e2e "la API rechaza mensajes inválidos" |
-| 429 | More than 20 messages per minute per person (counted by `user_id`; one person doesn't affect another) | "el límite de uso cuenta por persona y se reinicia con la ventana" |
+| Role permissions on the server | It requires an active team session (`leerSesionStaff`): 401 with no session, 403 for an account that isn't on the team. The role comes from the session (`rolDelPanel`), never from the browser; an unknown value counts as `staff`. Staff are not sent the guide for Appearance or Settings, and if they ask for an admin route they get the Dashboard guide instead | "un rol desconocido se trata como staff" (an unknown role is treated as staff), "el personal (staff) no recibe Apariencia ni Configuración" (staff don't get Appearance or Settings), "si el personal manda una ruta de administración…" (if staff send an admin route…), "solo administración: /apariencia y /settings…" (admin only: /apariencia and /settings…); e2e "sin sesión la API del asistente responde 401" (without a session the assistant API returns 401) and "mandar proveedor, url o rol en el cuerpo no cambia nada" (sending provider, url or role in the body changes nothing) |
+| No tools or actions | No request includes `tools`, `functions`, `tool_choice` or their Claude and Gemini equivalents. If the provider asked to use a tool, `leerRespuesta` ignores it and only takes text | "capacidades: solo responde texto…" (capabilities: it only answers with text…), "ninguna petición declara herramientas…" (no request declares tools…), "si el proveedor pide usar una herramienta, se ignora" (if the provider asks to use a tool, it is ignored) |
+| *Prompt injection* | Only `mensajes` and `ruta` are read from the body, and each message can only come from `usuario` or `asistente` (nobody can slip in a system message). The route sent by the browser doesn't go into the instructions (the one from the guide is written instead). The instructions include security rules (`REGLAS_SEGURIDAD`) as an extra layer | "validarMensajes ignora campos extra del cuerpo…" (validarMensajes ignores extra fields in the body…), "los mensajes solo pueden ser de usuario o asistente…" (messages can only come from the user or the assistant…), "la ruta que manda el navegador no entra en las instrucciones" (the route sent by the browser doesn't go into the instructions), "las instrucciones traen la sección de Seguridad" (the instructions include the Security section) |
+| CSRF through `Origin` | If the browser sends `Origin`, its host must be the panel's (`Host` or `X-Forwarded-Host`); otherwise, 403 | "CSRF: un Origin de otro sitio se rechaza…" (CSRF: an Origin from another site is rejected…); e2e "la API rechaza lo que no es JSON (415), cuerpos enormes (413) y otros sitios (403)" (the API rejects non-JSON, huge bodies and other sites) |
+| 415 | Only `Content-Type: application/json` | "solo se acepta Content-Type: application/json" (only Content-Type: application/json is accepted); the same e2e test |
+| 413 | Body larger than 64 KB, counting the actual bytes even if `Content-Length` lies | "cuerpo: se lee si cabe; null si pasa de 64 KB…" (body: read if it fits; null if over 64 KB…); the same e2e test |
+| 400 | Broken JSON, no messages, more than 20 messages, messages that are empty or longer than 2000 characters, or a last message that isn't from the person | "rechaza cuerpos y mensajes inválidos" (rejects invalid bodies and messages), "máximo 20 mensajes" (20 messages at most); e2e "la API rechaza mensajes inválidos" (the API rejects invalid messages) |
+| 429 | More than 20 messages per minute per person (counted by `user_id`; one person doesn't affect another) | "el límite de uso cuenta por persona y se reinicia con la ventana" (the usage limit counts per person and resets with the window) |
 | `no-store` | Every response carries `Cache-Control: no-store` and `X-Content-Type-Options: nosniff` | the e2e test for 415/413/403 and "mandar proveedor, url o rol…" |
-| XSS | Messages are rendered as text with React; nothing is turned into HTML (or Markdown) | e2e "XSS: el código que se escribe se muestra como texto y no se ejecuta" |
-| SSRF | The provider, URL and model come only from the server's variables; a `url` field in the body is ignored | "SSRF: un campo url en el cuerpo no cambia a dónde se llama"; e2e "mandar proveedor, url o rol…" |
-| Keys kept out of logs | The key only travels in headers (never in the URL, the body or the instructions). The console records the code and up to 500 characters of the provider's error with the key removed (`detalleParaConsola`); if the network fails, only the host. Never the messages | "la llave nunca va en la URL", "la llave solo va en los encabezados…", "detalleParaConsola quita la llave y recorta…" |
+| XSS | Messages are rendered as text with React; nothing is turned into HTML (or Markdown) | e2e "XSS: el código que se escribe se muestra como texto y no se ejecuta" (XSS: code you type is shown as text and doesn't run) |
+| SSRF | The provider, URL and model come only from the server's variables; a `url` field in the body is ignored | "SSRF: un campo url en el cuerpo no cambia a dónde se llama" (SSRF: a url field in the body doesn't change where the call goes); e2e "mandar proveedor, url o rol…" |
+| Keys kept out of logs | The key only travels in headers (never in the URL, the body or the instructions). The console records the code and up to 500 characters of the provider's error with the key removed (`detalleParaConsola`); if the network fails, only the host. Never the messages | "la llave nunca va en la URL" (the key never goes in the URL), "la llave solo va en los encabezados…" (the key only goes in the headers…), "detalleParaConsola quita la llave y recorta…" (detalleParaConsola removes the key and trims…) |
 
 Other caps: only the last 12 messages go to the provider, each answer is limited by
 `ASISTENTE_MAX_TOKENS`, and the maximum wait is 30 s (after that, 504).

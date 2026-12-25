@@ -1,9 +1,9 @@
-<!-- fuente: README.md 51d0435f1a64 -->
+<!-- fuente: README.md a2b91202ecf3 -->
 # Tienda Abierta
 
 [Español](README.md) · [English](README.en.md) · **简体中文** · [日本語](README.ja.md) · [Português](README.pt-BR.md) · [Deutsch](README.de.md)
 
-> Tienda Abierta 是西班牙语，意思是“开放商店”。应用界面，以及文中链接的手册和截图目前仍是西班牙语，正在翻译中。如果哪里读起来别扭，欢迎提 issue 告诉我们怎么改。
+> Tienda Abierta 是西班牙语，意思是“开放商店”。手册已有中文版，应用界面和截图目前仍是西班牙语。如果哪里读起来别扭，欢迎提 issue 告诉我们怎么改。
 
 ![一家街坊小店，手机上显示着它的商品目录，旁边是带示例数据的订单面板](docs/img/portada.png)
 
@@ -85,7 +85,7 @@
 |---|---|---|---|
 | <img src="docs/img/celular/tienda-catalogo.png" width="180" alt="手机端商品目录"> | <img src="docs/img/celular/checkout-4-recoger.png" width="180" alt="手机端结账"> | <img src="docs/img/celular/cuenta-pedidos.png" width="180" alt="手机端我的订单"> | <img src="docs/img/celular/panel-pedido-detalle.png" width="180" alt="手机端面板"> |
 
-所有页面的分步说明都在[用户手册](docs/manual-usuario.md)里。
+所有页面的分步说明都在[用户手册](docs/zh-CN/manual-usuario.md)里。
 
 ---
 
@@ -101,8 +101,8 @@
 
 | 谁来改 | 能改什么 | 在哪里改 |
 |---|---|---|
-| 不写代码 | 主题、5 种颜色、标题和正文字体、字母大写、圆角、每行商品数、首页板块的顺序和显示 | 面板 → 外观（[手册](docs/manual-usuario.md#apariencia-solo-administración)） |
-| 写代码 | 新主题、新字体、新的首页板块、设计 token | `packages/shared/apariencia.ts`，以及每个应用的 `globals.css` 和 `lib/fuentes.ts`（[技术手册](docs/manual-tecnico.md#17-apariencia-temas-y-tokens-de-diseño)） |
+| 不写代码 | 主题、5 种颜色、标题和正文字体、字母大写、圆角、每行商品数、首页板块的顺序和显示 | 面板 → 外观（[手册](docs/zh-CN/manual-usuario.md#外观仅限管理员)） |
+| 写代码 | 新主题、新字体、新的首页板块、设计 token | `packages/shared/apariencia.ts`，以及每个应用的 `globals.css` 和 `lib/fuentes.ts`（[技术手册](docs/zh-CN/manual-tecnico.md#17-外观主题与设计-token)） |
 
 颜色看不清时（对比度低于 4.5:1），编辑器会提醒；颜色值写错了，它会拒绝。只有管理员能保存修改。
 
@@ -114,7 +114,7 @@
 
 ![面板里的 AI 助手（测试模式）](docs/img/escritorio/asistente.png)
 
-变量、服务商和防护措施：[技术手册第 19 节](docs/manual-tecnico.md#19-asistente-de-ia)。
+变量、服务商和防护措施：[技术手册第 19 节](docs/zh-CN/manual-tecnico.md#19-ai-助手)。
 
 ---
 
@@ -129,7 +129,7 @@
 | 商品或订单里的某个字段 | 对应的表单、它在 `backoffice/app/actions/` 里的 action，以及一个新的迁移文件 |
 | 某个流程（结账、状态、优惠券） | `docs/MAPA.md`，以及 `packages/shared/` 里的规则和测试 |
 
-发布 AI 的改动之前：检查 diff，运行 `npm test`、`npm run type-check` 和 e2e 测试，再开一个分支试一遍。完整指南附有可以直接复制的指令示例：不写代码的看[用户手册](docs/manual-usuario.md#cómo-pedirle-a-una-ia-que-te-ayude-a-editarlo-o-adaptarlo-a-tu-negocio)，写代码的看[技术手册](docs/manual-tecnico.md#18-cómo-pedirle-a-una-ia-que-te-ayude-a-editarlo-o-adaptarlo-a-tu-negocio)。
+发布 AI 的改动之前：检查 diff，运行 `npm test`、`npm run type-check` 和 e2e 测试，再开一个分支试一遍。完整指南附有可以直接复制的指令示例：不写代码的看[用户手册](docs/zh-CN/manual-usuario.md#怎么请-ai-帮你修改或适配你的生意)，写代码的看[技术手册](docs/zh-CN/manual-tecnico.md#18-怎么请-ai-帮你修改或适配你的生意)。
 
 ---
 
@@ -151,10 +151,10 @@ flowchart LR
 
 | 手册 | 写给谁 | 内容 |
 |---|---|---|
-| [用户手册](docs/manual-usuario.md) | 顾客、团队和店主 | 每个页面的截图、流程图、角色与权限、各生意类型的示例、故障排查、常见问题和术语表。 |
-| [技术手册](docs/manual-tecnico.md) | 负责安装或维护的人 | 架构图、带截图的安装步骤、变量、邮件、备份、在线支付、AI 助手、测试和技术术语表。 |
-| [默认设置的理由](docs/DECISIONES.md) | 负责定制的人 | 为什么默认这样配置。 |
-| [运维](docs/OPERACION.md) | 负责维护的人 | 备份、监控和恢复。 |
+| [用户手册](docs/zh-CN/manual-usuario.md) | 顾客、团队和店主 | 每个页面的截图、流程图、角色与权限、各生意类型的示例、故障排查、常见问题和术语表。 |
+| [技术手册](docs/zh-CN/manual-tecnico.md) | 负责安装或维护的人 | 架构图、带截图的安装步骤、变量、邮件、备份、在线支付、AI 助手、测试和技术术语表。 |
+| [默认设置的理由](docs/zh-CN/DECISIONES.md) | 负责定制的人 | 为什么默认这样配置。 |
+| [运维](docs/zh-CN/OPERACION.md) | 负责维护的人 | 备份、监控和恢复。 |
 
 ---
 
@@ -177,7 +177,7 @@ flowchart LR
 2. **在 Supabase 创建项目**（免费）：打开 [supabase.com](https://supabase.com)。把数据库密码保存在安全的地方。
 3. **创建数据库。** 打开文件 [`supabase/instalacion-completa.sql`](supabase/instalacion-completa.sql)，全部复制，粘贴到 Supabase > **SQL Editor**，点一次 **Run**，只点一次。应该会显示“Success”。
 4. **复制 Supabase 密钥**，位置在 *Project Settings > API*：项目 URL、`anon` 密钥和 `service_role` 密钥（这个要保密）。
-5. **发布网店和面板**：点按钮，然后填写表单要求的变量（各变量的含义见[变量](docs/manual-tecnico.md#5-variables-de-entorno)）。
+5. **发布网店和面板**：点按钮，然后填写表单要求的变量（各变量的含义见[变量](docs/zh-CN/manual-tecnico.md#5-环境变量)）。
 
    | Vercel（每个应用一个按钮） | Render（两个应用一起） |
    |---|---|
@@ -191,7 +191,7 @@ flowchart LR
    |---|---|
    | ![安装检查](docs/img/instalacion/instalar-1-revision.png) | ![创建第一个账号](docs/img/instalacion/instalar-2-formulario.png) |
 8. **上架商品**，在面板里操作（*商品 > 添加商品*，即 Productos > Agregar producto），再调整*库存*、*内容*（Contenido，首页文字）和*设置*（Configuración，配送区域和运费）。
-9. **配置邮件**，让顾客能收到账号确认信（[技术手册第 6 节](docs/manual-tecnico.md#6-correo-confirmar-cuenta-y-recuperar-contraseña)）。
+9. **配置邮件**，让顾客能收到账号确认信（[技术手册第 6 节](docs/zh-CN/manual-tecnico.md#6-邮件确认账号与找回密码)）。
 10. **（可选）开启在线支付**，用 Stripe 或 Mercado Pago：见[在线支付](#在线支付可选)。
 
 开卖之前，请填好隐私声明的信息（`NEXT_PUBLIC_RAZON_SOCIAL`、`NEXT_PUBLIC_DOMICILIO`、`NEXT_PUBLIC_CORREO_PRIVACIDAD`），并**请律师审核**：`/aviso-de-privacidad` 只是模板。
@@ -206,7 +206,7 @@ flowchart LR
 | Render Free | 15 分钟没人访问就会休眠，唤醒大约要一分钟；每月免费 750 小时。Render 的原话是：“Do not use them for production applications”。 | [render.com/docs/free](https://render.com/docs/free) |
 | Netlify Free | 每月 300 点额度，上限固定，不会自动充值；官方说它适合小型实验。价格页没有提到商业用途。 | [价格](https://netlify.com/pricing)和[额度制套餐](https://docs.netlify.com/manage/billing/billing-for-credit-based-plans/credit-based-pricing-plans/) |
 
-Netlify 没有一键按钮：用同一个仓库建两个站点，*Base directory* 一个填 `storefront`，另一个填 `backoffice`（[技术手册 4.3](docs/manual-tecnico.md#43-tienda-y-panel)）。
+Netlify 没有一键按钮：用同一个仓库建两个站点，*Base directory* 一个填 `storefront`，另一个填 `backoffice`（[技术手册 4.3](docs/zh-CN/manual-tecnico.md#43-网店和面板)）。
 
 ---
 
@@ -285,7 +285,7 @@ Netlify 没有一键按钮：用同一个仓库建两个站点，*Base directory
 | `abarrotes` | 食材、饮料、清洁用品、零食 | 规格 | 以上内容，外加配料、营养成分表、标识（无糖、无防腐剂）和净含量 | 按区域配送、自提 |
 | `belleza` | 护肤、护发、彩妆、套盒 | 规格 | 以上内容，外加成分、“无防腐剂”标识和净含量 | 邮寄、自提 |
 
-要新增一种，在 `packages/shared/nichos.ts` 里复制一份预设就行，不用动数据库（[技术手册第 12 节](docs/manual-tecnico.md#12-nichos-y-personalización-sin-código)）。
+要新增一种，在 `packages/shared/nichos.ts` 里复制一份预设就行，不用动数据库（[技术手册第 12 节](docs/zh-CN/manual-tecnico.md#12-生意类型与无代码定制)）。
 
 ### 命令
 
@@ -348,11 +348,11 @@ STRIPE_SECRET_KEY=...           # 或 MERCADOPAGO_ACCESS_TOKEN=...
 STRIPE_WEBHOOK_SECRET=...       # 或 MERCADOPAGO_WEBHOOK_SECRET=...（推荐）
 ```
 
-然后在服务商后台登记通知地址：`<url-de-tu-tienda>/api/pagos-en-linea/aviso`。就算漏了什么，网店也不会挂：它会继续运行，只是没有在线支付，并把问题记到日志里。测试密钥、正式模式和手续费：[技术手册第 14 节](docs/manual-tecnico.md#14-pago-en-línea-opcional)。
+然后在服务商后台登记通知地址：`<url-de-tu-tienda>/api/pagos-en-linea/aviso`。就算漏了什么，网店也不会挂：它会继续运行，只是没有在线支付，并把问题记到日志里。测试密钥、正式模式和手续费：[技术手册第 14 节](docs/zh-CN/manual-tecnico.md#14-在线支付可选)。
 
 ## 运维
 
-备份、监控、恢复和数据保留：[docs/OPERACION.md](docs/OPERACION.md)。
+备份、监控、恢复和数据保留：[docs/OPERACION.md](docs/zh-CN/OPERACION.md)。
 
 ## 安全
 

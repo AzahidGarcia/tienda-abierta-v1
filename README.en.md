@@ -1,9 +1,9 @@
-<!-- fuente: README.md 51d0435f1a64 -->
+<!-- fuente: README.md a2b91202ecf3 -->
 # Tienda Abierta
 
 [Español](README.md) · **English** · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · [Português](README.pt-BR.md) · [Deutsch](README.de.md)
 
-> The app, the manuals and the screenshots linked here are still in Spanish. We are translating them. If something reads oddly, open an issue with your correction.
+> The manuals are available in English. The app's screens and the screenshots are still in Spanish for now. If something reads oddly, open an issue with your correction.
 
 ![A neighborhood shop with its catalog on a phone, next to the orders panel with sample data](docs/img/portada.png)
 
@@ -97,7 +97,7 @@ tested end to end in Chromium, Firefox and Safari, on phone, tablet and desktop
 |---|---|---|---|
 | <img src="docs/img/celular/tienda-catalogo.png" width="180" alt="Catalog on a phone"> | <img src="docs/img/celular/checkout-4-recoger.png" width="180" alt="Checkout on a phone"> | <img src="docs/img/celular/cuenta-pedidos.png" width="180" alt="My orders on a phone"> | <img src="docs/img/celular/panel-pedido-detalle.png" width="180" alt="Panel on a phone"> |
 
-The [user manual](docs/manual-usuario.md) explains every screen step by step.
+The [user manual](docs/en/manual-usuario.md) explains every screen step by step.
 
 ---
 
@@ -115,8 +115,8 @@ the result before you save, and the store updates within a few seconds.
 
 | How | What you can change | Where |
 |---|---|---|
-| Without coding | Theme, 5 colors, heading and body fonts, uppercase text, corners, products per row, order and visibility of the home page sections | Panel → Appearance ([manual](docs/manual-usuario.md#apariencia-solo-administración)) |
-| With code | New themes, new fonts, new home page sections, design tokens | `packages/shared/apariencia.ts`, plus `globals.css` and `lib/fuentes.ts` in each app ([technical manual](docs/manual-tecnico.md#17-apariencia-temas-y-tokens-de-diseño)) |
+| Without coding | Theme, 5 colors, heading and body fonts, uppercase text, corners, products per row, order and visibility of the home page sections | Panel → Appearance ([manual](docs/en/manual-usuario.md#appearance-admins-only)) |
+| With code | New themes, new fonts, new home page sections, design tokens | `packages/shared/apariencia.ts`, plus `globals.css` and `lib/fuentes.ts` in each app ([technical manual](docs/en/manual-tecnico.md#17-appearance-themes-and-design-tokens)) |
 
 The editor warns you when a color is hard to read (contrast below 4.5:1) and
 rejects colors that are not written correctly. Only admins can save changes.
@@ -134,7 +134,7 @@ account's role can use.
 
 ![AI assistant in the panel (test mode)](docs/img/escritorio/asistente.png)
 
-Variables, providers and safeguards: [technical manual, section 19](docs/manual-tecnico.md#19-asistente-de-ia).
+Variables, providers and safeguards: [technical manual, section 19](docs/en/manual-tecnico.md#19-ai-assistant).
 
 ---
 
@@ -154,8 +154,8 @@ it context: what you sell, what you want to change and the files listed here.
 Before you publish what the AI changed, review the diff, run `npm test`,
 `npm run type-check` and the e2e tests, and try it on a branch. The full guide, with
 sample prompts to copy, is in the
-[user manual](docs/manual-usuario.md#cómo-pedirle-a-una-ia-que-te-ayude-a-editarlo-o-adaptarlo-a-tu-negocio)
-(without coding) and the [technical manual](docs/manual-tecnico.md#18-cómo-pedirle-a-una-ia-que-te-ayude-a-editarlo-o-adaptarlo-a-tu-negocio) (with code).
+[user manual](docs/en/manual-usuario.md#how-to-ask-an-ai-to-help-you-edit-it-or-adapt-it-to-your-business)
+(without coding) and the [technical manual](docs/en/manual-tecnico.md#18-how-to-ask-an-ai-to-help-you-edit-it-or-adapt-it-to-your-business) (with code).
 
 ---
 
@@ -177,10 +177,10 @@ flowchart LR
 
 | Manual | Who it's for | What's in it |
 |---|---|---|
-| [User manual](docs/manual-usuario.md) | Customers, team and owner | Every screen with screenshots, flowcharts, roles and permissions, examples by business type, troubleshooting, FAQ and glossary. |
-| [Technical manual](docs/manual-tecnico.md) | Whoever installs or maintains it | Architecture diagrams, installation with screenshots, variables, email, backups, online payment, AI assistant, tests and technical glossary. |
-| [Default decisions](docs/DECISIONES.md) | Whoever adapts it | Why it comes configured this way. |
-| [Operations](docs/OPERACION.md) | Whoever maintains it | Backups, monitoring and recovery. |
+| [User manual](docs/en/manual-usuario.md) | Customers, team and owner | Every screen with screenshots, flowcharts, roles and permissions, examples by business type, troubleshooting, FAQ and glossary. |
+| [Technical manual](docs/en/manual-tecnico.md) | Whoever installs or maintains it | Architecture diagrams, installation with screenshots, variables, email, backups, online payment, AI assistant, tests and technical glossary. |
+| [Default decisions](docs/en/DECISIONES.md) | Whoever adapts it | Why it comes configured this way. |
+| [Operations](docs/en/OPERACION.md) | Whoever maintains it | Backups, monitoring and recovery. |
 
 ---
 
@@ -214,7 +214,7 @@ Render). All of them have a free plan to get started. Read the
 4. **Copy your Supabase keys** from *Project Settings > API*: the project URL, the
    `anon` key and the `service_role` key (this one is secret).
 5. **Publish the store and the panel** with the buttons, and fill in the variables
-   the form asks for (what each one means: [variables](docs/manual-tecnico.md#5-variables-de-entorno)).
+   the form asks for (what each one means: [variables](docs/en/manual-tecnico.md#5-environment-variables)).
 
    | Vercel (one button per app) | Render (both apps together) |
    |---|---|
@@ -237,7 +237,7 @@ Render). All of them have a free plan to get started. Read the
    (*Contenido*: home page text) and *Settings* (*Configuración*: delivery zones and
    shipping cost).
 9. **Set up email** so your customers receive their account confirmation
-   ([technical manual, section 6](docs/manual-tecnico.md#6-correo-confirmar-cuenta-y-recuperar-contraseña)).
+   ([technical manual, section 6](docs/en/manual-tecnico.md#6-email-account-confirmation-and-password-reset)).
 10. **(Optional) Turn on online payment** with Stripe or Mercado Pago:
     [Online payment](#online-payment-optional).
 
@@ -257,7 +257,7 @@ what the free plans say today (checked on December 18, 2026):
 | Netlify Free | 300 credits a month with a hard limit and no automatic top-up; Netlify describes it as ideal for small experiments. Its pricing page doesn't mention commercial use. | [Pricing](https://netlify.com/pricing) and [credit-based plans](https://docs.netlify.com/manage/billing/billing-for-credit-based-plans/credit-based-pricing-plans/) |
 
 There is no button for Netlify. Create two sites from the same repository, one with
-*Base directory* `storefront` and the other with `backoffice` ([technical manual, 4.3](docs/manual-tecnico.md#43-tienda-y-panel)).
+*Base directory* `storefront` and the other with `backoffice` ([technical manual, 4.3](docs/en/manual-tecnico.md#43-store-and-panel)).
 
 ---
 
@@ -361,7 +361,7 @@ with variables (`NEXT_PUBLIC_NOMBRE_NEGOCIO`, `NEXT_PUBLIC_ESLOGAN`, `NEXT_PUBLI
 | `belleza` | Skin, Hair, Makeup, Kits | Pack size | All of the generic fields plus ingredients, a "no preservatives" badge and net contents | shipping, store pickup |
 
 To add a business type, copy a preset in `packages/shared/nichos.ts`. You don't need
-to touch the database ([technical manual, section 12](docs/manual-tecnico.md#12-nichos-y-personalización-sin-código)).
+to touch the database ([technical manual, section 12](docs/en/manual-tecnico.md#12-business-types-and-customizing-without-code)).
 
 ### Commands
 
@@ -428,11 +428,11 @@ STRIPE_WEBHOOK_SECRET=...       # or MERCADOPAGO_WEBHOOK_SECRET=... (recommended
 Then register the notification URL with the provider: `<url-de-tu-tienda>/api/pagos-en-linea/aviso`.
 If something is missing, the store doesn't go down: it keeps working without online
 payment and writes it to the log. Test keys, live mode and fees:
-[technical manual, section 14](docs/manual-tecnico.md#14-pago-en-línea-opcional).
+[technical manual, section 14](docs/en/manual-tecnico.md#14-online-payment-optional).
 
 ## Operations
 
-Backups, monitoring, recovery and data retention: [docs/OPERACION.md](docs/OPERACION.md).
+Backups, monitoring, recovery and data retention: [docs/OPERACION.md](docs/en/OPERACION.md).
 
 ## Security
 

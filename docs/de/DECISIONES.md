@@ -1,4 +1,4 @@
-<!-- fuente: docs/DECISIONES.md 0651cc77b5ac -->
+<!-- fuente: docs/DECISIONES.md f8e8a5874b48 -->
 # Standardentscheidungen
 
 [Español](../DECISIONES.md) · [English](../en/DECISIONES.md) · [简体中文](../zh-CN/DECISIONES.md) · [日本語](../ja/DECISIONES.md) · [Português](../pt-BR/DECISIONES.md) · **Deutsch**
@@ -21,6 +21,7 @@ lässt sich ändern; hier steht, wo.
 | 8 | Hosting | Entscheidet, wer installiert | README, „Wo du es veröffentlichen kannst“ |
 | 9 | Datenschutzhinweise | Vorlage mit sichtbarem Hinweis | Variablen für die rechtlichen Angaben und anwaltliche Prüfung |
 | 10 | Automatische Backups | Aus | Secrets `RESPALDO_DB_URL` und `RESPALDO_CLAVE` in GitHub ([OPERACION.md](OPERACION.md)) |
+| 11 | Visuelle Identität | Neutral, mit dem Thema Lino | Panel → Erscheinungsbild |
 
 ---
 
@@ -110,8 +111,7 @@ Standardwert (dokumentiert in `packages/shared/site-config.ts`).
   zusätzliche Datenbankabfrage braucht. Texte, die sich oft ändern (Startseite), stehen
   bereits im Verwaltungsbereich (*Inhalte*).
 - Farben und Schriften gehören nicht mehr hierher: Du wählst sie im Verwaltungsbereich
-  (*Erscheinungsbild*, siehe die Entscheidung „Eigene visuelle Identität und Editor für
-  das Erscheinungsbild“).
+  (*Erscheinungsbild*, siehe Entscheidung 11).
 
 ## 7. Die Datenbank wird mit einer einzigen SQL-Datei installiert
 
@@ -144,7 +144,7 @@ sichtbaren Hinweis, solange diese leer sind, und nennt den Zahlungsanbieter, wen
 Online-Zahlung aktiv ist. Vor dem ersten Verkauf muss der Text immer anwaltlich geprüft
 werden.
 
-## Automatische Backups sind aus
+## 10. Automatische Backups sind aus
 
 **Warum:** Das Backup enthält personenbezogene Daten deiner Kundschaft. Der Workflow
 `.github/workflows/respaldo.yml` tut nichts, bis du seine beiden Secrets einträgst. Ist
@@ -153,7 +153,7 @@ bewahrt es 7 Tage auf. Nutze ihn nur in einem privaten Repository. Supabase Free
 keine Backups.
 
 
-## Eigene visuelle Identität und Editor für das Erscheinungsbild
+## 11. Eigene visuelle Identität und Editor für das Erscheinungsbild
 
 Das Projekt ist aus einem echten Shop mit eigener Marke entstanden. Damit die offene
 Version diese Identität nicht kopiert, wurde sie durch eine neutrale ersetzt: das helle

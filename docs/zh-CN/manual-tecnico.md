@@ -1,4 +1,4 @@
-<!-- fuente: docs/manual-tecnico.md c9be73ce7e2d -->
+<!-- fuente: docs/manual-tecnico.md 16d451ce9438 -->
 # 技术手册 · Tienda Abierta
 
 [Español](../manual-tecnico.md) · [English](../en/manual-tecnico.md) · **简体中文** · [日本語](../ja/manual-tecnico.md) · [Português](../pt-BR/manual-tecnico.md) · [Deutsch](../de/manual-tecnico.md)
@@ -171,7 +171,7 @@ npm run dev:panel                        # http://localhost:3001（另开一个�
 
 示例 staff 账号：`admin@example.org` / `dev-password-123`（仅限本地）。本地邮件在 Inbucket/Mailpit 里查看，地址由 `supabase start` 输出。
 
-示例数据（`seed.sql`）来自一家果汁店：在两个 `.env.local` 里都设置 `NEXT_PUBLIC_NICHO=alimentos`，分类和商品详情才对得上。
+示例数据（`seed.sql`）来自一家兼卖食品杂货和饮料的面包店：在两个 `.env.local` 里都设置 `NEXT_PUBLIC_NICHO=alimentos`，分类和商品详情才对得上。
 
 ---
 
@@ -436,7 +436,7 @@ flowchart LR
 | 顾客注册后一直收不到确认信 | 没有配置自己的 SMTP | 第 6 节 |
 | "Email address not authorized" | 没有配置自己的 SMTP | 第 6 节 |
 | 邮件里的链接跳到了首页 | *Redirect URLs* 里缺少该地址 | 第 4.1 节第 3 步 |
-| “链接无效或已过期” | 已经用过或过期了 | 重新申请一个 |
+| “邮件里的链接无效或已过期” | 已经用过或过期了 | 重新申请一个 |
 | “你的账号没有面板访问权限” | 不在 `staff_profiles` 里，或者已停用 | 第 4.2 节 |
 | “抱歉，我们暂时还不配送到该区域” | 区域没有添加 | *设置 → 配送区域* |
 | 订单状态推进不了 | 不允许这样流转，或者没有库存 | 看提示信息；流转表在 `cambiar_estado_pedido()` 里 |
@@ -463,7 +463,7 @@ flowchart LR
 | `abarrotes` | 街坊小店 | 规格 | 配料、营养成分表、标识、净含量、注意事项 | zonas、recoger |
 | `belleza` | 美妆与个人护理 | 规格 | 成分、标识、净含量、注意事项 | envio、recoger |
 
-每份预设定义：示例标语和描述、分类（名称和颜色）、规格叫什么、各商品类型的名称、详情页显示哪些板块、每种标识的文字，以及建议的交付方式。
+每份预设定义：示例标语和描述、分类（名称和颜色）、规格叫什么、各商品类型的名称、详情页显示哪些板块、每种标识的文字，以及建议的交付方式。商品描述和*使用与保养方法*不受预设影响：只要商品填了，任何生意类型的详情页都会显示。
 
 **优先级**（写在 `packages/shared/site-config.ts` 里）：`NEXT_PUBLIC_*` 变量有内容，就以它为准；没有，就用生意类型的预设；再没有，就用文件里的默认值。
 
@@ -832,7 +832,7 @@ storefront/app/actions/checkout.ts、结账表单，以及面板里的
 ```text
 用户：已经确认的订单怎么取消？
 助手：1. 打开“订单”，进入那张订单。
-      2. 在“订单状态”里选“已取消”（已交付之前都可以）。
+      2. 在“订单状态”里选“取消订单”（已交付之前都可以）。
       3. 库存会自动退回。
 ```
 
@@ -968,22 +968,22 @@ flowchart TD
 
 ### 19.6 安全与隐私
 
-最主要的防线是**没有东西可偷**：助手没有工具，不读数据库，密钥也从不进入模型看得到的内容。就算有人“说服”了模型，它能做的、能看到的，也不会比那个人本来就能看到的更多。其他防线各有各的测试（`npm test` 会运行 `packages/shared/asistente.test.ts`；e2e 测试是 `e2e/pruebas/27-asistente.spec.ts`）。下表“测试”一列翻译了测试的名称，代码里的原名是西班牙语：
+最主要的防线是**没有东西可偷**：助手没有工具，不读数据库，密钥也从不进入模型看得到的内容。就算有人“说服”了模型，它能做的、能看到的，也不会比那个人本来就能看到的更多。其他防线各有各的测试（`npm test` 会运行 `packages/shared/asistente.test.ts`；e2e 测试是 `e2e/pruebas/27-asistente.spec.ts`）。“测试”一列写的是代码里的西班牙语原名，括号里是中文意思：
 
 | 防护 | 工作方式 | 测试 |
 |---|---|---|
-| 服务器端按角色控制权限 | 必须是已登录的团队成员（`leerSesionStaff`）：没登录返回 401，不是团队账号返回 403。角色取自登录会话（`rolDelPanel`），绝不取自浏览器；未知的值按 `staff` 处理。发给员工的内容里没有“外观”和“设置”的指南；如果员工请求管理员页面的路径，收到的是“概览”的指南 | “未知角色按 staff 处理”“员工（staff）收不到外观和设置”“如果员工发送管理员路径……”“仅限管理员：/apariencia 和 /settings……”；e2e：“没登录时助手 API 返回 401”和“在请求体里发送服务商、url 或角色不会改变任何东西” |
-| 没有工具，也没有操作 | 任何请求都不带 `tools`、`functions`、`tool_choice`，也不带 Claude 和 Gemini 里的同类字段。如果服务商要求使用工具，`leerRespuesta` 会忽略，只取文字 | “能力：只用文字回答……”“任何请求都不声明工具……”“服务商要求使用工具时，予以忽略” |
-| *Prompt injection* | 请求体里只读取 `mensajes` 和 `ruta`；每条消息只能来自 `usuario` 或 `asistente`（谁也没法混入系统消息）。浏览器发来的路径不会进入指令（写入的是指南里的路径）。指令里还带有安全规则（`REGLAS_SEGURIDAD`），作为额外的一层 | “validarMensajes 忽略请求体里多余的字段……”“消息只能来自用户或助手……”“浏览器发来的路径不进入指令”“指令带有安全部分” |
-| 用 `Origin` 防 CSRF | 如果浏览器发送了 `Origin`，它的主机必须是面板的主机（`Host` 或 `X-Forwarded-Host`），否则返回 403 | “CSRF：拒绝来自其他网站的 Origin……”；e2e：“API 拒绝非 JSON（415）、超大请求体（413）和其他网站（403）” |
-| 415 | 只接受 `Content-Type: application/json` | “只接受 Content-Type: application/json”；同一个 e2e |
-| 413 | 请求体超过 64 KB，按实际字节计算，即使 `Content-Length` 谎报 | “请求体：放得下就读取；超过 64 KB 返回 null……”；同一个 e2e |
-| 400 | JSON 损坏、没有消息、超过 20 条消息、消息为空或超过 2000 个字符，或者最后一条不是用户发的 | “拒绝无效的请求体和消息”“最多 20 条消息”；e2e：“API 拒绝无效消息” |
-| 429 | 每人每分钟超过 20 条消息（按 `user_id` 计数，各人互不影响） | “使用限额按人计数，时间窗口过后重置” |
-| `no-store` | 所有响应都带 `Cache-Control: no-store` 和 `X-Content-Type-Options: nosniff` | 415/413/403 的 e2e，以及“发送服务商、url 或角色……” |
-| XSS | 消息由 React 作为纯文本显示，不会转换成 HTML（也不转换 Markdown） | e2e：“XSS：输入的代码作为文本显示，不会执行” |
-| SSRF | 服务商、URL 和模型只取自服务器变量；请求体里的 `url` 字段会被忽略 | “SSRF：请求体里的 url 字段不会改变调用地址”；e2e：“发送服务商、url 或角色……” |
-| 密钥不进日志 | 密钥只放在请求头里（绝不放在 URL、请求体或指令里）。控制台里会记录状态码，以及服务商错误信息中最多 500 个字符，并去掉密钥（`detalleParaConsola`）；网络出错时只记录主机名。绝不记录消息内容 | “密钥绝不出现在 URL 里”“密钥只出现在请求头里……”“detalleParaConsola 去掉密钥并截断……” |
+| 服务器端按角色控制权限 | 必须是已登录的团队成员（`leerSesionStaff`）：没登录返回 401，不是团队账号返回 403。角色取自登录会话（`rolDelPanel`），绝不取自浏览器；未知的值按 `staff` 处理。发给员工的内容里没有“外观”和“设置”的指南；如果员工请求管理员页面的路径，收到的是“概览”的指南 | "un rol desconocido se trata como staff"（未知角色按 staff 处理）、"el personal (staff) no recibe Apariencia ni Configuración"（员工（staff）收不到外观和设置）、"si el personal manda una ruta de administración…"（如果员工发送管理员路径……）、"solo administración: /apariencia y /settings…"（仅限管理员：/apariencia 和 /settings……）；e2e："sin sesión la API del asistente responde 401"（没登录时助手 API 返回 401）和"mandar proveedor, url o rol en el cuerpo no cambia nada"（在请求体里发送服务商、url 或角色不会改变任何东西） |
+| 没有工具，也没有操作 | 任何请求都不带 `tools`、`functions`、`tool_choice`，也不带 Claude 和 Gemini 里的同类字段。如果服务商要求使用工具，`leerRespuesta` 会忽略，只取文字 | "capacidades: solo responde texto…"（能力：只用文字回答……）、"ninguna petición declara herramientas…"（任何请求都不声明工具……）、"si el proveedor pide usar una herramienta, se ignora"（服务商要求使用工具时，予以忽略） |
+| *Prompt injection* | 请求体里只读取 `mensajes` 和 `ruta`；每条消息只能来自 `usuario` 或 `asistente`（谁也没法混入系统消息）。浏览器发来的路径不会进入指令（写入的是指南里的路径）。指令里还带有安全规则（`REGLAS_SEGURIDAD`），作为额外的一层 | "validarMensajes ignora campos extra del cuerpo…"（validarMensajes 忽略请求体里多余的字段……）、"los mensajes solo pueden ser de usuario o asistente…"（消息只能来自用户或助手……）、"la ruta que manda el navegador no entra en las instrucciones"（浏览器发来的路径不进入指令）、"las instrucciones traen la sección de Seguridad"（指令带有安全部分） |
+| 用 `Origin` 防 CSRF | 如果浏览器发送了 `Origin`，它的主机必须是面板的主机（`Host` 或 `X-Forwarded-Host`），否则返回 403 | "CSRF: un Origin de otro sitio se rechaza…"（CSRF：拒绝来自其他网站的 Origin……）；e2e："la API rechaza lo que no es JSON (415), cuerpos enormes (413) y otros sitios (403)"（API 拒绝非 JSON、超大请求体和其他网站） |
+| 415 | 只接受 `Content-Type: application/json` | "solo se acepta Content-Type: application/json"（只接受 Content-Type: application/json）；同一个 e2e |
+| 413 | 请求体超过 64 KB，按实际字节计算，即使 `Content-Length` 谎报 | "cuerpo: se lee si cabe; null si pasa de 64 KB…"（请求体：放得下就读取；超过 64 KB 返回 null……）；同一个 e2e |
+| 400 | JSON 损坏、没有消息、超过 20 条消息、消息为空或超过 2000 个字符，或者最后一条不是用户发的 | "rechaza cuerpos y mensajes inválidos"（拒绝无效的请求体和消息）、"máximo 20 mensajes"（最多 20 条消息）；e2e："la API rechaza mensajes inválidos"（API 拒绝无效消息） |
+| 429 | 每人每分钟超过 20 条消息（按 `user_id` 计数，各人互不影响） | "el límite de uso cuenta por persona y se reinicia con la ventana"（使用限额按人计数，时间窗口过后重置） |
+| `no-store` | 所有响应都带 `Cache-Control: no-store` 和 `X-Content-Type-Options: nosniff` | 415/413/403 的 e2e，以及"mandar proveedor, url o rol…" |
+| XSS | 消息由 React 作为纯文本显示，不会转换成 HTML（也不转换 Markdown） | e2e："XSS: el código que se escribe se muestra como texto y no se ejecuta"（XSS：输入的代码作为文本显示，不会执行） |
+| SSRF | 服务商、URL 和模型只取自服务器变量；请求体里的 `url` 字段会被忽略 | "SSRF: un campo url en el cuerpo no cambia a dónde se llama"（SSRF：请求体里的 url 字段不会改变调用地址）；e2e："mandar proveedor, url o rol…" |
+| 密钥不进日志 | 密钥只放在请求头里（绝不放在 URL、请求体或指令里）。控制台里会记录状态码，以及服务商错误信息中最多 500 个字符，并去掉密钥（`detalleParaConsola`）；网络出错时只记录主机名。绝不记录消息内容 | "la llave nunca va en la URL"（密钥绝不出现在 URL 里）、"la llave solo va en los encabezados…"（密钥只出现在请求头里……）、"detalleParaConsola quita la llave y recorta…"（detalleParaConsola 去掉密钥并截断……） |
 
 其他上限：只把最近 12 条消息发给服务商，每次回答受 `ASISTENTE_MAX_TOKENS` 限制，最长等待 30 秒（之后返回 504）。
 
@@ -1005,7 +1005,7 @@ flowchart TD
 
 **指南的文字。** 模型对面板的所有“了解”都在 `packages/shared/asistente.ts` 里：
 
-- `GUIA_PANEL`：每个页面一项（`ruta`、`titulo`、`ayuda`）。新增或修改页面时，要在这里更新对应的文字。菜单里标为仅限管理员的栏目（`components/layout/sidebar.tsx` 和 `requireAdmin()`），在这里也要标上 `soloAdmin: true`，并更新“仅限管理员：/apariencia 和 /settings……”这个测试。
+- `GUIA_PANEL`：每个页面一项（`ruta`、`titulo`、`ayuda`）。新增或修改页面时，要在这里更新对应的文字。菜单里标为仅限管理员的栏目（`components/layout/sidebar.tsx` 和 `requireAdmin()`），在这里也要标上 `soloAdmin: true`，并更新 "solo administración: /apariencia y /settings…" 这个测试。
 - `instruccionesSistema()`：自我介绍、生意类型和通用规则。
 - `REGLAS_SEGURIDAD`：不要删除；有一个测试会检查它们是否还在指令里。
 - 空白对话里的示例问题在 `backoffice/components/asistente/asistente.tsx` 的 `SUGERENCIAS` 里。

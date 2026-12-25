@@ -1,4 +1,4 @@
-<!-- fuente: docs/DECISIONES.md 0651cc77b5ac -->
+<!-- fuente: docs/DECISIONES.md f8e8a5874b48 -->
 # Decisões padrão
 
 [Español](../DECISIONES.md) · [English](../en/DECISIONES.md) · [简体中文](../zh-CN/DECISIONES.md) · [日本語](../ja/DECISIONES.md) · **Português** · [Deutsch](../de/DECISIONES.md)
@@ -21,6 +21,7 @@ podem ser mudadas; aqui está dito onde.
 | 8 | Hospedagem | Quem instala escolhe | README, "Onde publicar" |
 | 9 | Aviso de privacidade | Modelo com nota visível | Variáveis de dados legais e revisão de um advogado |
 | 10 | Backups automáticos | Desativados | Segredos `RESPALDO_DB_URL` e `RESPALDO_CLAVE` no GitHub ([OPERACION.md](OPERACION.md)) |
+| 11 | Identidade visual | Neutra, com o tema Linho | Painel → Aparência |
 
 ---
 
@@ -106,7 +107,7 @@ nicho > valor padrão (documentada em `packages/shared/site-config.ts`).
   página. Os textos que mudam com frequência (página inicial) já ficam no painel
   (*Conteúdo*).
 - As cores e as fontes já não ficam aqui: são escolhidas no painel (*Aparência*, veja
-  a decisão "Identidade visual própria e editor de aparência").
+  a decisão 11).
 
 ## 7. O banco é instalado com um único arquivo SQL
 
@@ -138,7 +139,7 @@ negócio em variáveis, mostra uma nota visível enquanto eles não são preench
 o provedor de pagamento quando o pagamento online está ativo. Um advogado sempre deve revisá-lo
 antes de vender.
 
-## Backups automáticos desativados
+## 10. Backups automáticos desativados
 
 **Por quê:** o backup leva dados pessoais dos seus clientes. O fluxo
 `.github/workflows/respaldo.yml` não faz nada até você acrescentar os dois segredos dele;
@@ -147,7 +148,7 @@ guarda por 7 dias. Use só em um repositório privado. O Supabase Free não faz
 backups.
 
 
-## Identidade visual própria e editor de aparência
+## 11. Identidade visual própria e editor de aparência
 
 O projeto nasceu de uma loja real com marca própria. Para que a versão
 aberta não copie essa identidade, ela foi trocada por uma neutra: tema claro "Linho",
