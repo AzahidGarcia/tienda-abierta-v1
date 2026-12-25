@@ -2,6 +2,7 @@
 
 import { useState, useTransition } from 'react'
 import { updateOrderStatus } from '@/app/actions/orders'
+import { useIdioma } from '@tienda/shared/idiomas-react'
 
 interface Props {
   orderId: string
@@ -10,6 +11,7 @@ interface Props {
 }
 
 export function OrderStatusUpdater({ orderId, currentStatus, options }: Props) {
+  const { t } = useIdioma()
   const [status, setStatus] = useState(currentStatus)
   const [isPending, startTransition] = useTransition()
   const [saved, setSaved] = useState(false)
@@ -23,7 +25,7 @@ export function OrderStatusUpdater({ orderId, currentStatus, options }: Props) {
 
   function handleChange(newStatus: string) {
     if (newStatus === status) return
-    if (newStatus === 'cancelled' && !confirm(`¿Confirmas cancelar este pedido? Esta acción no se puede deshacer.`)) return
+    if (newStatus === 'cancelled' && !confirm(t('¿Confirmas cancelar este pedido? Esta acción no se puede deshacer.'))) return
 
     const previous = status
     setStatus(newStatus)
@@ -44,10 +46,10 @@ export function OrderStatusUpdater({ orderId, currentStatus, options }: Props) {
 
   return (
     <div className="flex items-center gap-3">
-      {saved && <span className="text-sm text-green-600 font-medium">✓ Guardado</span>}
+      {saved && <span className="text-sm text-green-600 font-medium">{t('✓ Guardado')}</span>}
       {error && <span className="text-sm text-red-600 font-medium max-w-xs">{error}</span>}
       <select
-        aria-label="Estado del pedido"
+        aria-label={t('Estado del pedido')}
         value={status}
         onChange={e => handleChange(e.target.value)}
         disabled={isPending || options.length <= 1}

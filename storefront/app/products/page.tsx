@@ -3,15 +3,17 @@ import { ProductGrid, type GridProduct } from '@/components/products/product-gri
 import { leerApariencia } from '@/lib/apariencia'
 import { siteConfig } from '@tienda/shared/site-config'
 import type { TipoProducto } from '@tienda/shared/nichos'
-import type { Metadata } from 'next'
+import { leerTraductor, tituloTraducido } from '@tienda/shared/idiomas-servidor'
+import { marca } from '@tienda/shared/idiomas'
 
-export const metadata: Metadata = { title: 'Productos' }
+export const generateMetadata = tituloTraducido(marca('Productos'))
 
 export default async function ProductsPage({
   searchParams,
 }: {
   searchParams: Promise<{ type?: string; objective?: string }>
 }) {
+  const { t } = await leerTraductor()
   // En Next 15+ `searchParams` llega como Promise: hay que esperarlo.
   const filters = await searchParams
   const supabase = await createClient()
@@ -42,14 +44,14 @@ export default async function ProductsPage({
   // Con un solo tipo no tiene caso mostrar filtros.
   const tiposNicho = siteConfig.nicho.tiposProducto
   const TYPES: { key: string | undefined; label: string }[] = tiposNicho.length > 1
-    ? [{ key: undefined, label: 'Todos' }, ...tiposNicho.map(t => ({ key: t.tipo, label: t.plural }))]
+    ? [{ key: undefined, label: t('Todos') }, ...tiposNicho.map(({ tipo, plural }) => ({ key: tipo, label: t(plural) }))]
     : []
 
   return (
     <main className="pt-24 pb-16 px-4 max-w-7xl mx-auto min-h-screen">
       <div className="mb-10">
-        <h1 className="font-display text-4xl md:text-5xl text-brand-ink mb-2 font-semibold leading-[1.05]">Productos</h1>
-        <p className="text-gray-500">{products?.length ?? 0} en catálogo.</p>
+        <h1 className="font-display text-4xl md:text-5xl text-brand-ink mb-2 font-semibold leading-[1.05]">{t('Productos')}</h1>
+        <p className="text-gray-500">{t('{n} en catálogo.', { n: products?.length ?? 0 })}</p>
       </div>
 
       {/* Filters */}
@@ -73,7 +75,7 @@ export default async function ProductsPage({
         <ProductGrid products={products as GridProduct[]} columnas={(await leerApariencia()).columnas} />
       ) : (
         <div className="text-center py-20 text-gray-400">
-          <p className="text-lg font-semibold">No hay productos disponibles en esta categoría.</p>
+          <p className="text-lg font-semibold">{t('No hay productos disponibles en esta categoría.')}</p>
         </div>
       )}
     </main>

@@ -11,17 +11,21 @@
 
 import type { Database } from './database.types'
 import { formatCurrency, porcentajeDeCents } from './dinero.ts'
+import { TRADUCTOR_BASE, type Traductor } from './idiomas.ts'
 
 type Coupon = Database['public']['Tables']['coupons']['Row']
 
 // Devuelve un mensaje de error si el cupón no se puede usar, o null si es válido.
-export function couponProblem(coupon: Coupon, subtotalCents: number, now = new Date()): string | null {
-  if (!coupon.is_active) return 'Cupón no válido o inactivo'
-  if (new Date(coupon.valid_from) > now) return 'Este cupón todavía no está vigente'
-  if (coupon.valid_until && new Date(coupon.valid_until) <= now) return 'Este cupón ha vencido'
-  if (coupon.max_uses !== null && coupon.uses_count >= coupon.max_uses) return 'Este cupón ya se agotó'
+// El mensaje sale en el idioma del traductor (español si no se pasa ninguno).
+export function couponProblem(
+  coupon: Coupon, subtotalCents: number, now = new Date(), { t, locale }: Traductor = TRADUCTOR_BASE,
+): string | null {
+  if (!coupon.is_active) return t('Cupón no válido o inactivo')
+  if (new Date(coupon.valid_from) > now) return t('Este cupón todavía no está vigente')
+  if (coupon.valid_until && new Date(coupon.valid_until) <= now) return t('Este cupón ha vencido')
+  if (coupon.max_uses !== null && coupon.uses_count >= coupon.max_uses) return t('Este cupón ya se agotó')
   if (coupon.minimum_order_cents && subtotalCents < coupon.minimum_order_cents) {
-    return `Pedido mínimo de ${formatCurrency(coupon.minimum_order_cents)} MXN`
+    return t('Pedido mínimo de {monto} MXN', { monto: formatCurrency(coupon.minimum_order_cents, locale) })
   }
   return null
 }

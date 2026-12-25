@@ -4,9 +4,16 @@ import { ObjectivesSection } from '@/components/home/objectives-section'
 import { ProductGrid, type GridProduct } from '@/components/products/product-grid'
 import { Store } from 'lucide-react'
 import { leerApariencia } from '@/lib/apariencia'
-import { siteConfig } from '@tienda/shared/site-config'
+import { siteConfig, textosMarca } from '@tienda/shared/site-config'
+import { leerTraductor } from '@tienda/shared/idiomas-servidor'
+import { marca, traducirSiEsDeFabrica } from '@tienda/shared/idiomas'
+
+// Textos que la instalación deja escritos en cms_content (migración 001). Mientras
+// nadie los cambie en Panel → Contenido se traducen; lo que escriba el negocio, no.
+const TEXTOS_DE_FABRICA = [marca('Ver productos'), marca('Acerca de nosotros'), marca('Escribe aquí la historia de tu tienda.')]
 
 export default async function HomePage() {
+  const { t } = await leerTraductor()
   const supabase = await createClient()
 
   const [{ data: products }, { data: cms }, apariencia] = await Promise.all([
@@ -29,17 +36,18 @@ export default async function HomePage() {
     leerApariencia(),
   ])
 
+  const { eslogan, descripcion } = textosMarca(t)
   const cmsMap: Record<string, string> = {}
-  ;(cms ?? []).forEach(c => { cmsMap[c.key] = c.body ?? '' })
+  ;(cms ?? []).forEach(c => { cmsMap[c.key] = traducirSiEsDeFabrica(t, c.body ?? '', TEXTOS_DE_FABRICA) })
 
   // Cada sección de la portada. El orden y cuáles se ven se eligen en
   // Panel → Apariencia → "Secciones de la portada".
   const secciones = {
     hero: (
       <HeroSection
-        headline={cmsMap['home_hero_headline'] || siteConfig.tagline}
-        subline={cmsMap['home_hero_subline'] || siteConfig.description}
-        cta={cmsMap['home_hero_cta'] || 'Ver productos'}
+        headline={cmsMap['home_hero_headline'] || eslogan}
+        subline={cmsMap['home_hero_subline'] || descripcion}
+        cta={cmsMap['home_hero_cta'] || t('Ver productos')}
         heroBgImage={cmsMap['home_hero_image']}
       />
     ),
@@ -47,8 +55,8 @@ export default async function HomePage() {
     productos: (
       <section id="productos" className="py-16 md:py-20 px-4 max-w-7xl mx-auto">
         <div className="mb-10">
-          <p className="text-xs font-semibold tracking-[0.18em] uppercase text-brand-accent mb-2">Catálogo</p>
-          <h2 className="font-display text-3xl md:text-4xl font-semibold text-brand-ink">Productos</h2>
+          <p className="text-xs font-semibold tracking-[0.18em] uppercase text-brand-accent mb-2">{t('Catálogo')}</p>
+          <h2 className="font-display text-3xl md:text-4xl font-semibold text-brand-ink">{t('Productos')}</h2>
         </div>
         <ProductGrid products={(products ?? []) as GridProduct[]} columnas={apariencia.columnas} />
       </section>
@@ -60,13 +68,13 @@ export default async function HomePage() {
             <Store size={26} />
           </span>
           <div>
-            <p className="text-xs font-semibold tracking-[0.18em] uppercase text-brand-accent mb-3">Sobre {siteConfig.name}</p>
+            <p className="text-xs font-semibold tracking-[0.18em] uppercase text-brand-accent mb-3">{t('Sobre {tienda}', { tienda: siteConfig.name })}</p>
             {/* Título y texto se editan en el panel: Contenido → "Acerca de nosotros" */}
             <h2 className="font-display text-3xl md:text-4xl font-semibold text-brand-ink mb-4">
-              {cmsMap['about_headline'] || 'Acerca de nosotros'}
+              {cmsMap['about_headline'] || t('Acerca de nosotros')}
             </h2>
             <p className="text-brand-subtle max-w-2xl leading-relaxed">
-              {cmsMap['about_body'] || siteConfig.description}
+              {cmsMap['about_body'] || descripcion}
             </p>
           </div>
         </div>

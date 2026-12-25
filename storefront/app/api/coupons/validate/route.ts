@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createServiceClient } from '@/lib/supabase/service'
 import { couponDiscountCents, couponProblem } from '@tienda/shared/cupones'
+import { leerTraductor } from '@tienda/shared/idiomas-servidor'
 
 // Vista previa del cupón en el checkout. La tabla coupons ya no es legible
 // por el público (migración 004), así que se consulta con la service-role key
@@ -22,20 +23,22 @@ function checkRateLimit(ip: string): boolean {
 }
 
 export async function GET(req: NextRequest) {
+  const traductor = await leerTraductor()
+  const { t } = traductor
   const ip = req.headers.get('x-forwarded-for')?.split(',')[0]?.trim() ?? 'unknown'
   if (!checkRateLimit(ip)) {
-    return NextResponse.json({ error: 'Demasiadas solicitudes. Intenta en un minuto.' }, { status: 429 })
+    return NextResponse.json({ error: t('Demasiadas solicitudes. Intenta en un minuto.') }, { status: 429 })
   }
 
   const code     = req.nextUrl.searchParams.get('code')
   const subtotal = Math.max(0, parseInt(req.nextUrl.searchParams.get('subtotal') ?? '0') || 0)
 
   if (!code || typeof code !== 'string' || code.length > 50)
-    return NextResponse.json({ error: 'Código requerido' }, { status: 400 })
+    return NextResponse.json({ error: t('Código requerido') }, { status: 400 })
 
   const sanitizedCode = code.toUpperCase().replace(/[^A-Z0-9\-_]/g, '')
   if (!sanitizedCode)
-    return NextResponse.json({ error: 'Código inválido' }, { status: 400 })
+    return NextResponse.json({ error: t('Código inválido') }, { status: 400 })
 
   const db = createServiceClient()
   const { data: coupon, error } = await db
@@ -46,12 +49,12 @@ export async function GET(req: NextRequest) {
 
   if (error) {
     console.error('[coupons/validate] error consultando cupón', error)
-    return NextResponse.json({ error: 'No se pudo validar el cupón' }, { status: 500 })
+    return NextResponse.json({ error: t('No se pudo validar el cupón') }, { status: 500 })
   }
   if (!coupon)
-    return NextResponse.json({ error: 'Cupón no válido o inactivo' }, { status: 400 })
+    return NextResponse.json({ error: t('Cupón no válido o inactivo') }, { status: 400 })
 
-  const problem = couponProblem(coupon, subtotal)
+  const problem = couponProblem(coupon, subtotal, new Date(), traductor)
   if (problem)
     return NextResponse.json({ error: problem }, { status: 400 })
 

@@ -3,8 +3,10 @@
 import { useState } from 'react'
 import { createClient } from '@/lib/supabase/client'
 import { LARGO_MINIMO_CONTRASENA } from '@tienda/shared/rutas'
+import { useIdioma } from '@tienda/shared/idiomas-react'
 
 export function StorefrontLoginForm() {
+  const { t } = useIdioma()
   const [mode, setMode] = useState<'login' | 'signup'>('login')
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
@@ -25,7 +27,7 @@ export function StorefrontLoginForm() {
       if (error) {
         setError(
           error.message.includes('Invalid login')
-            ? 'Correo o contraseña incorrectos'
+            ? t('Correo o contraseña incorrectos')
             : error.message
         )
         setLoading(false)
@@ -56,7 +58,7 @@ export function StorefrontLoginForm() {
         window.location.href = '/account'
         return
       }
-      setMessage('Revisa tu correo para confirmar tu cuenta.')
+      setMessage(t('Revisa tu correo para confirmar tu cuenta.'))
       setLoading(false)
     }
   }
@@ -70,7 +72,7 @@ export function StorefrontLoginForm() {
         {(['login', 'signup'] as const).map(m => (
           <button key={m} type="button" onClick={() => setMode(m)}
             className={`flex-1 py-2.5 text-sm font-bold transition-colors ${mode === m ? 'bg-brand-accent text-white' : 'text-gray-500 hover:bg-brand-muted'}`}>
-            {m === 'login' ? 'Iniciar sesión' : 'Crear cuenta'}
+            {m === 'login' ? t('Iniciar sesión') : t('Crear cuenta')}
           </button>
         ))}
       </div>
@@ -78,21 +80,21 @@ export function StorefrontLoginForm() {
       <form onSubmit={handleSubmit} className="space-y-4">
         {mode === 'signup' && (
           <div>
-            <label htmlFor="login-nombre" className="block text-xs font-bold text-gray-600 mb-1">Nombre completo</label>
-            <input id="login-nombre" value={name} onChange={e => setName(e.target.value)} required className={inputClass} placeholder="Tu nombre" />
+            <label htmlFor="login-nombre" className="block text-xs font-bold text-gray-600 mb-1">{t('Nombre completo')}</label>
+            <input id="login-nombre" value={name} onChange={e => setName(e.target.value)} required className={inputClass} placeholder={t('Tu nombre')} />
           </div>
         )}
         <div>
-          <label htmlFor="login-correo" className="block text-xs font-bold text-gray-600 mb-1">Correo electrónico</label>
+          <label htmlFor="login-correo" className="block text-xs font-bold text-gray-600 mb-1">{t('Correo electrónico')}</label>
           <input id="login-correo" type="email" autoComplete="email" value={email} onChange={e => setEmail(e.target.value)} required className={inputClass} placeholder="tu@email.com" />
         </div>
         <div>
-          <label htmlFor="login-contrasena" className="block text-xs font-bold text-gray-600 mb-1">Contraseña</label>
+          <label htmlFor="login-contrasena" className="block text-xs font-bold text-gray-600 mb-1">{t('Contraseña')}</label>
           <input id="login-contrasena" type="password" value={password} onChange={e => setPassword(e.target.value)} required className={inputClass} placeholder="••••••••" minLength={LARGO_MINIMO_CONTRASENA}
             autoComplete={mode === 'login' ? 'current-password' : 'new-password'} />
           {mode === 'login' && (
             <a href="/account/recuperar" className="inline-block mt-2 text-xs text-gray-500 hover:text-brand-ink underline">
-              ¿Olvidaste tu contraseña?
+              {t('¿Olvidaste tu contraseña?')}
             </a>
           )}
         </div>
@@ -100,7 +102,7 @@ export function StorefrontLoginForm() {
         {message && <p className="text-green-600 text-sm">{message}</p>}
         <button type="submit" disabled={loading}
           className="w-full bg-brand-accent text-white py-3 rounded-tema font-semibold hover:bg-brand-accent/90 disabled:opacity-50 transition-colors">
-          {loading ? 'Cargando...' : mode === 'login' ? 'Entrar' : 'Crear cuenta'}
+          {loading ? t('Cargando...') : mode === 'login' ? t('Entrar') : t('Crear cuenta')}
         </button>
       </form>
     </div>

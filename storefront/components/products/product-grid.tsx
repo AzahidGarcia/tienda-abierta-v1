@@ -7,7 +7,8 @@ import { storagePublicUrl } from '@/lib/utils'
 import { formatCurrency } from '@tienda/shared/dinero'
 import type { Database } from '@tienda/shared/database.types'
 import { siteConfig } from '@tienda/shared/site-config'
-import type { ColumnaSello } from '@tienda/shared/nichos'
+import { etiquetaCategoria, type ColumnaSello } from '@tienda/shared/nichos'
+import { useIdioma } from '@tienda/shared/idiomas-react'
 
 // Qué muestra la tarjeta depende del nicho (packages/shared/nichos.ts)
 const { secciones, sellos } = siteConfig.nicho
@@ -31,6 +32,7 @@ export type GridProduct = Pick<Tables['products']['Row'],
 const COLUMNAS = { 2: 'lg:grid-cols-2', 3: 'lg:grid-cols-3', 4: 'lg:grid-cols-4' } as const
 
 export function ProductGrid({ products, columnas = 4 }: { products: GridProduct[]; columnas?: 2 | 3 | 4 }) {
+  const { t, locale } = useIdioma()
   return (
     <div className={`grid grid-cols-2 ${COLUMNAS[columnas]} gap-4 md:gap-6`}>
       {products.map((product, i) => {
@@ -79,12 +81,12 @@ export function ProductGrid({ products, columnas = 4 }: { products: GridProduct[
                 <div className="absolute top-3 left-3 flex flex-col gap-1">
                   {sello && (
                     <span className="bg-white/90 text-brand-ink text-[10px] font-semibold px-2 py-0.5 rounded-full">
-                      {sellos[sello]}
+                      {t(sellos[sello]!)}
                     </span>
                   )}
                   {isLowStock && (
                     <span className="bg-amber-100 text-amber-900 text-[10px] font-semibold px-2 py-0.5 rounded-full">
-                      Pocas uds.
+                      {t('Pocas uds.')}
                     </span>
                   )}
                 </div>
@@ -92,7 +94,7 @@ export function ProductGrid({ products, columnas = 4 }: { products: GridProduct[
                 {/* Categoría */}
                 <div className="absolute bottom-3 left-3">
                   <span className="text-[11px] font-medium px-2.5 py-1 rounded-full bg-white/85 text-brand-ink">
-                    {product.objective}
+                    {etiquetaCategoria(t, product.objective)}
                   </span>
                 </div>
               </div>
@@ -106,7 +108,7 @@ export function ProductGrid({ products, columnas = 4 }: { products: GridProduct[
                   <p className="text-xs text-brand-subtle mt-0.5">{product.functional_dose_label}</p>
                 )}
                 <p className="text-sm font-semibold text-brand-ink mt-1">
-                  {baseVariant ? formatCurrency(baseVariant.price_cents) : '—'}
+                  {baseVariant ? formatCurrency(baseVariant.price_cents, locale) : '—'}
                 </p>
               </div>
             </Link>

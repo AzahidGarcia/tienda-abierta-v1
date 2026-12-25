@@ -4,6 +4,7 @@ import { formatCurrency } from '@tienda/shared/dinero'
 import { ShoppingCart, DollarSign, Package, AlertTriangle } from 'lucide-react'
 import { siteConfig } from '@tienda/shared/site-config'
 import Link from 'next/link'
+import { leerTraductor } from '@tienda/shared/idiomas-servidor'
 
 // Inicio del día de HOY en la zona horaria de la tienda (no la del servidor).
 // 'en-CA' da el formato YYYY-MM-DD.
@@ -13,6 +14,7 @@ function startOfTodayIso(): string {
 }
 
 export default async function DashboardPage() {
+  const { t, locale } = await leerTraductor()
   // Verifica que sea staff ANTES de usar el cliente con service-role
   const { db: supabase } = await requireStaff()
 
@@ -56,15 +58,15 @@ export default async function DashboardPage() {
   const pendingCount = pendingOrders?.length ?? 0
 
   const kpis = [
-    { label: 'Pedidos hoy', value: todayCount, icon: ShoppingCart, color: 'text-blue-600' },
-    { label: 'Ingresos hoy', value: formatCurrency(todayRevenue), icon: DollarSign, color: 'text-green-600' },
-    { label: 'Pedidos pendientes', value: pendingCount, icon: Package, color: 'text-brand-accent' },
-    { label: 'Alertas de stock', value: lowStock.length, icon: AlertTriangle, color: 'text-red-500' },
+    { label: t('Pedidos hoy'), value: todayCount, icon: ShoppingCart, color: 'text-blue-600' },
+    { label: t('Ingresos hoy'), value: formatCurrency(todayRevenue, locale), icon: DollarSign, color: 'text-green-600' },
+    { label: t('Pedidos pendientes'), value: pendingCount, icon: Package, color: 'text-brand-accent' },
+    { label: t('Alertas de stock'), value: lowStock.length, icon: AlertTriangle, color: 'text-red-500' },
   ]
 
   const statusLabel: Record<string, string> = {
-    pending: 'Pendiente', confirmed: 'Confirmado', preparing: 'Preparando',
-    ready: 'Listo', delivered: 'Entregado', cancelled: 'Cancelado',
+    pending: t('Pendiente'), confirmed: t('Confirmado'), preparing: t('Preparando'),
+    ready: t('Listo'), delivered: t('Entregado'), cancelled: t('Cancelado'),
   }
   const statusColor: Record<string, string> = {
     pending: 'bg-yellow-100 text-yellow-800',
@@ -78,9 +80,9 @@ export default async function DashboardPage() {
   return (
     <div className="p-6 max-w-7xl mx-auto">
       <div className="mb-6">
-        <h1 className="text-2xl font-bold text-gray-900">Panel de control</h1>
+        <h1 className="text-2xl font-bold text-gray-900">{t('Panel de control')}</h1>
         <p className="text-gray-500 text-sm">
-          {new Intl.DateTimeFormat('es-MX', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric', timeZone: siteConfig.timeZone }).format(new Date())}
+          {new Intl.DateTimeFormat(locale, { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric', timeZone: siteConfig.timeZone }).format(new Date())}
         </p>
       </div>
 
@@ -103,8 +105,8 @@ export default async function DashboardPage() {
         {/* Pedidos recientes */}
         <div className="bg-white rounded-xl border border-gray-200">
           <div className="px-5 py-4 border-b border-gray-100 flex justify-between items-center">
-            <h2 className="font-semibold text-gray-900">Pedidos recientes</h2>
-            <Link href="/orders" className="text-sm text-brand-accent hover:underline">Ver todos</Link>
+            <h2 className="font-semibold text-gray-900">{t('Pedidos recientes')}</h2>
+            <Link href="/orders" className="text-sm text-brand-accent hover:underline">{t('Ver todos')}</Link>
           </div>
           <div className="divide-y divide-gray-50">
             {(recentOrders ?? []).map(order => {
@@ -118,21 +120,21 @@ export default async function DashboardPage() {
                   <div className="flex-1 min-w-0">
                     <p className="text-sm font-medium text-gray-900 truncate">{order.order_number}</p>
                     <p className="text-xs text-gray-400 truncate">
-                      {customer?.full_name ?? order.guest_name ?? 'Invitado'} · {formatDate(order.created_at)}
+                      {customer?.full_name ?? order.guest_name ?? t('Invitado')} · {formatDate(order.created_at, locale)}
                     </p>
                   </div>
                   <span className={`text-xs px-2 py-0.5 rounded-full font-medium ${statusColor[order.status] ?? 'bg-gray-100 text-gray-600'}`}>
                     {statusLabel[order.status] ?? order.status}
                   </span>
                   <span className="text-sm font-semibold text-gray-900 ml-2">
-                    {formatCurrency(order.total_cents)}
+                    {formatCurrency(order.total_cents, locale)}
                   </span>
                 </a>
               )
             })}
             {(!recentOrders || recentOrders.length === 0) && (
               <div className="px-5 py-8 text-center text-gray-400 text-sm">
-                Aún no hay pedidos. Cuando lleguen aparecerán aquí.
+                {t('Aún no hay pedidos. Cuando lleguen aparecerán aquí.')}
               </div>
             )}
           </div>
@@ -141,8 +143,8 @@ export default async function DashboardPage() {
         {/* Alertas de inventario */}
         <div className="bg-white rounded-xl border border-gray-200">
           <div className="px-5 py-4 border-b border-gray-100 flex justify-between items-center">
-            <h2 className="font-semibold text-gray-900">Pocas existencias</h2>
-            <Link href="/inventory" className="text-sm text-brand-accent hover:underline">Ver inventario</Link>
+            <h2 className="font-semibold text-gray-900">{t('Pocas existencias')}</h2>
+            <Link href="/inventory" className="text-sm text-brand-accent hover:underline">{t('Ver inventario')}</Link>
           </div>
           <div className="divide-y divide-gray-50">
             {lowStock.map(item => {
@@ -153,17 +155,17 @@ export default async function DashboardPage() {
                   <AlertTriangle size={16} className="text-amber-500 flex-shrink-0" />
                   <div className="flex-1 min-w-0">
                     <p className="text-sm font-medium text-gray-900 truncate">
-                      {product?.name ?? 'Producto'} — {variant?.name ?? item.variant_id}
+                      {product?.name ?? t('Producto')} — {variant?.name ?? item.variant_id}
                     </p>
-                    <p className="text-xs text-gray-400">SKU: {variant?.sku}</p>
+                    <p className="text-xs text-gray-400">{t('SKU: {sku}', { sku: variant?.sku ?? '' })}</p>
                   </div>
-                  <span className="text-sm font-bold text-red-600">{item.quantity} uds.</span>
+                  <span className="text-sm font-bold text-red-600">{t('{n} uds.', { n: item.quantity })}</span>
                 </div>
               )
             })}
             {lowStock.length === 0 && (
               <div className="px-5 py-8 text-center text-gray-400 text-sm">
-                Todos los productos tienen existencias suficientes.
+                {t('Todos los productos tienen existencias suficientes.')}
               </div>
             )}
           </div>

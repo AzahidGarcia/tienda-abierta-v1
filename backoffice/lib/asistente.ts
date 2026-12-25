@@ -1,4 +1,5 @@
 import { leerConfigAsistente } from '@tienda/shared/asistente'
+import type { Traductor } from '@tienda/shared/idiomas'
 
 // ============================================================
 // Configuración del asistente de IA leída de las variables del servidor.
@@ -11,12 +12,13 @@ import { leerConfigAsistente } from '@tienda/shared/asistente'
 // Los valores posibles están en backoffice/.env.example.
 // ============================================================
 
-export function configAsistente() {
+// El traductor solo hace falta si se va a mostrar `problema` a la persona
+export function configAsistente(traductor?: Traductor) {
   return leerConfigAsistente({
     ASISTENTE_PROVEEDOR:  process.env.ASISTENTE_PROVEEDOR,
     ASISTENTE_MODELO:     process.env.ASISTENTE_MODELO,
     ASISTENTE_LLAVE:      process.env.ASISTENTE_LLAVE,
     ASISTENTE_URL:        process.env.ASISTENTE_URL,
     ASISTENTE_MAX_TOKENS: process.env.ASISTENTE_MAX_TOKENS,
-  })
+  }, traductor)
 }

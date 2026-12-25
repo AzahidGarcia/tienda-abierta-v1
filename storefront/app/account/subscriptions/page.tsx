@@ -2,16 +2,18 @@ import { createClient } from '@/lib/supabase/server'
 import { siteConfig } from '@tienda/shared/site-config'
 import { formatCurrency, precioConSuscripcion } from '@tienda/shared/dinero'
 import { redirect } from 'next/navigation'
-import type { Metadata } from 'next'
 import Link from 'next/link'
+import { leerTraductor, tituloTraducido } from '@tienda/shared/idiomas-servidor'
+import { marca } from '@tienda/shared/idiomas'
 
-export const metadata: Metadata = { title: 'Mis suscripciones' }
+export const generateMetadata = tituloTraducido(marca('Mis suscripciones'))
 
 const STATUS_LABEL: Record<string, string> = {
-  active: 'Activa', paused: 'Pausada', cancelled: 'Cancelada',
+  active: marca('Activa'), paused: marca('Pausada'), cancelled: marca('Cancelada'),
 }
 
 export default async function SubscriptionsPage() {
+  const { t, tn, locale } = await leerTraductor()
   const supabase = await createClient()
   const { data: { user } } = await supabase.auth.getUser()
   if (!user) redirect('/account/login')
@@ -31,16 +33,16 @@ export default async function SubscriptionsPage() {
   return (
     <main className="pt-24 pb-16 px-4 max-w-3xl mx-auto">
       <div className="flex items-center gap-4 mb-8">
-        <Link href="/account" className="text-gray-400 hover:text-brand-ink transition-colors text-sm">← Cuenta</Link>
-        <h1 className="font-display text-3xl text-brand-ink font-semibold">Mis suscripciones</h1>
+        <Link href="/account" className="text-gray-400 hover:text-brand-ink transition-colors text-sm">{t('← Cuenta')}</Link>
+        <h1 className="font-display text-3xl text-brand-ink font-semibold">{t('Mis suscripciones')}</h1>
       </div>
 
       {(!subs || subs.length === 0) ? (
         <div className="text-center py-16">
-          <p className="text-gray-400 mb-2">No tienes suscripciones activas.</p>
-          <p className="text-sm text-gray-300 mb-6">Cuando haya suscripciones disponibles, aparecerán aquí.</p>
+          <p className="text-gray-400 mb-2">{t('No tienes suscripciones activas.')}</p>
+          <p className="text-sm text-gray-300 mb-6">{t('Cuando haya suscripciones disponibles, aparecerán aquí.')}</p>
           <Link href="/products" className="bg-brand-accent text-white px-5 py-2.5 rounded-tema font-semibold text-sm hover:bg-brand-accent/90 transition-colors">
-            Explorar productos
+            {t('Explorar productos')}
           </Link>
         </div>
       ) : (
@@ -56,11 +58,11 @@ export default async function SubscriptionsPage() {
                       sub.status === 'paused' ? 'bg-yellow-50 text-yellow-700' :
                       'bg-gray-50 text-gray-500'
                     }`}>
-                      {STATUS_LABEL[sub.status] ?? sub.status}
+                      {t(STATUS_LABEL[sub.status] ?? sub.status)}
                     </span>
-                    <span className="text-sm text-green-600 font-bold">−{sub.discount_percentage}% descuento</span>
+                    <span className="text-sm text-green-600 font-bold">{t('−{porcentaje}% descuento', { porcentaje: sub.discount_percentage })}</span>
                   </div>
-                  <p className="text-xs text-gray-400">Cada {sub.frequency_days} días</p>
+                  <p className="text-xs text-gray-400">{tn(sub.frequency_days, 'Cada {n} día', 'Cada {n} días')}</p>
                 </div>
 
                 <div className="space-y-2 mb-4">
@@ -75,7 +77,7 @@ export default async function SubscriptionsPage() {
                           {product?.name} — {variant?.name}
                         </span>
                         <span className="text-sm text-gray-400">× {item.quantity}</span>
-                        <span className="text-sm font-bold">{formatCurrency(discountedPrice)}</span>
+                        <span className="text-sm font-bold">{formatCurrency(discountedPrice, locale)}</span>
                       </div>
                     )
                   })}
@@ -83,7 +85,9 @@ export default async function SubscriptionsPage() {
 
                 {sub.next_billing_date && (
                   <p className="text-xs text-gray-400 border-t border-brand-muted pt-3">
-                    Próximo pedido: {new Date(sub.next_billing_date).toLocaleDateString('es-MX', { year: 'numeric', month: 'long', day: 'numeric' })}
+                    {t('Próximo pedido: {fecha}', {
+                      fecha: new Date(sub.next_billing_date).toLocaleDateString(locale, { year: 'numeric', month: 'long', day: 'numeric' }),
+                    })}
                   </p>
                 )}
               </div>

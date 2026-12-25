@@ -11,17 +11,19 @@ import {
 import { createClient } from '@/lib/supabase/client'
 import { useRouter } from 'next/navigation'
 import { Marca } from '@/components/marca/marca'
+import { SelectorIdioma, useIdioma } from '@tienda/shared/idiomas-react'
+import { marca } from '@tienda/shared/idiomas'
 
 const navItems = [
-  { href: '/',             label: 'Panel',        icon: LayoutDashboard },
-  { href: '/products',     label: 'Productos',    icon: Package },
-  { href: '/inventory',    label: 'Inventario',   icon: Boxes },
-  { href: '/orders',       label: 'Pedidos',      icon: ShoppingCart },
-  { href: '/customers',    label: 'Clientes',     icon: Users },
-  { href: '/coupons',      label: 'Cupones',      icon: Tag },
-  { href: '/content',      label: 'Contenido',    icon: FileText },
-  { href: '/apariencia',   label: 'Apariencia',   icon: Palette,  soloAdmin: true },
-  { href: '/settings',     label: 'Configuración',icon: Settings, soloAdmin: true },
+  { href: '/',             label: marca('Panel'),        icon: LayoutDashboard },
+  { href: '/products',     label: marca('Productos'),    icon: Package },
+  { href: '/inventory',    label: marca('Inventario'),   icon: Boxes },
+  { href: '/orders',       label: marca('Pedidos'),      icon: ShoppingCart },
+  { href: '/customers',    label: marca('Clientes'),     icon: Users },
+  { href: '/coupons',      label: marca('Cupones'),      icon: Tag },
+  { href: '/content',      label: marca('Contenido'),    icon: FileText },
+  { href: '/apariencia',   label: marca('Apariencia'),   icon: Palette,  soloAdmin: true },
+  { href: '/settings',     label: marca('Configuración'),icon: Settings, soloAdmin: true },
 ]
 
 interface SidebarProps {
@@ -30,6 +32,7 @@ interface SidebarProps {
 }
 
 export function Sidebar({ userName, userRole }: SidebarProps) {
+  const { t } = useIdioma()
   const pathname = usePathname()
   const router = useRouter()
   const supabase = createClient()
@@ -48,7 +51,7 @@ export function Sidebar({ userName, userRole }: SidebarProps) {
       {/* Barra superior solo en celular: nombre y botón para abrir el menú */}
       <div className="md:hidden flex items-center justify-between px-4 py-3 bg-white border-b border-gray-200 flex-shrink-0">
         <Marca tamano="sm" />
-        <button type="button" onClick={() => setAbierto(true)} aria-label="Abrir menú"
+        <button type="button" onClick={() => setAbierto(true)} aria-label={t('Abrir menú')}
           className="p-2 rounded-md text-gray-600 hover:text-brand-ink hover:bg-gray-100">
           <Menu size={20} />
         </button>
@@ -68,9 +71,9 @@ export function Sidebar({ userName, userRole }: SidebarProps) {
       <div className="px-5 py-5 border-b border-gray-100 flex items-start justify-between">
         <div>
         <Marca />
-        <p className="text-xs text-gray-500 mt-1.5">Panel de gestión</p>
+        <p className="text-xs text-gray-500 mt-1.5">{t('Panel de gestión')}</p>
         </div>
-        <button type="button" onClick={() => setAbierto(false)} aria-label="Cerrar menú"
+        <button type="button" onClick={() => setAbierto(false)} aria-label={t('Cerrar menú')}
           className="md:hidden p-1.5 rounded-md text-gray-500 hover:text-brand-ink hover:bg-gray-100">
           <X size={18} />
         </button>
@@ -94,7 +97,7 @@ export function Sidebar({ userName, userRole }: SidebarProps) {
               )}
             >
               <Icon size={18} />
-              {label}
+              {t(label)}
               {isActive && <ChevronRight size={14} className="ml-auto opacity-60" />}
             </Link>
           )
@@ -105,14 +108,17 @@ export function Sidebar({ userName, userRole }: SidebarProps) {
       <div className="px-3 py-4 border-t border-gray-100">
         <div className="px-3 py-2 mb-1">
           <p className="text-sm font-medium text-brand-ink truncate">{userName}</p>
-          <p className="text-xs text-gray-500 capitalize">{userRole === 'admin' ? 'Administrador' : 'Personal'}</p>
+          <p className="text-xs text-gray-500 capitalize">{userRole === 'admin' ? t('Administrador') : t('Personal', undefined, 'rol')}</p>
+        </div>
+        <div className="px-3 mb-1">
+          <SelectorIdioma className="w-full text-xs text-gray-600 bg-white border border-gray-200 rounded-md px-2 py-1.5" />
         </div>
         <button
           onClick={handleLogout}
           className="flex items-center gap-3 w-full px-3 py-2.5 rounded-md text-sm text-gray-600 hover:text-brand-ink hover:bg-gray-100 transition-colors"
         >
           <LogOut size={18} />
-          Cerrar sesión
+          {t('Cerrar sesión')}
         </button>
       </div>
     </aside>

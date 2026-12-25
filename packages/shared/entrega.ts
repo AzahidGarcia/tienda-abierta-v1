@@ -19,14 +19,16 @@
 // Si cambias esto, revisa docs/MAPA.md para ver a quién afecta.
 // ============================================================
 
+import { TRADUCTOR_BASE, marca, type Traductor } from './idiomas.ts'
+
 export const MODOS_ENTREGA = ['zonas', 'recoger', 'envio'] as const
 export type ModoEntrega = (typeof MODOS_ENTREGA)[number]
 
-// Texto que ve el cliente y el staff para cada modo
+// Texto que ve el cliente y el staff para cada modo (se pinta con t())
 export const ETIQUETA_MODO_ENTREGA: Record<ModoEntrega, string> = {
-  zonas:   'Entrega a domicilio',
-  recoger: 'Recoger en tienda',
-  envio:   'Envío a todo el país',
+  zonas:   marca('Entrega a domicilio'),
+  recoger: marca('Recoger en tienda'),
+  envio:   marca('Envío a todo el país'),
 }
 
 export function esModoEntrega(valor: unknown): valor is ModoEntrega {
@@ -81,13 +83,15 @@ export type ResultadoEntrega =
 //   modoPedido      lo que eligió el cliente (no confiable)
 //   modosActivos    los modos que la tienda tiene encendidos
 //   costoEnvio      resultado de costoEnvioCents() (solo aplica a "envio")
+//   traductor       idioma del mensaje de error (español si no se pasa)
 export function resolverEntrega(
   modoPedido: unknown,
   modosActivos: readonly ModoEntrega[],
   costoEnvio: number,
+  { t }: Traductor = TRADUCTOR_BASE,
 ): ResultadoEntrega {
-  if (!esModoEntrega(modoPedido)) return { ok: false, error: 'Elige cómo quieres recibir tu pedido.' }
-  if (!modosActivos.includes(modoPedido)) return { ok: false, error: 'Esa forma de entrega no está disponible.' }
+  if (!esModoEntrega(modoPedido)) return { ok: false, error: t('Elige cómo quieres recibir tu pedido.') }
+  if (!modosActivos.includes(modoPedido)) return { ok: false, error: t('Esa forma de entrega no está disponible.') }
 
   switch (modoPedido) {
     case 'zonas':
@@ -111,17 +115,17 @@ export interface DatosDireccion {
 // Revisa que la dirección tenga lo necesario para el modo elegido.
 // Devuelve el mensaje del primer problema o null si está completa.
 // (La zona de "zonas" se revisa aparte contra la base de datos.)
-export function problemaDireccion(modo: ModoEntrega, d: DatosDireccion): string | null {
+export function problemaDireccion(modo: ModoEntrega, d: DatosDireccion, { t }: Traductor = TRADUCTOR_BASE): string | null {
   if (modo === 'recoger') return null
   const lleno = (v: string | null | undefined) => String(v ?? '').trim().length > 0
 
-  if (!lleno(d.calle))          return 'Dirección requerida.'
-  if (!lleno(d.numeroExterior)) return 'Número exterior requerido.'
-  if (!lleno(d.colonia))        return modo === 'zonas' ? 'Zona de entrega requerida.' : 'Colonia requerida.'
-  if (!cpValido(d.cp))          return 'Código postal inválido (5 dígitos).'
+  if (!lleno(d.calle))          return t('Dirección requerida.')
+  if (!lleno(d.numeroExterior)) return t('Número exterior requerido.')
+  if (!lleno(d.colonia))        return modo === 'zonas' ? t('Zona de entrega requerida.') : t('Colonia requerida.')
+  if (!cpValido(d.cp))          return t('Código postal inválido (5 dígitos).')
   if (modo === 'envio') {
-    if (!lleno(d.ciudad)) return 'Ciudad o municipio requerido.'
-    if (!lleno(d.estado)) return 'Estado requerido.'
+    if (!lleno(d.ciudad)) return t('Ciudad o municipio requerido.')
+    if (!lleno(d.estado)) return t('Estado requerido.')
   }
   return null
 }

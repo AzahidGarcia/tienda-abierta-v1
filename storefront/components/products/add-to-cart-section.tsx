@@ -6,6 +6,7 @@ import { formatCurrency, precioConSuscripcion } from '@tienda/shared/dinero'
 import { ShoppingCart } from 'lucide-react'
 import { siteConfig } from '@tienda/shared/site-config'
 import type { Database } from '@tienda/shared/database.types'
+import { useIdioma } from '@tienda/shared/idiomas-react'
 
 type Tables = Database['public']['Tables']
 type Product = Tables['products']['Row'] & {
@@ -20,6 +21,7 @@ interface Props {
 }
 
 export function AddToCartSection({ product, subscriptionDiscount }: Props) {
+  const { t, locale } = useIdioma()
   const activeVariants = product.product_variants.filter(v => v.is_active)
   const [selectedVariantId, setSelectedVariantId] = useState(activeVariants[0]?.id ?? '')
   const [purchaseType, setPurchaseType] = useState<'once' | 'subscription'>('once')
@@ -60,7 +62,7 @@ export function AddToCartSection({ product, subscriptionDiscount }: Props) {
       {/* Variant selector */}
       {activeVariants.length > 1 && (
         <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-brand-subtle mb-2">Presentación</p>
+          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-brand-subtle mb-2">{t('Presentación')}</p>
           <div className="flex gap-2 flex-wrap">
             {activeVariants.map(v => (
               <button
@@ -81,19 +83,19 @@ export function AddToCartSection({ product, subscriptionDiscount }: Props) {
 
       {/* Purchase type toggle (solo si las suscripciones están activadas en site-config) */}
       {showSubscription && <div>
-        <p className="text-xs font-semibold uppercase tracking-[0.14em] text-brand-subtle mb-2">Tipo de compra</p>
+        <p className="text-xs font-semibold uppercase tracking-[0.14em] text-brand-subtle mb-2">{t('Tipo de compra')}</p>
         <div className="flex rounded-tema overflow-hidden border-2 border-brand-muted">
           <button
             onClick={() => setPurchaseType('once')}
             className={`px-4 py-2.5 text-sm font-bold transition-colors ${purchaseType === 'once' ? 'bg-brand-accent text-white' : 'text-gray-500 hover:bg-brand-muted'}`}
           >
-            Compra única
+            {t('Compra única')}
           </button>
           <button
             onClick={() => setPurchaseType('subscription')}
             className={`px-4 py-2.5 text-sm font-bold transition-colors relative ${purchaseType === 'subscription' ? 'bg-brand-accent text-white' : 'text-gray-500 hover:bg-brand-muted'}`}
           >
-            Suscripción
+            {t('Suscripción')}
             <span className="absolute -top-2 -right-2 bg-green-500 text-white text-[9px] font-bold px-1.5 py-0.5 rounded-full">
               −{subscriptionDiscount}%
             </span>
@@ -101,7 +103,7 @@ export function AddToCartSection({ product, subscriptionDiscount }: Props) {
         </div>
         {purchaseType === 'subscription' && (
           <p className="text-xs text-green-600 font-medium mt-1.5">
-            Ahorra {formatCurrency(basePrice - effectivePrice)} por pedido. Cancela cuando quieras.
+            {t('Ahorra {monto} por pedido. Cancela cuando quieras.', { monto: formatCurrency(basePrice - effectivePrice, locale) })}
           </p>
         )}
       </div>}
@@ -117,9 +119,9 @@ export function AddToCartSection({ product, subscriptionDiscount }: Props) {
 
         {/* Price */}
         <div>
-          <p className="font-display text-3xl font-semibold text-brand-ink">{formatCurrency(effectivePrice * qty)}</p>
+          <p className="font-display text-3xl font-semibold text-brand-ink">{formatCurrency(effectivePrice * qty, locale)}</p>
           {purchaseType === 'subscription' && (
-            <p className="text-sm text-gray-400 line-through">{formatCurrency(basePrice * qty)}</p>
+            <p className="text-sm text-gray-400 line-through">{formatCurrency(basePrice * qty, locale)}</p>
           )}
         </div>
 
@@ -131,12 +133,12 @@ export function AddToCartSection({ product, subscriptionDiscount }: Props) {
           style={added ? { backgroundColor: '#16A34A' } : undefined}
         >
           <ShoppingCart size={18} />
-          {!inStock ? 'Sin existencias' : added ? '¡Agregado! ✓' : 'Agregar al carrito'}
+          {!inStock ? t('Sin existencias') : added ? t('¡Agregado! ✓') : t('Agregar al carrito')}
         </button>
       </div>
 
       {isLow && inStock && (
-        <p className="text-xs text-amber-700 font-semibold">Pocas existencias disponibles</p>
+        <p className="text-xs text-amber-700 font-semibold">{t('Pocas existencias disponibles')}</p>
       )}
     </div>
   )

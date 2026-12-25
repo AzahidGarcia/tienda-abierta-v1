@@ -1,14 +1,16 @@
-import type { Metadata } from 'next'
 import { CheckoutForm } from '@/components/checkout/checkout-form'
 import { createClient } from '@/lib/supabase/server'
-import { siteConfig } from '@tienda/shared/site-config'
+import { siteConfig, textosMarca } from '@tienda/shared/site-config'
 import { costoEnvioCents } from '@tienda/shared/entrega'
 import { NOMBRE_VISIBLE_PROVEEDOR } from '@tienda/shared/pagos-config'
 import { proveedorActivo } from '@/lib/pagos-en-linea/tipos'
+import { leerTraductor, tituloTraducido } from '@tienda/shared/idiomas-servidor'
+import { marca } from '@tienda/shared/idiomas'
 
-export const metadata: Metadata = { title: 'Checkout' }
+export const generateMetadata = tituloTraducido(marca('Checkout'))
 
 export default async function CheckoutPage() {
+  const { t } = await leerTraductor()
   const supabase = await createClient()
   const modos = siteConfig.entrega.modos
 
@@ -47,12 +49,12 @@ export default async function CheckoutPage() {
 
   return (
     <main className="pt-24 pb-16 px-4 max-w-5xl mx-auto min-h-screen">
-      <h1 className="font-display text-4xl text-brand-ink mb-8 font-semibold">Checkout</h1>
+      <h1 className="font-display text-4xl text-brand-ink mb-8 font-semibold">{t('Checkout')}</h1>
       <CheckoutForm
         deliveryZones={(zones ?? []).map(z => z.colonia)}
         modosEntrega={modos}
         costoEnvioCents={costoEnvio}
-        direccionTienda={siteConfig.entrega.direccionTienda}
+        direccionTienda={textosMarca(t).direccionTienda}
         proveedorEnLinea={proveedor ? NOMBRE_VISIBLE_PROVEEDOR[proveedor.nombre] : null}
         user={user ? { id: user.id, email: user.email ?? '' } : null}
         customerProfile={customerProfile}

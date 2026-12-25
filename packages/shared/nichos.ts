@@ -7,7 +7,8 @@
 // se elige con la variable NEXT_PUBLIC_NICHO (en la tienda Y en el panel).
 //
 // Cómo agregar un nicho nuevo: copia el preset `generico`, cámbiale el
-// nombre y los textos, y agrégalo a PRESETS_NICHO. No hace falta tocar la
+// nombre y los textos, y agrégalo a PRESETS_NICHO. Deja los textos dentro de
+// marca() para que se puedan traducir (se pintan con t()). No hace falta tocar la
 // base de datos: las columnas que un nicho no usa simplemente se ocultan.
 //
 // Sobre las columnas de la base que vienen del ejemplo de jugos:
@@ -20,6 +21,7 @@
 // ============================================================
 
 import type { ModoEntrega } from './entrega.ts'
+import { marca, traducirSiEsDeFabrica, type Traductor } from './idiomas.ts'
 
 export const NOMBRES_NICHO = ['generico', 'alimentos', 'ropa', 'artesanias', 'abarrotes', 'belleza'] as const
 export type NombreNicho = (typeof NOMBRES_NICHO)[number]
@@ -65,10 +67,10 @@ export interface PresetNicho {
 // Etiquetas que se usan si un nicho no define un tipo (por ejemplo, un
 // producto viejo de tipo "juice" en una tienda de ropa).
 export const ETIQUETA_TIPO_GENERICA: Record<TipoProducto, string> = {
-  simple: 'Producto',
-  juice:  'Bebida',
-  shot:   'Shot',
-  bundle: 'Paquete',
+  simple: marca('Producto'),
+  juice:  marca('Bebida'),
+  shot:   marca('Shot'),
+  bundle: marca('Paquete'),
 }
 
 const SIN_SECCIONES = {
@@ -79,20 +81,20 @@ export const PRESETS_NICHO: Record<NombreNicho, PresetNicho> = {
   // Por defecto: sirve para casi cualquier comercio pequeño
   generico: {
     nombre: 'generico',
-    etiqueta: 'Genérico (cualquier comercio)',
-    tagline: 'Tu tienda en línea',
-    descripcion: 'Elige tus productos, haz tu pedido en línea y recíbelo como prefieras.',
+    etiqueta: marca('Genérico (cualquier comercio)'),
+    tagline: marca('Tu tienda en línea'),
+    descripcion: marca('Elige tus productos, haz tu pedido en línea y recíbelo como prefieras.'),
     categorias: [
-      { name: 'Novedades',     color: '#2563EB' },
-      { name: 'Más vendidos',  color: '#D97706' },
-      { name: 'Ofertas',       color: '#BE123C' },
-      { name: 'Paquetes',      color: '#374151' },
+      { name: marca('Novedades'),     color: '#2563EB' },
+      { name: marca('Más vendidos'),  color: '#D97706' },
+      { name: marca('Ofertas'),       color: '#BE123C' },
+      { name: marca('Paquetes'),      color: '#374151' },
     ],
-    nombreVariante: 'Presentación',
-    ejemploVariante: 'Única',
+    nombreVariante: marca('Presentación'),
+    ejemploVariante: marca('Única'),
     tiposProducto: [
-      { tipo: 'simple', etiqueta: 'Producto', plural: 'Productos' },
-      { tipo: 'bundle', etiqueta: 'Paquete',  plural: 'Paquetes' },
+      { tipo: 'simple', etiqueta: marca('Producto'), plural: marca('Productos') },
+      { tipo: 'bundle', etiqueta: marca('Paquete'),  plural: marca('Paquetes') },
     ],
     secciones: { ...SIN_SECCIONES, advertencias: true },
     sellos: {},
@@ -103,28 +105,28 @@ export const PRESETS_NICHO: Record<NombreNicho, PresetNicho> = {
   // Comida y bebida: panadería, café, repostería, despensa, comida preparada
   alimentos: {
     nombre: 'alimentos',
-    etiqueta: 'Alimentos y bebidas',
-    tagline: 'Hecho con calma, cada día',
-    descripcion: 'Pan, despensa y bebidas preparados en casa. Haz tu pedido y pasa por él o te lo llevamos.',
+    etiqueta: marca('Alimentos y bebidas'),
+    tagline: marca('Hecho con calma, cada día'),
+    descripcion: marca('Pan, despensa y bebidas preparados en casa. Haz tu pedido y pasa por él o te lo llevamos.'),
     categorias: [
-      { name: 'Panadería', color: '#B45309' },
-      { name: 'Despensa',  color: '#4D7C0F' },
-      { name: 'Bebidas',   color: '#0369A1' },
-      { name: 'Paquetes',  color: '#475569' },
+      { name: marca('Panadería'), color: '#B45309' },
+      { name: marca('Despensa'),  color: '#4D7C0F' },
+      { name: marca('Bebidas'),   color: '#0369A1' },
+      { name: marca('Paquetes'),  color: '#475569' },
     ],
-    nombreVariante: 'Presentación',
-    ejemploVariante: 'Bolsa 500 g',
+    nombreVariante: marca('Presentación'),
+    ejemploVariante: marca('Bolsa 500 g'),
     tiposProducto: [
-      { tipo: 'simple', etiqueta: 'Alimento', plural: 'Alimentos' },
-      { tipo: 'juice',  etiqueta: 'Bebida',   plural: 'Bebidas' },
-      { tipo: 'bundle', etiqueta: 'Paquete',  plural: 'Paquetes' },
+      { tipo: 'simple', etiqueta: marca('Alimento'), plural: marca('Alimentos') },
+      { tipo: 'juice',  etiqueta: marca('Bebida'),   plural: marca('Bebidas') },
+      { tipo: 'bundle', etiqueta: marca('Paquete'),  plural: marca('Paquetes') },
     ],
     secciones: { ingredientes: true, tablaNutricional: true, sellos: true, contenidoNeto: true, advertencias: true },
     // Los sellos usan columnas con nombres heredados; el texto que ve el cliente es este
     sellos: {
-      badge_cold_pressed:     'Hecho en casa',
-      badge_no_sugar:         'Sin azúcar añadida',
-      badge_no_preservatives: 'Sin conservadores',
+      badge_cold_pressed:     marca('Hecho en casa'),
+      badge_no_sugar:         marca('Sin azúcar añadida'),
+      badge_no_preservatives: marca('Sin conservadores'),
     },
     ejemploContenido: '500 g',
     entregaSugerida: ['zonas', 'recoger'],
@@ -132,20 +134,20 @@ export const PRESETS_NICHO: Record<NombreNicho, PresetNicho> = {
 
   ropa: {
     nombre: 'ropa',
-    etiqueta: 'Ropa y accesorios',
-    tagline: 'Ropa que te queda',
-    descripcion: 'Prendas y accesorios con envío a todo el país o para recoger en tienda.',
+    etiqueta: marca('Ropa y accesorios'),
+    tagline: marca('Ropa que te queda'),
+    descripcion: marca('Prendas y accesorios con envío a todo el país o para recoger en tienda.'),
     categorias: [
-      { name: 'Mujer',       color: '#BE185D' },
-      { name: 'Hombre',      color: '#1D4ED8' },
-      { name: 'Infantil',    color: '#059669' },
-      { name: 'Accesorios',  color: '#374151' },
+      { name: marca('Mujer'),       color: '#BE185D' },
+      { name: marca('Hombre'),      color: '#1D4ED8' },
+      { name: marca('Infantil'),    color: '#059669' },
+      { name: marca('Accesorios'),  color: '#374151' },
     ],
-    nombreVariante: 'Talla',
-    ejemploVariante: 'Talla M',
+    nombreVariante: marca('Talla'),
+    ejemploVariante: marca('Talla M'),
     tiposProducto: [
-      { tipo: 'simple', etiqueta: 'Prenda',   plural: 'Prendas' },
-      { tipo: 'bundle', etiqueta: 'Conjunto', plural: 'Conjuntos' },
+      { tipo: 'simple', etiqueta: marca('Prenda'),   plural: marca('Prendas') },
+      { tipo: 'bundle', etiqueta: marca('Conjunto'), plural: marca('Conjuntos') },
     ],
     secciones: { ...SIN_SECCIONES, advertencias: true },
     sellos: {},
@@ -155,20 +157,20 @@ export const PRESETS_NICHO: Record<NombreNicho, PresetNicho> = {
 
   artesanias: {
     nombre: 'artesanias',
-    etiqueta: 'Artesanías y regalos',
-    tagline: 'Hecho a mano',
-    descripcion: 'Piezas hechas a mano por artesanos. Cada una es única.',
+    etiqueta: marca('Artesanías y regalos'),
+    tagline: marca('Hecho a mano'),
+    descripcion: marca('Piezas hechas a mano por artesanos. Cada una es única.'),
     categorias: [
-      { name: 'Textiles',  color: '#B45309' },
-      { name: 'Cerámica',  color: '#9A3412' },
-      { name: 'Madera',    color: '#78350F' },
-      { name: 'Regalos',   color: '#6D28D9' },
+      { name: marca('Textiles'),  color: '#B45309' },
+      { name: marca('Cerámica'),  color: '#9A3412' },
+      { name: marca('Madera'),    color: '#78350F' },
+      { name: marca('Regalos'),   color: '#6D28D9' },
     ],
-    nombreVariante: 'Modelo',
-    ejemploVariante: 'Modelo único',
+    nombreVariante: marca('Modelo'),
+    ejemploVariante: marca('Modelo único'),
     tiposProducto: [
-      { tipo: 'simple', etiqueta: 'Pieza',   plural: 'Piezas' },
-      { tipo: 'bundle', etiqueta: 'Paquete', plural: 'Paquetes' },
+      { tipo: 'simple', etiqueta: marca('Pieza'),   plural: marca('Piezas') },
+      { tipo: 'bundle', etiqueta: marca('Paquete'), plural: marca('Paquetes') },
     ],
     secciones: { ...SIN_SECCIONES, advertencias: true },
     sellos: {},
@@ -178,25 +180,25 @@ export const PRESETS_NICHO: Record<NombreNicho, PresetNicho> = {
 
   abarrotes: {
     nombre: 'abarrotes',
-    etiqueta: 'Abarrotes y tienda de barrio',
-    tagline: 'Tu tienda de la esquina, en línea',
-    descripcion: 'Despensa, limpieza y antojos. Pide en línea y recoge o recibe en tu colonia.',
+    etiqueta: marca('Abarrotes y tienda de barrio'),
+    tagline: marca('Tu tienda de la esquina, en línea'),
+    descripcion: marca('Despensa, limpieza y antojos. Pide en línea y recoge o recibe en tu colonia.'),
     categorias: [
-      { name: 'Despensa',  color: '#B45309' },
-      { name: 'Bebidas',   color: '#0369A1' },
-      { name: 'Limpieza',  color: '#0F766E' },
-      { name: 'Botanas',   color: '#BE123C' },
+      { name: marca('Despensa'),  color: '#B45309' },
+      { name: marca('Bebidas'),   color: '#0369A1' },
+      { name: marca('Limpieza'),  color: '#0F766E' },
+      { name: marca('Botanas'),   color: '#BE123C' },
     ],
-    nombreVariante: 'Presentación',
-    ejemploVariante: 'Paquete 1 kg',
+    nombreVariante: marca('Presentación'),
+    ejemploVariante: marca('Paquete 1 kg'),
     tiposProducto: [
-      { tipo: 'simple', etiqueta: 'Producto', plural: 'Productos' },
-      { tipo: 'bundle', etiqueta: 'Paquete',  plural: 'Paquetes' },
+      { tipo: 'simple', etiqueta: marca('Producto'), plural: marca('Productos') },
+      { tipo: 'bundle', etiqueta: marca('Paquete'),  plural: marca('Paquetes') },
     ],
     secciones: { ingredientes: true, tablaNutricional: true, sellos: true, contenidoNeto: true, advertencias: true },
     sellos: {
-      badge_no_sugar:         'Sin azúcar añadida',
-      badge_no_preservatives: 'Sin conservadores',
+      badge_no_sugar:         marca('Sin azúcar añadida'),
+      badge_no_preservatives: marca('Sin conservadores'),
     },
     ejemploContenido: '1 kg',
     entregaSugerida: ['zonas', 'recoger'],
@@ -204,24 +206,24 @@ export const PRESETS_NICHO: Record<NombreNicho, PresetNicho> = {
 
   belleza: {
     nombre: 'belleza',
-    etiqueta: 'Belleza y cuidado personal',
-    tagline: 'Cuidado personal a tu medida',
-    descripcion: 'Productos de belleza y cuidado personal con envío a todo el país.',
+    etiqueta: marca('Belleza y cuidado personal'),
+    tagline: marca('Cuidado personal a tu medida'),
+    descripcion: marca('Productos de belleza y cuidado personal con envío a todo el país.'),
     categorias: [
-      { name: 'Piel',     color: '#DB2777' },
-      { name: 'Cabello',  color: '#7C3AED' },
-      { name: 'Maquillaje', color: '#BE123C' },
-      { name: 'Kits',     color: '#374151' },
+      { name: marca('Piel'),     color: '#DB2777' },
+      { name: marca('Cabello'),  color: '#7C3AED' },
+      { name: marca('Maquillaje'), color: '#BE123C' },
+      { name: marca('Kits'),     color: '#374151' },
     ],
-    nombreVariante: 'Presentación',
-    ejemploVariante: 'Frasco 250 ml',
+    nombreVariante: marca('Presentación'),
+    ejemploVariante: marca('Frasco 250 ml'),
     tiposProducto: [
-      { tipo: 'simple', etiqueta: 'Producto', plural: 'Productos' },
-      { tipo: 'bundle', etiqueta: 'Kit',      plural: 'Kits' },
+      { tipo: 'simple', etiqueta: marca('Producto'), plural: marca('Productos') },
+      { tipo: 'bundle', etiqueta: marca('Kit'),      plural: marca('Kits') },
     ],
     secciones: { ingredientes: true, tablaNutricional: false, sellos: true, contenidoNeto: true, advertencias: true },
     sellos: {
-      badge_no_preservatives: 'Sin conservadores',
+      badge_no_preservatives: marca('Sin conservadores'),
     },
     ejemploContenido: '250 ml',
     entregaSugerida: ['envio', 'recoger'],
@@ -238,7 +240,18 @@ export function presetNicho(nombre: string | null | undefined): PresetNicho {
   return esNombreNicho(limpio) ? PRESETS_NICHO[limpio] : PRESETS_NICHO.generico
 }
 
+// Categoría que se guarda en products.objective para lo que no cabe en las del nicho
+export const CATEGORIA_OTRO = marca('Otro')
+
+// Cómo se lee una categoría en el idioma de la pantalla. En la base (y en los
+// enlaces ?objective=) siempre va en español; si no es de fábrica, no se traduce.
+const CATEGORIAS_DE_FABRICA = [CATEGORIA_OTRO, ...Object.values(PRESETS_NICHO).flatMap(p => p.categorias.map(c => c.name))]
+export function etiquetaCategoria(t: Traductor['t'], categoria: string): string {
+  return traducirSiEsDeFabrica(t, categoria, CATEGORIAS_DE_FABRICA)
+}
+
 // Etiqueta de un tipo de producto según el nicho (con respaldo genérico).
+// Devuelve el texto en español: píntalo con t().
 export function etiquetaTipoProducto(tipo: string, preset: PresetNicho): string {
   const delNicho = preset.tiposProducto.find(t => t.tipo === tipo)
   if (delNicho) return delNicho.etiqueta

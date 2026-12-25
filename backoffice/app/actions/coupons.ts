@@ -6,7 +6,9 @@ import { z } from 'zod'
 // (z.uuid() de zod 4 es más estricto y rechazaría IDs de prueba no RFC).
 import { requireStaff } from '@/lib/auth'
 import { siteConfig } from '@tienda/shared/site-config'
-import { pesosToCents } from '@tienda/shared/dinero'
+import { formatCurrency, pesosToCents } from '@tienda/shared/dinero'
+import { leerTraductor } from '@tienda/shared/idiomas-servidor'
+import { marca } from '@tienda/shared/idiomas'
 
 // Columnas reales de la tabla coupons (migración 001):
 //   discount_value  → porcentaje (10 = 10 %) o, si es 'fixed', CENTAVOS
@@ -14,11 +16,15 @@ import { pesosToCents } from '@tienda/shared/dinero'
 //
 // El formulario manda el monto fijo en PESOS; aquí se convierte a centavos.
 
+// Lo más que admite la columna discount_value: $999.99
+const MAXIMO_FIJO_CENTS = 99999
+
+// Los mensajes van marcados: saveCoupon() los traduce al responder.
 const couponSchema = z.object({
   id: z.guid().optional(),
-  code: z.string().trim().toUpperCase().regex(/^[A-Z0-9_-]{3,30}$/, 'El código solo admite letras, números, - y _ (3 a 30 caracteres).'),
+  code: z.string().trim().toUpperCase().regex(/^[A-Z0-9_-]{3,30}$/, marca('El código solo admite letras, números, - y _ (3 a 30 caracteres).')),
   discount_type: z.enum(['percentage', 'fixed']),
-  discount_value: z.coerce.number().positive('El valor debe ser mayor a 0.'),
+  discount_value: z.coerce.number().positive(marca('El valor debe ser mayor a 0.')),
   minimum_order_cents: z.coerce.number().int().min(0).default(0),
   max_uses: z.coerce.number().int().min(1).nullable(),
   // Fecha YYYY-MM-DD (vacía = sin vencimiento)
@@ -31,6 +37,7 @@ function emptyToNull(value: FormDataEntryValue | null) {
 }
 
 export async function saveCoupon(fd: FormData) {
+  const { t, locale } = await leerTraductor()
   const { db } = await requireStaff()
 
   const parsed = couponSchema.safeParse({
@@ -44,18 +51,18 @@ export async function saveCoupon(fd: FormData) {
     is_active: fd.get('is_active') === 'true',
   })
   if (!parsed.success) {
-    return { error: parsed.error.issues[0]?.message ?? 'Datos inválidos.' }
+    return { error: t(parsed.error.issues[0]?.message ?? marca('Datos inválidos.')) }
   }
   const input = parsed.data
 
   // Porcentaje: 1–100. Monto fijo: pesos → centavos (la columna admite hasta 99999.99).
   let discountValue: number
   if (input.discount_type === 'percentage') {
-    if (input.discount_value > 100) return { error: 'El porcentaje no puede ser mayor a 100.' }
+    if (input.discount_value > 100) return { error: t('El porcentaje no puede ser mayor a 100.') }
     discountValue = input.discount_value
   } else {
     discountValue = pesosToCents(input.discount_value)
-    if (discountValue > 99999) return { error: 'El monto fijo máximo es $999.99.' }
+    if (discountValue > MAXIMO_FIJO_CENTS) return { error: t('El monto fijo máximo es {monto}.', { monto: formatCurrency(MAXIMO_FIJO_CENTS, locale) }) }
   }
 
   const payload = {
@@ -75,8 +82,8 @@ export async function saveCoupon(fd: FormData) {
 
   if (error) {
     console.error('[coupons] error guardando cupón', error)
-    if (error.code === '23505') return { error: 'Ya existe un cupón con ese código.' }
-    return { error: 'No se pudo guardar el cupón.' }
+    if (error.code === '23505') return { error: t('Ya existe un cupón con ese código.') }
+    return { error: t('No se pudo guardar el cupón.') }
   }
 
   revalidatePath('/coupons')
@@ -84,13 +91,14 @@ export async function saveCoupon(fd: FormData) {
 }
 
 export async function toggleCoupon(id: string, is_active: boolean) {
+  const { t } = await leerTraductor()
   const { db } = await requireStaff()
-  if (!z.guid().safeParse(id).success) return { error: 'Cupón inválido.' }
+  if (!z.guid().safeParse(id).success) return { error: t('Cupón inválido.') }
 
   const { error } = await db.from('coupons').update({ is_active: Boolean(is_active) }).eq('id', id)
   if (error) {
     console.error('[coupons] error cambiando estado', error)
-    return { error: 'No se pudo actualizar el cupón.' }
+    return { error: t('No se pudo actualizar el cupón.') }
   }
   revalidatePath('/coupons')
   return { success: true }

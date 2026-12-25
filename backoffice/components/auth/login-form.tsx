@@ -2,8 +2,10 @@
 
 import { useState } from 'react'
 import { createClient } from '@/lib/supabase/client'
+import { useIdioma } from '@tienda/shared/idiomas-react'
 
 export function LoginForm() {
+  const { t } = useIdioma()
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [loading, setLoading] = useState(false)
@@ -20,7 +22,7 @@ export function LoginForm() {
     if (error) {
       setError(
         error.message.includes('Invalid login')
-          ? 'Correo o contraseña incorrectos.'
+          ? t('Correo o contraseña incorrectos.')
           : error.message
       )
       setLoading(false)
@@ -35,7 +37,7 @@ export function LoginForm() {
     <form onSubmit={handleSubmit} className="space-y-4">
       <div>
         <label htmlFor="email" className="block text-sm text-brand-ink mb-1">
-          Correo electrónico
+          {t('Correo electrónico')}
         </label>
         <input
           id="email"
@@ -51,7 +53,7 @@ export function LoginForm() {
 
       <div>
         <label htmlFor="password" className="block text-sm text-brand-ink mb-1">
-          Contraseña
+          {t('Contraseña')}
         </label>
         <input
           id="password"
@@ -74,7 +76,7 @@ export function LoginForm() {
         disabled={loading}
         className="w-full py-2.5 bg-brand-accent hover:bg-brand-accent/90 disabled:opacity-50 text-white font-semibold rounded-md transition-colors"
       >
-        {loading ? 'Entrando...' : 'Entrar al panel'}
+        {loading ? t('Entrando...') : t('Entrar al panel')}
       </button>
     </form>
   )

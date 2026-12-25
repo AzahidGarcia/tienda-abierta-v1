@@ -6,18 +6,21 @@ import { z } from 'zod'
 // (z.uuid() de zod 4 es más estricto y rechazaría IDs de prueba no RFC).
 import { requireStaff } from '@/lib/auth'
 import { generateSlug } from '@/lib/utils'
+import { leerTraductor } from '@tienda/shared/idiomas-servidor'
+import { marca } from '@tienda/shared/idiomas'
 
 const text = (max: number) => z.string().trim().max(max)
 
+// Los mensajes van marcados: saveProduct() los traduce al responder.
 const productSchema = z.object({
   id: z.guid().optional(),
-  name: text(120).min(2, 'El nombre debe tener al menos 2 caracteres.'),
-  objective: text(60).min(1, 'Elige una categoría.'),
+  name: text(120).min(2, marca('El nombre debe tener al menos 2 caracteres.')),
+  objective: text(60).min(1, marca('Elige una categoría.')),
   // 'simple' es el tipo normal; 'shot' y 'juice' vienen del ejemplo de jugos (ver nichos.ts)
   productType: z.enum(['simple', 'shot', 'juice', 'bundle']),
   description: text(5000),
   tagline: text(200),
-  accentHex: z.string().regex(/^#[0-9a-fA-F]{6}$/, 'El color debe tener formato #RRGGBB.'),
+  accentHex: z.string().regex(/^#[0-9a-fA-F]{6}$/, marca('El color debe tener formato #RRGGBB.')),
   ingredientsCombo: text(200),
   functionalCompound: text(120),
   functionalAmount: text(60),
@@ -31,18 +34,19 @@ const productSchema = z.object({
   badgeNoPreservatives: z.boolean(),
   isActive: z.boolean(),
   variantId: z.guid().optional(),
-  variantName: text(120).min(1, 'La variante necesita un nombre.'),
-  sku: z.string().trim().toUpperCase().regex(/^[A-Z0-9_-]{2,60}$/, 'El SKU solo admite letras, números, - y _.'),
-  priceCents: z.number().int().positive('El precio debe ser mayor a 0.').max(10_000_000),
+  variantName: text(120).min(1, marca('La variante necesita un nombre.')),
+  sku: z.string().trim().toUpperCase().regex(/^[A-Z0-9_-]{2,60}$/, marca('El SKU solo admite letras, números, - y _.')),
+  priceCents: z.number().int().positive(marca('El precio debe ser mayor a 0.')).max(10_000_000),
 })
 
 export type SaveProductInput = z.input<typeof productSchema>
 
 export async function saveProduct(rawInput: SaveProductInput) {
+  const { t } = await leerTraductor()
   const { db } = await requireStaff()
 
   const parsed = productSchema.safeParse(rawInput)
-  if (!parsed.success) return { error: parsed.error.issues[0]?.message ?? 'Datos inválidos.' }
+  if (!parsed.success) return { error: t(parsed.error.issues[0]?.message ?? marca('Datos inválidos.')) }
   const input = parsed.data
 
   const productData = {
@@ -67,16 +71,16 @@ export async function saveProduct(rawInput: SaveProductInput) {
     is_active:              input.isActive,
   }
 
-  if (!productData.slug) return { error: 'El nombre debe contener letras o números.' }
+  if (!productData.slug) return { error: t('El nombre debe contener letras o números.') }
 
   let productId = input.id
 
   if (input.id) {
     const { error } = await db.from('products').update(productData).eq('id', input.id)
-    if (error) return dbError('actualizar producto', error)
+    if (error) return dbError('actualizar producto', t('No se pudo actualizar producto.'), error)
   } else {
     const { data, error } = await db.from('products').insert(productData).select('id').single()
-    if (error || !data) return dbError('crear producto', error)
+    if (error || !data) return dbError('crear producto', t('No se pudo crear producto.'), error)
     productId = data.id
   }
 
@@ -85,19 +89,19 @@ export async function saveProduct(rawInput: SaveProductInput) {
     const { error } = await db.from('product_variants').update({
       name: input.variantName, sku: input.sku, price_cents: input.priceCents,
     }).eq('id', input.variantId).eq('product_id', productId!)
-    if (error) return dbError('actualizar variante', error)
+    if (error) return dbError('actualizar variante', t('No se pudo actualizar variante.'), error)
   } else if (productId) {
     const { data: variant, error } = await db
       .from('product_variants')
       .insert({ product_id: productId, name: input.variantName, sku: input.sku, price_cents: input.priceCents })
       .select('id')
       .single()
-    if (error || !variant) return dbError('crear variante', error)
+    if (error || !variant) return dbError('crear variante', t('No se pudo crear variante.'), error)
 
     const { error: invError } = await db.from('inventory').insert({
       variant_id: variant.id, quantity: 0, low_stock_threshold: 5, auto_hide_when_empty: false,
     })
-    if (invError) return dbError('crear inventario', invError)
+    if (invError) return dbError('crear inventario', t('No se pudo crear inventario.'), invError)
   }
 
   revalidatePath('/products')
@@ -105,9 +109,11 @@ export async function saveProduct(rawInput: SaveProductInput) {
   return { success: true, productId }
 }
 
-// Registra el detalle en el servidor y devuelve un mensaje genérico al navegador
-function dbError(action: string, error: { code?: string } | null) {
-  console.error(`[products] error al ${action}`, error)
-  if (error?.code === '23505') return { error: 'Ya existe un producto o SKU con ese nombre/código.' }
-  return { error: `No se pudo ${action}.` }
+// Registra el detalle en el servidor y devuelve un mensaje genérico al navegador.
+// `accion` es para el registro (en español); `mensaje` ya viene traducido.
+async function dbError(accion: string, mensaje: string, error: { code?: string } | null) {
+  const { t } = await leerTraductor()
+  console.error(`[products] error al ${accion}`, error)
+  if (error?.code === '23505') return { error: t('Ya existe un producto o SKU con ese nombre/código.') }
+  return { error: mensaje }
 }

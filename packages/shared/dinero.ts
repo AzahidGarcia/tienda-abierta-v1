@@ -4,7 +4,7 @@
 // Regla que vive aquí:
 //   * En la base de datos TODO el dinero está en CENTAVOS (enteros).
 //     $45.50 se guarda como 4550.
-//   * En pantalla se muestra en pesos mexicanos con formatCurrency().
+//   * En pantalla se muestra en pesos mexicanos con formatCurrency(centavos, locale).
 //   * En los formularios del panel se escribe en PESOS y se convierte
 //     con pesosToCents() antes de guardar.
 //   * Los descuentos por porcentaje se redondean al centavo más cercano.
@@ -15,13 +15,14 @@
 // Si cambias esto, revisa docs/MAPA.md para ver a quién afecta.
 // ============================================================
 
-// Moneda y formato regional de la tienda
+// Moneda de la tienda. NO depende del idioma de la pantalla.
 export const MONEDA = 'MXN'
-const LOCALE = 'es-MX'
 
 // 4550 → "$45.50"
-export function formatCurrency(cents: number): string {
-  return new Intl.NumberFormat(LOCALE, {
+// `locale` es el del traductor (useIdioma() o leerTraductor()): cambia cómo se
+// escribe el número, nunca la moneda. En inglés, 4550 → "MX$45.50".
+export function formatCurrency(cents: number, locale: string): string {
+  return new Intl.NumberFormat(locale, {
     style: 'currency', currency: MONEDA, minimumFractionDigits: 2,
   }).format(centsToPesos(cents))
 }

@@ -3,11 +3,13 @@
 import { revalidatePath } from 'next/cache'
 import { requireAdmin } from '@/lib/auth'
 import { normalizarApariencia, type Apariencia } from '@tienda/shared/apariencia'
+import { leerTraductor } from '@tienda/shared/idiomas-servidor'
 
 // Guarda la apariencia de la tienda (Panel → Apariencia). SOLO administradores.
 // Lo que llega del navegador pasa por normalizarApariencia(): solo se guardan
 // colores #RRGGBB, fuentes de la lista y valores conocidos.
 export async function guardarApariencia(entrada: Apariencia) {
+  const { t } = await leerTraductor()
   const { db } = await requireAdmin()
   const apariencia = normalizarApariencia(entrada)
 
@@ -17,7 +19,7 @@ export async function guardarApariencia(entrada: Apariencia) {
   )
   if (error) {
     console.error('[apariencia] no se pudo guardar', error.code)
-    return { error: 'No se pudo guardar la apariencia. Intenta de nuevo.' }
+    return { error: t('No se pudo guardar la apariencia. Intenta de nuevo.') }
   }
 
   // El panel usa el mismo acento y fuentes: se vuelve a pintar completo

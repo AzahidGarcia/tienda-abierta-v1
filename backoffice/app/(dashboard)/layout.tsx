@@ -2,6 +2,7 @@ import { requireStaff } from '@/lib/auth'
 import { Sidebar } from '@/components/layout/sidebar'
 import { Asistente } from '@/components/asistente/asistente'
 import { configAsistente } from '@/lib/asistente'
+import { leerTraductor } from '@tienda/shared/idiomas-servidor'
 import { esProveedorLocal } from '@tienda/shared/asistente'
 
 export default async function DashboardLayout({ children }: { children: React.ReactNode }) {
@@ -12,7 +13,7 @@ export default async function DashboardLayout({ children }: { children: React.Re
   // Asistente de IA: se lee la configuración en el servidor y al navegador
   // solo le llega si está activo y qué aviso mostrar (nunca la llave).
   // Si falta configurarlo, solo administración ve el botón, con los pasos.
-  const asistente = configAsistente()
+  const asistente = configAsistente(await leerTraductor())
   const esAdmin = staff.role === 'admin'
   const mostrarAsistente = asistente.activo || esAdmin
 

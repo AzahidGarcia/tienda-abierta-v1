@@ -1,7 +1,9 @@
 import { requireStaff } from '@/lib/auth'
 import { SettingsForm } from '@/components/settings/settings-form'
+import { leerTraductor } from '@tienda/shared/idiomas-servidor'
 
 export default async function SettingsPage() {
+  const { t } = await leerTraductor()
   // Verifica que sea staff ANTES de usar el cliente con service-role
   const { db: supabase, staff } = await requireStaff()
 
@@ -9,8 +11,8 @@ export default async function SettingsPage() {
   if (staff.role !== 'admin') {
     return (
       <div className="p-6 max-w-3xl mx-auto">
-        <h1 className="text-2xl font-bold text-gray-900 mb-2">Configuración</h1>
-        <p className="text-gray-500 text-sm">Solo un administrador puede ver y cambiar la configuración.</p>
+        <h1 className="text-2xl font-bold text-gray-900 mb-2">{t('Configuración')}</h1>
+        <p className="text-gray-500 text-sm">{t('Solo un administrador puede ver y cambiar la configuración.')}</p>
       </div>
     )
   }
@@ -29,8 +31,8 @@ export default async function SettingsPage() {
   return (
     <div className="p-6 max-w-3xl mx-auto">
       <div className="mb-6">
-        <h1 className="text-2xl font-bold text-gray-900">Configuración</h1>
-        <p className="text-gray-500 text-sm">Ajustes generales de la tienda.</p>
+        <h1 className="text-2xl font-bold text-gray-900">{t('Configuración')}</h1>
+        <p className="text-gray-500 text-sm">{t('Ajustes generales de la tienda.')}</p>
       </div>
       <SettingsForm config={configMap} zones={zones ?? []} />
     </div>

@@ -17,5 +17,5 @@ test('descuentos', () => {
 })
 
 test('formato de moneda', () => {
-  assert.equal(formatCurrency(4550), '$45.50')
+  assert.equal(formatCurrency(4550, 'es-MX'), '$45.50')
 })
