@@ -3,7 +3,7 @@
   // Las apps NO usan este archivo: compilan estos .ts con su propio tsconfig.
   "compilerOptions": {
     "target": "ES2020",
-    "lib": ["dom", "esnext"],
+    "lib": ["dom", "dom.iterable", "esnext"],
     "module": "esnext",
     "moduleResolution": "bundler",
     "strict": true,
@@ -12,7 +12,10 @@
     "isolatedModules": true,
     // Las pruebas importan './archivo.ts' con extensión para correr con node --test
     "allowImportingTsExtensions": true,
+    // idiomas: los catálogos son .json y el selector es un componente de React
+    "resolveJsonModule": true,
+    "jsx": "react-jsx",
     "types": ["node"]
   },
-  "include": ["*.ts"]
+  "include": ["*.ts", "*.tsx"]
 }
