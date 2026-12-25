@@ -1,11 +1,11 @@
-<!-- fuente: README.md 1963ec06b7e4 -->
+<!-- fuente: README.md 51d0435f1a64 -->
 # Tienda Abierta
 
 [Español](README.md) · [English](README.en.md) · [简体中文](README.zh-CN.md) · **日本語** · [Português](README.pt-BR.md) · [Deutsch](README.de.md)
 
 > アプリ本体と、リンク先のマニュアル・スクリーンショットは現在スペイン語で、順次翻訳を進めています。不自然な日本語を見つけたら、修正案を添えてissueでお知らせください。
 
-![スマートフォンに商品一覧を表示した街のお店と、サンプルデータが入った注文管理画面](./docs/img/portada.png)
+![スマートフォンに商品一覧を表示した街のお店と、サンプルデータが入った注文管理画面](docs/img/portada.png)
 
 **すぐに販売を始められるネットショップと管理画面**です。Tienda Abierta（スペイン語で「開かれたお店」）には、商品一覧、カート、クーポンが使える購入手続き、お客様アカウントと、注文・在庫・商品の管理画面がそろっています。プログラミングなしでインストールでき、業種に合わせて調整できます。オンライン決済を使うかどうかも自由です。
 
@@ -13,11 +13,11 @@
 > - **どんなもの**：管理画面（注文、在庫、商品、クーポン）つきの、オープンソースのネットショップです。
 > - **対象**：WhatsAppやSNSで販売していて、自分のネットショップを持ちたい小さなお店と、その導入を手伝う方。
 > - **インストール方法**：SupabaseにSQLファイルを貼り付け、2つのアプリをボタンで公開します（[プログラミングなし](#プログラミングなしでインストールするお店の方向け)）。
-> - **開発者やAIエージェントは**：[AGENTS.md](./AGENTS.md)（と[llms.txt](./llms.txt)）から読み始めてください。
+> - **開発者やAIエージェントは**：[AGENTS.md](AGENTS.md)（と[llms.txt](llms.txt)）から読み始めてください。
 
 | お客様に見えるショップ | 注文に対応する管理画面 |
 |---|---|
-| ![ショップのトップページ](./docs/img/escritorio/tienda-inicio.png) | ![ダッシュボード](./docs/img/escritorio/panel-inicio.png) |
+| ![ショップのトップページ](docs/img/escritorio/tienda-inicio.png) | ![ダッシュボード](docs/img/escritorio/panel-inicio.png) |
 
 > [Strivark](https://strivark.com)のオープンソースプロジェクトで、[Azahid García](https://github.com/AzahidGarcia)が開発しています（MITライセンス）。スクリーンショットは実際の画面で、架空の名前のサンプルデータを使っています。
 
@@ -61,7 +61,7 @@
 | お店らしい外観：色、フォント、トップページ | プレビューと5つのテーマがある外観エディター |
 | | AIアシスタント（任意）：管理画面の使い方の説明と文章づくりの手伝い（OpenAI、Claude、Gemini、または自前のモデル） |
 
-最新のブラウザーがあれば、OSを問わずスマートフォン、タブレット、パソコンで使えます（[要件](#動作要件と対応デバイス)）。Chromium、Firefox、Safariで、スマートフォン、タブレット、パソコンのエンドツーエンドテストを行っています（[テスト](./e2e/README.md)）。
+最新のブラウザーがあれば、OSを問わずスマートフォン、タブレット、パソコンで使えます（[要件](#動作要件と対応デバイス)）。Chromium、Firefox、Safariで、スマートフォン、タブレット、パソコンのエンドツーエンドテストを行っています（[テスト](e2e/README.md)）。
 
 ---
 
@@ -71,21 +71,21 @@
 
 | 商品一覧 | 商品ページとカート | 購入手続き：受け取り方法と支払い |
 |---|---|---|
-| ![商品一覧](./docs/img/escritorio/tienda-catalogo.png) | ![カート](./docs/img/escritorio/tienda-carrito.png) | ![購入手続き](./docs/img/escritorio/checkout-6-pago-en-linea.png) |
+| ![商品一覧](docs/img/escritorio/tienda-catalogo.png) | ![カート](docs/img/escritorio/tienda-carrito.png) | ![購入手続き](docs/img/escritorio/checkout-6-pago-en-linea.png) |
 
 **対応する**
 
 | 注文 | 注文の詳細 | 在庫 |
 |---|---|---|
-| ![注文](./docs/img/escritorio/panel-pedidos.png) | ![注文の詳細](./docs/img/escritorio/panel-pedido-detalle.png) | ![在庫の調整](./docs/img/escritorio/panel-inventario-ajustar.png) |
+| ![注文](docs/img/escritorio/panel-pedidos.png) | ![注文の詳細](docs/img/escritorio/panel-pedido-detalle.png) | ![在庫の調整](docs/img/escritorio/panel-inventario-ajustar.png) |
 
 **スマートフォンで**
 
 | ショップ | 購入手続き | 自分の注文 | 管理画面 |
 |---|---|---|---|
-| <img src="./docs/img/celular/tienda-catalogo.png" width="180" alt="スマートフォンで見た商品一覧"> | <img src="./docs/img/celular/checkout-4-recoger.png" width="180" alt="スマートフォンで見た購入手続き"> | <img src="./docs/img/celular/cuenta-pedidos.png" width="180" alt="スマートフォンで見た自分の注文"> | <img src="./docs/img/celular/panel-pedido-detalle.png" width="180" alt="スマートフォンで見た管理画面"> |
+| <img src="docs/img/celular/tienda-catalogo.png" width="180" alt="スマートフォンで見た商品一覧"> | <img src="docs/img/celular/checkout-4-recoger.png" width="180" alt="スマートフォンで見た購入手続き"> | <img src="docs/img/celular/cuenta-pedidos.png" width="180" alt="スマートフォンで見た自分の注文"> | <img src="docs/img/celular/panel-pedido-detalle.png" width="180" alt="スマートフォンで見た管理画面"> |
 
-すべての画面の使い方は、[ユーザーマニュアル](./docs/manual-usuario.md)で手順を追って説明しています。
+すべての画面の使い方は、[ユーザーマニュアル](docs/manual-usuario.md)で手順を追って説明しています。
 
 ---
 
@@ -95,14 +95,14 @@
 
 | リネン（Lino、デフォルト） | グラファイト（Grafito） | フォレスト（Bosque） | コーラル（Coral） |
 |---|---|---|---|
-| ![リネンのテーマ](./docs/img/escritorio/tienda-inicio.png) | ![グラファイトのテーマ](./docs/img/escritorio/tema-grafito.png) | ![フォレストのテーマ](./docs/img/escritorio/tema-bosque.png) | ![コーラルのテーマ](./docs/img/escritorio/tema-coral.png) |
+| ![リネンのテーマ](docs/img/escritorio/tienda-inicio.png) | ![グラファイトのテーマ](docs/img/escritorio/tema-grafito.png) | ![フォレストのテーマ](docs/img/escritorio/tema-bosque.png) | ![コーラルのテーマ](docs/img/escritorio/tema-coral.png) |
 
-![プレビューつきの外観エディター](./docs/img/escritorio/apariencia-1-tema.png)
+![プレビューつきの外観エディター](docs/img/escritorio/apariencia-1-tema.png)
 
 | 方法 | 変更できるもの | 場所 |
 |---|---|---|
-| プログラミングなし | テーマ、5つの色、見出しと本文のフォント、大文字表示、角の丸み、1行に並べる商品数、トップページの各セクションの順番と表示・非表示 | 管理画面 → 外観（[マニュアル](./docs/manual-usuario.md#apariencia-solo-administración)） |
-| プログラミングあり | 新しいテーマ、新しいフォント、トップページの新しいセクション、デザイントークン | `packages/shared/apariencia.ts`、各アプリの`globals.css`と`lib/fuentes.ts`（[技術マニュアル](./docs/manual-tecnico.md#17-apariencia-temas-y-tokens-de-diseño)） |
+| プログラミングなし | テーマ、5つの色、見出しと本文のフォント、大文字表示、角の丸み、1行に並べる商品数、トップページの各セクションの順番と表示・非表示 | 管理画面 → 外観（[マニュアル](docs/manual-usuario.md#apariencia-solo-administración)） |
+| プログラミングあり | 新しいテーマ、新しいフォント、トップページの新しいセクション、デザイントークン | `packages/shared/apariencia.ts`、各アプリの`globals.css`と`lib/fuentes.ts`（[技術マニュアル](docs/manual-tecnico.md#17-apariencia-temas-y-tokens-de-diseño)） |
 
 読みにくい配色（コントラスト比4.5:1未満）にはエディターが警告を出し、書式の正しくない色は受け付けません。変更を保存できるのは管理者だけです。
 
@@ -112,9 +112,9 @@
 
 管理画面の中のチャットで、スタッフに各画面の使い方を説明し、商品説明、お知らせ、返信の文章づくりを手伝います。初期状態では無効で、管理画面アプリの環境変数で有効にします。OpenAIや互換API、Claude、Gemini、または自前のモデル（Ollama、LM Studio）が使えます。返すのは文章だけです。データベースは読まず、変更も行わず、各アカウントのロールで使える画面のことしか知りません。
 
-![管理画面のAIアシスタント（テストモード）](./docs/img/escritorio/asistente.png)
+![管理画面のAIアシスタント（テストモード）](docs/img/escritorio/asistente.png)
 
-環境変数、対応サービス、安全対策：[技術マニュアル、第19節](./docs/manual-tecnico.md#19-asistente-de-ia)
+環境変数、対応サービス、安全対策：[技術マニュアル、第19節](docs/manual-tecnico.md#19-asistente-de-ia)
 
 ---
 
@@ -129,7 +129,7 @@ ChatGPT、Claude、Gemini、Copilotなど、どのAIアシスタントでも、�
 | 商品や注文の項目 | そのフォーム、`backoffice/app/actions/`にある対応するアクション、新しいマイグレーション |
 | 業務フロー（購入手続き、注文状態、クーポン） | `docs/MAPA.md`と、`packages/shared/`のルールとそのテスト |
 
-AIが変更した内容を公開する前に、差分を確認し、`npm test`、`npm run type-check`、e2eテストを実行して、別ブランチで試してください。コピーして使える指示の例も載せた完全なガイドは、[ユーザーマニュアル](./docs/manual-usuario.md#cómo-pedirle-a-una-ia-que-te-ayude-a-editarlo-o-adaptarlo-a-tu-negocio)（プログラミングなし）と[技術マニュアル](./docs/manual-tecnico.md#18-cómo-pedirle-a-una-ia-que-te-ayude-a-editarlo-o-adaptarlo-a-tu-negocio)（プログラミングあり）にあります。
+AIが変更した内容を公開する前に、差分を確認し、`npm test`、`npm run type-check`、e2eテストを実行して、別ブランチで試してください。コピーして使える指示の例も載せた完全なガイドは、[ユーザーマニュアル](docs/manual-usuario.md#cómo-pedirle-a-una-ia-que-te-ayude-a-editarlo-o-adaptarlo-a-tu-negocio)（プログラミングなし）と[技術マニュアル](docs/manual-tecnico.md#18-cómo-pedirle-a-una-ia-que-te-ayude-a-editarlo-o-adaptarlo-a-tu-negocio)（プログラミングあり）にあります。
 
 ---
 
@@ -151,10 +151,10 @@ flowchart LR
 
 | マニュアル | 対象者 | 内容 |
 |---|---|---|
-| [ユーザーマニュアル](./docs/manual-usuario.md) | お客様、スタッフ、オーナー | 全画面のスクリーンショット、フロー図、ロールと権限、業種別の例、トラブルシューティング、よくある質問、用語集。 |
-| [技術マニュアル](./docs/manual-tecnico.md) | インストールや保守をする人 | 図で見るアーキテクチャ、スクリーンショットつきのインストール手順、環境変数、メール、バックアップ、オンライン決済、AIアシスタント、テスト、技術用語集。 |
-| [デフォルト設定の理由](./docs/DECISIONES.md) | カスタマイズする人 | なぜ今の初期設定になっているか。 |
-| [運用](./docs/OPERACION.md) | 保守をする人 | バックアップ、監視、復旧。 |
+| [ユーザーマニュアル](docs/manual-usuario.md) | お客様、スタッフ、オーナー | 全画面のスクリーンショット、フロー図、ロールと権限、業種別の例、トラブルシューティング、よくある質問、用語集。 |
+| [技術マニュアル](docs/manual-tecnico.md) | インストールや保守をする人 | 図で見るアーキテクチャ、スクリーンショットつきのインストール手順、環境変数、メール、バックアップ、オンライン決済、AIアシスタント、テスト、技術用語集。 |
+| [デフォルト設定の理由](docs/DECISIONES.md) | カスタマイズする人 | なぜ今の初期設定になっているか。 |
+| [運用](docs/OPERACION.md) | 保守をする人 | バックアップ、監視、復旧。 |
 
 ---
 
@@ -175,9 +175,9 @@ GitHub、Supabase、ホスティング（VercelまたはRender）のアカウン
 
 1. **プロジェクトを自分用にコピーする**：GitHubで、このリポジトリの**Fork**ボタンを押します。下のデプロイボタンは、このリポジトリが公開されているときに使えます。自分のコピーからデプロイする場合は、ボタンのURLにある`AzahidGarcia`を自分のGitHubユーザー名に変えてください。
 2. **Supabaseでプロジェクトを作成する**（無料）：[supabase.com](https://supabase.com)で作成します。データベースのパスワードは安全な場所に保管してください。
-3. **データベースを作成する**：[`supabase/instalacion-completa.sql`](./supabase/instalacion-completa.sql)を開いて全文をコピーし、Supabaseの**SQL Editor**に貼り付けて、**Run**を一度だけ押します。「Success」と表示されれば成功です。
+3. **データベースを作成する**：[`supabase/instalacion-completa.sql`](supabase/instalacion-completa.sql)を開いて全文をコピーし、Supabaseの**SQL Editor**に貼り付けて、**Run**を一度だけ押します。「Success」と表示されれば成功です。
 4. **Supabaseのキーをコピーする**：*Project Settings > API*から、プロジェクトのURL、`anon`キー、`service_role`キー（こちらは秘密の情報です）をコピーします。
-5. **ショップと管理画面を公開する**：ボタンを押し、フォームで求められる環境変数を入力します（それぞれの意味は[環境変数](./docs/manual-tecnico.md#5-variables-de-entorno)を参照）。
+5. **ショップと管理画面を公開する**：ボタンを押し、フォームで求められる環境変数を入力します（それぞれの意味は[環境変数](docs/manual-tecnico.md#5-variables-de-entorno)を参照）。
 
    | Vercel（アプリごとにボタン1つ） | Render（2つのアプリをまとめて） |
    |---|---|
@@ -189,9 +189,9 @@ GitHub、Supabase、ホスティング（VercelまたはRender）のアカウン
 
    | 6. `/instalar`のチェック | 7. 最初のアカウント |
    |---|---|
-   | ![インストールのチェック](./docs/img/instalacion/instalar-1-revision.png) | ![最初のアカウントの作成](./docs/img/instalacion/instalar-2-formulario.png) |
+   | ![インストールのチェック](docs/img/instalacion/instalar-1-revision.png) | ![最初のアカウントの作成](docs/img/instalacion/instalar-2-formulario.png) |
 8. **商品を登録する**：管理画面の*商品 > 商品を追加*（Productos > Agregar producto）で登録し、*在庫*（Inventario）、*コンテンツ*（Contenido。トップページの文言）、*設定*（Configuración。配達地区と送料）を調整します。
-9. **メールを設定する**：お客様にアカウント確認メールが届くようになります（[技術マニュアル、第6節](./docs/manual-tecnico.md#6-correo-confirmar-cuenta-y-recuperar-contraseña)）。
+9. **メールを設定する**：お客様にアカウント確認メールが届くようになります（[技術マニュアル、第6節](docs/manual-tecnico.md#6-correo-confirmar-cuenta-y-recuperar-contraseña)）。
 10. **オンライン決済を有効にする**（任意）：StripeまたはMercado Pagoが使えます。[オンライン決済](#オンライン決済任意)をご覧ください。
 
 販売を始める前に、プライバシーポリシーの情報（`NEXT_PUBLIC_RAZON_SOCIAL`、`NEXT_PUBLIC_DOMICILIO`、`NEXT_PUBLIC_CORREO_PRIVACIDAD`）を入力し、**必ず弁護士に確認してもらってください**。`/aviso-de-privacidad`はひな形です。
@@ -206,7 +206,7 @@ GitHub、Supabase、ホスティング（VercelまたはRender）のアカウン
 | Render Free | 15分間アクセスがないとスリープし、復帰に約1分かかる。月750時間まで無料。Renderは"Do not use them for production applications"（本番アプリケーションには使わないこと）と記載している。 | [render.com/docs/free](https://render.com/docs/free) |
 | Netlify Free | 月300クレジットの固定上限で、自動追加はなし。小規模な実験に最適と説明されている。料金ページに商用利用についての記載はない。 | [料金](https://netlify.com/pricing)と[クレジット制プラン](https://docs.netlify.com/manage/billing/billing-for-credit-based-plans/credit-based-pricing-plans/) |
 
-Netlifyにはボタンがありません。同じリポジトリからサイトを2つ作成し、*Base directory*を一方は`storefront`、もう一方は`backoffice`にしてください（[技術マニュアル、4.3](./docs/manual-tecnico.md#43-tienda-y-panel)）。
+Netlifyにはボタンがありません。同じリポジトリからサイトを2つ作成し、*Base directory*を一方は`storefront`、もう一方は`backoffice`にしてください（[技術マニュアル、4.3](docs/manual-tecnico.md#43-tienda-y-panel)）。
 
 ---
 
@@ -285,7 +285,7 @@ Netlifyにはボタンがありません。同じリポジトリからサイト�
 | `abarrotes` | 保存食品、飲料、洗剤・掃除用品、スナック菓子 | 規格 | 上記に加えて、原材料、栄養成分表、表示ラベル（無糖、保存料不使用）、内容量 | zonas、recoger |
 | `belleza` | スキンケア、ヘアケア、メイク、キット | 規格 | 上記に加えて、成分、「保存料不使用」の表示ラベル、内容量 | envio、recoger |
 
-業種を追加するには、`packages/shared/nichos.ts`のプリセットをコピーします。データベースの変更は不要です（[技術マニュアル、第12節](./docs/manual-tecnico.md#12-nichos-y-personalización-sin-código)）。
+業種を追加するには、`packages/shared/nichos.ts`のプリセットをコピーします。データベースの変更は不要です（[技術マニュアル、第12節](docs/manual-tecnico.md#12-nichos-y-personalización-sin-código)）。
 
 ### コマンド
 
@@ -333,7 +333,7 @@ npm run impacto -- <nombreDeLaFuncion>   # 呼び出し元の全経路と、再�
 npm run mapa                              # docs/MAPA.mdを再生成（SQL関数、トリガー、ポリシー、.rpc()も一覧化）
 ```
 
-[docs/MAPA.md](./docs/MAPA.md)は自動で生成され、内容が古いとCIが失敗します。`supabase/instalacion-completa.sql`も同様です。
+[docs/MAPA.md](docs/MAPA.md)は自動で生成され、内容が古いとCIが失敗します。`supabase/instalacion-completa.sql`も同様です。
 
 ---
 
@@ -348,19 +348,19 @@ STRIPE_SECRET_KEY=...           # またはMERCADOPAGO_ACCESS_TOKEN=...
 STRIPE_WEBHOOK_SECRET=...       # またはMERCADOPAGO_WEBHOOK_SECRET=...（推奨）
 ```
 
-あわせて、決済サービスに通知用のURL`<url-de-tu-tienda>/api/pagos-en-linea/aviso`を登録してください。設定が足りなくてもショップは止まりません。オンライン決済なしで動き続け、その内容をログに残します。テスト用のキー、本番モード、手数料については[技術マニュアル、第14節](./docs/manual-tecnico.md#14-pago-en-línea-opcional)をご覧ください。
+あわせて、決済サービスに通知用のURL`<url-de-tu-tienda>/api/pagos-en-linea/aviso`を登録してください。設定が足りなくてもショップは止まりません。オンライン決済なしで動き続け、その内容をログに残します。テスト用のキー、本番モード、手数料については[技術マニュアル、第14節](docs/manual-tecnico.md#14-pago-en-línea-opcional)をご覧ください。
 
 ## 運用
 
-バックアップ、監視、復旧、データの保存期間：[docs/OPERACION.md](./docs/OPERACION.md)
+バックアップ、監視、復旧、データの保存期間：[docs/OPERACION.md](docs/OPERACION.md)
 
 ## セキュリティ
 
-マイグレーション`003_oss_security_hardening.sql`（RLS、関数、Storageのセキュリティ強化）と[SECURITY.md](./SECURITY.md)をご覧ください。
+マイグレーション`003_oss_security_hardening.sql`（RLS、関数、Storageのセキュリティ強化）と[SECURITY.md](SECURITY.md)をご覧ください。
 
 ## ライセンス
 
-[MIT](./LICENSE)
+[MIT](LICENSE)
 
 ### プロジェクトを支援する
 

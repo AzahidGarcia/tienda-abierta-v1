@@ -1,5 +1,7 @@
 # Manual técnico · Tienda Abierta
 
+**Español** · [English](en/manual-tecnico.md) · [简体中文](zh-CN/manual-tecnico.md) · [日本語](ja/manual-tecnico.md) · [Português](pt-BR/manual-tecnico.md) · [Deutsch](de/manual-tecnico.md)
+
 Para quien instala, despliega o mantiene Tienda Abierta. Trae diagramas de la
 arquitectura y de los flujos, y capturas reales de la instalación guiada. Las
 secciones 4, 5, 12 a 14 y 19 sirven también sin programar; las demás suponen que
