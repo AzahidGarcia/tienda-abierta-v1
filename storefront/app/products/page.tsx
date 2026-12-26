@@ -44,7 +44,7 @@ export default async function ProductsPage({
   // Con un solo tipo no tiene caso mostrar filtros.
   const tiposNicho = siteConfig.nicho.tiposProducto
   const TYPES: { key: string | undefined; label: string }[] = tiposNicho.length > 1
-    ? [{ key: undefined, label: t('Todos') }, ...tiposNicho.map(({ tipo, plural }) => ({ key: tipo, label: t(plural) }))]
+    ? [{ key: undefined, label: t('Todos', undefined, 'productos') }, ...tiposNicho.map(({ tipo, plural }) => ({ key: tipo, label: t(plural) }))]
     : []
 
   return (

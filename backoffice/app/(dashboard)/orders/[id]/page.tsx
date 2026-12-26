@@ -17,7 +17,7 @@ const ETIQUETA_METODO: Record<string, string> = {
   stripe: marca('Tarjeta / Stripe'), mercadopago: 'Mercado Pago', spei: marca('Transferencia SPEI'), oxxo: 'OXXO', paypal: 'PayPal',
 }
 const ETIQUETA_ESTADO_PAGO: Record<string, { texto: string; clase: string }> = {
-  pending:  { texto: marca('Pendiente'),   clase: 'bg-amber-50 text-amber-700' },
+  pending:  { texto: marca('Pendiente', 'pago'),   clase: 'bg-amber-50 text-amber-700' },
   paid:     { texto: marca('Pagado'),      clase: 'bg-green-50 text-green-700' },
   failed:   { texto: marca('Fallido'),     clase: 'bg-red-50 text-red-700' },
   refunded: { texto: marca('Reembolsado'), clase: 'bg-gray-100 text-gray-700' },

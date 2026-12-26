@@ -48,6 +48,10 @@ export function revisarCatalogo(idioma, catalogo, textos) {
       const sinN = esperadas.replace(/\{n\} ?/, '').trim()
       const bien = variables(valor) === esperadas || (forma === 'one' && variables(valor) === sinN)
       if (!bien) errores.push(`"${clave}"${original.plural ? ` (${forma})` : ''}: variables ${variables(valor) || 'ninguna'}, se esperaban ${esperadas || 'ninguna'}`)
+      // Los manuales que se mencionan deben existir (cada idioma apunta al suyo)
+      for (const ruta of valor.match(/docs\/[\w./-]+\.md/g) ?? []) {
+        if (!fs.existsSync(path.join(raiz, ruta))) errores.push(`"${clave}": no existe ${ruta}`)
+      }
       if (marcas(valor) !== marcas(texto)) errores.push(`"${clave}": las marcas <1>…</1> no coinciden`)
     }
   }

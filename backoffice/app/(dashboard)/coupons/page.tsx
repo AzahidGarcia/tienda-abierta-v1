@@ -72,7 +72,7 @@ export default async function CouponsPage() {
                       isExhausted ? 'bg-orange-100 text-orange-700' :
                       'bg-red-100 text-red-700'
                     }`}>
-                      {isActive ? t('Activo') : isExpired ? t('Vencido') : isExhausted ? t('Agotado') : t('Inactivo')}
+                      {isActive ? t('Activo', undefined, 'cupón') : isExpired ? t('Vencido') : isExhausted ? t('Agotado', undefined, 'cupón') : t('Inactivo', undefined, 'cupón')}
                     </span>
                   </td>
                   <td className="px-5 py-4 text-right">

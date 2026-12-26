@@ -28,7 +28,7 @@ const PAYMENT_LABEL: Record<string, string> = {
 }
 
 const PAYMENT_STATUS_LABEL: Record<string, string> = {
-  pending: marca('Pendiente'), paid: marca('Pagado'), failed: marca('Fallido'), refunded: marca('Reembolsado'),
+  pending: marca('Pendiente', 'pago'), paid: marca('Pagado'), failed: marca('Fallido'), refunded: marca('Reembolsado'),
 }
 
 export default async function OrderDetailPage({ params }: { params: Promise<{ id: string }> }) {

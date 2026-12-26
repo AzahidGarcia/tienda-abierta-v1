@@ -158,7 +158,8 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
           {/* Lista de ingredientes */}
           {ingredientes.length > 0 && (
             <div>
-              <SectionTitle>{t('Ingredientes')}</SectionTitle>
+              {/* En cosméticos otros idiomas usan otra palabra (de: Inhaltsstoffe, no Zutaten) */}
+              <SectionTitle>{siteConfig.nicho.nombre === 'belleza' ? t('Ingredientes', undefined, 'belleza') : t('Ingredientes')}</SectionTitle>
               <p className="text-brand-subtle text-sm">{ingredientes.join(', ')}.</p>
             </div>
           )}

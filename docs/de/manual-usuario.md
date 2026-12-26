@@ -380,7 +380,7 @@ schmalen Bildschirmen werden einige Spalten ausgeblendet.
 | Bereich | Was dort steht |
 |---|---|
 | **Kundendaten** | Name, E-Mail-Adresse und Telefonnummer für Rückfragen. |
-| **Zahlung** | Zahlungsstatus (Ausstehend, Bezahlt oder Fehlgeschlagen), Zahlungsart und bei Online-Zahlung die Zahlungsnummer beim Anbieter. |
+| **Zahlung** | Zahlungsstatus (Offen, Bezahlt oder Fehlgeschlagen), Zahlungsart und bei Online-Zahlung die Zahlungsnummer beim Anbieter. |
 | **Lieferung** | Nach Hause, Abholung oder Versand, mit den Kosten. |
 | **Lieferadresse** | Straße, Stadtviertel, Stadt, Postleitzahl und Wegbeschreibung. |
 | **Produkte** | Was bestellt wurde, Zwischensumme, eingelöster Gutschein, Versand und Gesamtsumme. |
@@ -390,7 +390,7 @@ schmalen Bildschirmen werden einige Spalten ausgeblendet.
 
 | Zahlungsstatus | Was er bedeutet | Was du tust |
 |---|---|---|
-| Ausstehend | Es gibt keine bestätigte Online-Zahlung. | Melde dich bei der Kundin oder dem Kunden, um zu kassieren (Überweisung, Bargeld, Zahlungslink). |
+| Offen | Es gibt keine bestätigte Online-Zahlung. | Melde dich bei der Kundin oder dem Kunden, um zu kassieren (Überweisung, Bargeld, Zahlungslink). |
 | **Bezahlt** | Der Anbieter hat die Zahlung über genau die Gesamtsumme bestätigt. | Bestätige die Bestellung und bereite sie vor. |
 | Fehlgeschlagen | Der Anbieter hat die Zahlung abgelehnt. | Melde dich bei der Kundin oder dem Kunden; du kannst auch außerhalb des Systems kassieren. |
 

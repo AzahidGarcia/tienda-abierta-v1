@@ -98,9 +98,13 @@
   },
   "Activo": {
     "archivos": [
-      "backoffice/app/(dashboard)/coupons/page.tsx",
       "backoffice/app/(dashboard)/products/page.tsx",
       "backoffice/components/products/product-form.tsx"
+    ]
+  },
+  "Activo||cupón": {
+    "archivos": [
+      "backoffice/app/(dashboard)/coupons/page.tsx"
     ]
   },
   "Administrador": {
@@ -115,8 +119,12 @@
   },
   "Agotado": {
     "archivos": [
-      "backoffice/app/(dashboard)/coupons/page.tsx",
       "backoffice/app/(dashboard)/inventory/page.tsx"
+    ]
+  },
+  "Agotado||cupón": {
+    "archivos": [
+      "backoffice/app/(dashboard)/coupons/page.tsx"
     ]
   },
   "Agrega un producto para comenzar.": {
@@ -1833,9 +1841,13 @@
   },
   "Inactivo": {
     "archivos": [
-      "backoffice/app/(dashboard)/coupons/page.tsx",
       "backoffice/app/(dashboard)/products/page.tsx",
       "backoffice/components/products/product-form.tsx"
+    ]
+  },
+  "Inactivo||cupón": {
+    "archivos": [
+      "backoffice/app/(dashboard)/coupons/page.tsx"
     ]
   },
   "Infantil": {
@@ -1871,6 +1883,16 @@
   "Ingredientes (resumen corto)": {
     "archivos": [
       "backoffice/components/products/product-form.tsx"
+    ]
+  },
+  "Ingredientes (resumen corto)||belleza": {
+    "archivos": [
+      "backoffice/components/products/product-form.tsx"
+    ]
+  },
+  "Ingredientes||belleza": {
+    "archivos": [
+      "storefront/app/products/[slug]/page.tsx"
     ]
   },
   "Ingresos hoy": {
@@ -2014,6 +2036,11 @@
     ]
   },
   "Lista completa de ingredientes (separados por coma)": {
+    "archivos": [
+      "backoffice/components/products/product-form.tsx"
+    ]
+  },
+  "Lista completa de ingredientes (separados por coma)||belleza": {
     "archivos": [
       "backoffice/components/products/product-form.tsx"
     ]
@@ -2734,11 +2761,9 @@
   },
   "Pendiente": {
     "archivos": [
-      "backoffice/app/(dashboard)/orders/[id]/page.tsx",
       "backoffice/app/(dashboard)/orders/page.tsx",
       "backoffice/app/(dashboard)/page.tsx",
       "packages/shared/estados-pedido.ts",
-      "storefront/app/account/orders/[id]/page.tsx",
       "storefront/app/account/orders/page.tsx",
       "storefront/app/account/page.tsx"
     ]
@@ -2756,6 +2781,12 @@
   "Pendientes": {
     "archivos": [
       "backoffice/app/(dashboard)/orders/page.tsx"
+    ]
+  },
+  "Pendiente||pago": {
+    "archivos": [
+      "backoffice/app/(dashboard)/orders/[id]/page.tsx",
+      "storefront/app/account/orders/[id]/page.tsx"
     ]
   },
   "Pensando…": {
@@ -3496,8 +3527,7 @@
   },
   "Todos": {
     "archivos": [
-      "backoffice/app/(dashboard)/orders/page.tsx",
-      "storefront/app/products/page.tsx"
+      "backoffice/app/(dashboard)/orders/page.tsx"
     ]
   },
   "Todos los productos": {
@@ -3508,6 +3538,11 @@
   "Todos los productos tienen existencias suficientes.": {
     "archivos": [
       "backoffice/app/(dashboard)/page.tsx"
+    ]
+  },
+  "Todos||productos": {
+    "archivos": [
+      "storefront/app/products/page.tsx"
     ]
   },
   "Total": {
