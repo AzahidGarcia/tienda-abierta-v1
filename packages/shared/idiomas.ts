@@ -162,6 +162,8 @@ export function pseudotraducir(texto: string): string {
   const acentuado = partes
     .map((p, i) => (i % 2 === 1 ? p : p.replace(/[a-z]/gi, letra => ACENTOS[letra] ?? letra)))
     .join('')
-  // Los [ ] cuentan como parte del alargamiento
-  return `[${acentuado} ${'~'.repeat(Math.max(1, Math.ceil(texto.length * 0.35) - 3))}]`
+  // Los [ ] cuentan como parte del alargamiento. El relleno va en pedazos de 7,
+  // como palabras: de corrido no cabría en el renglón y parecería un desborde.
+  const relleno = '~~~~~~~ '.repeat(Math.ceil(texto.length / 8)).slice(0, Math.max(1, Math.ceil(texto.length * 0.35) - 3))
+  return `[${acentuado} ${relleno}]`
 }

@@ -98,6 +98,8 @@ test('pseudo alarga al menos 35 % y respeta variables y marcas', () => {
   const p = pseudotraducir(original)
   assert.ok(p.length >= original.length * 1.35)
   assert.match(p, /<1>\{numero\}<\/1>/)
+  // El relleno se parte en renglones: si no, un párrafo largo parecería desbordarse
+  assert.doesNotMatch(pseudotraducir('palabra '.repeat(60)), /~{8}/)
   assert.equal(localeDe('pseudo'), 'es-MX')
 })
 
