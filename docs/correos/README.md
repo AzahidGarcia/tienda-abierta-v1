@@ -1,5 +1,7 @@
 # Plantillas de correo en español
 
+**Español** · [English](../en/correos/README.md) · [简体中文](../zh-CN/correos/README.md) · [日本語](../ja/correos/README.md) · [Português](../pt-BR/correos/README.md) · [Deutsch](../de/correos/README.md)
+
 Supabase manda los correos de cuenta (confirmar registro, recuperar contraseña).
 Estas plantillas los ponen en español y hacen que el enlace funcione aunque la
 persona abra el correo en otro dispositivo (por ejemplo, pidió el enlace en la
