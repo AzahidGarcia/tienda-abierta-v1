@@ -1,4 +1,4 @@
-<!-- fuente: docs/manual-usuario.md 9c1d65030f9a -->
+<!-- fuente: docs/manual-usuario.md 6b0ceb825e6f -->
 # User manual · Tienda Abierta
 
 [Español](../manual-usuario.md) · **English** · [简体中文](../zh-CN/manual-usuario.md) · [日本語](../ja/manual-usuario.md) · [Português](../pt-BR/manual-usuario.md) · [Deutsch](../de/manual-usuario.md)
@@ -37,6 +37,7 @@ on a computer and on a phone.
 14. [Troubleshooting](#14-troubleshooting)
 15. [Frequently asked questions](#15-frequently-asked-questions)
 16. [Glossary](#16-glossary)
+17. [Languages](#17-languages)
 
 ---
 
@@ -979,3 +980,37 @@ hosting, the domain and the online payment provider's fee. Details in the README
 | Redeploy | Publishing the store again so it picks up changes to the variables. |
 | AI assistant | The chat in the panel that explains how to use each screen and helps you write text. |
 | `/instalar` | The panel page that checks the installation and creates the first account. |
+
+---
+
+## 17. Languages
+
+The store and the panel are available in Spanish, English, Chinese, Japanese,
+Portuguese and German, with variants for Latin America, the UK and Portugal.
+
+**Changing the language.** Pick yours in the language selector:
+
+| Where | Where the selector is |
+|---|---|
+| Store | In the footer, at the very bottom. |
+| Panel | At the bottom of the menu, above **Sign out** (on a phone, inside the ☰ menu). Also below the panel sign-in form and on `/instalar`. |
+
+The page switches right away. Your browser remembers the choice for a year
+(cookie `idioma`); in another browser or on another phone you have to pick it
+again. Anyone who hasn't chosen yet sees the installation's language
+(`IDIOMA_POR_DEFECTO`) or, if it isn't set, Mexican Spanish.
+
+> [!NOTE]
+> Only the system's text changes: buttons, menus and notices. What people write
+> (products, **Content** texts, order notes) stays as it was written, and prices
+> stay in the store's currency. Account emails and the Slack notification use
+> the installation's language.
+
+**Fixing a translation.** The translations were made with the help of AI and
+haven't been reviewed by a native speaker yet. If some text sounds odd or is wrong:
+
+1. Open an issue on GitHub with the language, the screen, the text you see and
+   what it should say.
+2. If you know how to edit files, the screen texts are in
+   `packages/shared/idiomas/<idioma>.json` and this manual's texts are in `docs/<idioma>/`.
+   The steps are in the [technical manual](manual-tecnico.md#20-languages).

@@ -1,4 +1,4 @@
-<!-- fuente: docs/manual-tecnico.md 16d451ce9438 -->
+<!-- fuente: docs/manual-tecnico.md 31f2dcc217dc -->
 # Manual técnico · Tienda Abierta
 
 [Español](../manual-tecnico.md) · [English](../en/manual-tecnico.md) · [简体中文](../zh-CN/manual-tecnico.md) · [日本語](../ja/manual-tecnico.md) · **Português** · [Deutsch](../de/manual-tecnico.md)
@@ -33,7 +33,8 @@ e painel) está no [manual do usuário](manual-usuario.md).
 17. [Aparência: temas e tokens de design](#17-aparência-temas-e-tokens-de-design)
 18. [Como pedir a uma IA que ajude você a editar ou adaptar a loja ao seu negócio](#18-como-pedir-a-uma-ia-que-ajude-você-a-editar-ou-adaptar-a-loja-ao-seu-negócio)
 19. [Assistente de IA](#19-assistente-de-ia)
-20. [Requisitos e dispositivos compatíveis](#requisitos-e-dispositivos-compatíveis-resumo)
+20. [Idiomas](#20-idiomas)
+21. [Requisitos e dispositivos compatíveis](#requisitos-e-dispositivos-compatíveis-resumo)
 
 ### Caminho rápido: por onde começo?
 
@@ -1230,6 +1231,41 @@ programar: use `openai` com a `ASISTENTE_URL` dele. Se não:
    `configs` para que os testes de ferramentas e de chaves o cubram.
 5. Documente em `backoffice/.env.example` e nesta seção.
 6. `npm test`, `npm run type-check` e `npm run mapa:check` (se falhar, `npm run mapa`).
+
+---
+
+## 20. Idiomas
+
+Os dois aplicativos, os manuais e o README estão em espanhol (o original), inglês,
+chinês simplificado, japonês, português do Brasil e alemão, além das variantes
+curtas `es-419`, `en-GB` e `pt-PT`. O guia completo está em
+[scripts/idiomas/README.md](../../scripts/idiomas/README.md).
+
+**Qual idioma é usado**, nesta ordem:
+
+1. O que a pessoa escolheu no seletor (rodapé da loja; menu, tela de entrada e
+   `/instalar` do painel). Fica guardado por um ano no cookie `idioma` do
+   navegador, para o domínio de cada aplicativo.
+2. Se ela não escolheu, `IDIOMA_POR_DEFECTO`: `es-MX`, `es-419`, `en`, `en-GB`,
+   `zh-CN`, `ja`, `pt-BR`, `pt-PT` ou `de`. Um valor não reconhecido é ignorado.
+3. Se também não houver, `es-MX`.
+
+Não é deduzido do navegador. Coloque o mesmo `IDIOMA_POR_DEFECTO` na loja e no
+painel e publique de novo depois de mudá-lo; ele também define o idioma do aviso
+do Slack. Os e-mails de conta saem do modelo do Supabase
+([docs/correos/README.md](correos/README.md)). A moeda e o fuso horário não
+mudam com o idioma.
+
+**Corrigir uma tradução.**
+
+- Telas: procure o texto em `packages/shared/idiomas/<LANG>.json`. A chave é o
+  texto em espanhol (o que vem depois de `||` é contexto); mude só o valor, sem
+  mexer em `{variables}` nem nas marcas `<1>…</1>`. `es-419`, `en-GB` e `pt-PT`
+  só trazem o que é diferente e herdam o resto. Depois rode `npm run idiomas:revisa`.
+- Manuais e README: corrija `docs/<idioma>/…` ou `README.<idioma>.md` e sele o arquivo com
+  `node scripts/idiomas/revisa-idiomas.mjs <archivo> --sellar`.
+- Se você não for mudar, abra uma issue com o idioma, a tela, o texto atual e a
+  sua sugestão.
 
 ---
 

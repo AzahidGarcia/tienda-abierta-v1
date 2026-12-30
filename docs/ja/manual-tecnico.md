@@ -1,4 +1,4 @@
-<!-- fuente: docs/manual-tecnico.md 16d451ce9438 -->
+<!-- fuente: docs/manual-tecnico.md 31f2dcc217dc -->
 # 技術マニュアル · Tienda Abierta
 
 [Español](../manual-tecnico.md) · [English](../en/manual-tecnico.md) · [简体中文](../zh-CN/manual-tecnico.md) · **日本語** · [Português](../pt-BR/manual-tecnico.md) · [Deutsch](../de/manual-tecnico.md)
@@ -28,7 +28,8 @@ Tienda Abiertaのインストール、デプロイ、保守をする方向けの
 17. [外観：テーマとデザイントークン](#17-外観テーマとデザイントークン)
 18. [編集やお店に合わせた調整をAIに手伝ってもらうには](#18-編集やお店に合わせた調整をaiに手伝ってもらうには)
 19. [AIアシスタント](#19-aiアシスタント)
-20. [動作要件と対応デバイス](#動作要件と対応デバイスまとめ)
+20. [言語](#20-言語)
+21. [動作要件と対応デバイス](#動作要件と対応デバイスまとめ)
 
 ### 早見図：どこから始める？
 
@@ -1020,6 +1021,26 @@ flowchart TD
 4. `asistente.test.ts`で、リクエストの形と応答の読み取りをテストします。ツールとキーのテストの対象にもなるように、`configs`に追加してください。
 5. `backoffice/.env.example`とこの節に説明を書きます。
 6. `npm test`、`npm run type-check`、`npm run mapa:check`を実行します（失敗したら`npm run mapa`）。
+
+---
+
+## 20. 言語
+
+2つのアプリ、マニュアル、README は、スペイン語（原文）、英語、簡体字中国語、日本語、ブラジルポルトガル語、ドイツ語に対応しています。ほかに短いバリエーション `es-419`、`en-GB`、`pt-PT` があります。詳しいガイドは [scripts/idiomas/README.md](../../scripts/idiomas/README.md) にあります。
+
+**どの言語を使うか**は、次の順で決まります。
+
+1. 選択メニューで本人が選んだ言語（ショップのフッター、管理画面のメニュー・ログインページ・`/instalar`）。ブラウザの cookie `idioma` に、アプリのドメインごとに1年間保存されます。
+2. 選んでいなければ `IDIOMA_POR_DEFECTO`：`es-MX`、`es-419`、`en`、`en-GB`、`zh-CN`、`ja`、`pt-BR`、`pt-PT`、`de` のいずれか。認識できない値は無視されます。
+3. それも設定されていなければ `es-MX`。
+
+ブラウザの設定からは判断しません。ショップと管理画面には同じ `IDIOMA_POR_DEFECTO` を設定し、変更したら再デプロイしてください。Slack の通知の言語もこの値で決まります。アカウントのメールは Supabase のテンプレートから送られます（[docs/correos/README.md](correos/README.md)）。通貨とタイムゾーンは言語によって変わりません。
+
+**翻訳を直す。**
+
+- 画面：`packages/shared/idiomas/<LANG>.json` で文言を探します。キーはスペイン語の文言です（`||` の後ろは文脈）。値だけを変え、`{variables}` や `<1>…</1>` のタグには触れないでください。`es-419`、`en-GB`、`pt-PT` には違う部分だけが入っていて、残りは元の言語から引き継ぎます。最後に `npm run idiomas:revisa` を実行します。
+- マニュアルと README：`docs/<idioma>/…` または `README.<idioma>.md` を直し、`node scripts/idiomas/revisa-idiomas.mjs <archivo> --sellar` を実行して確定します。
+- 自分で直さない場合は、言語、画面、今の文言、修正案を書いて issue を作ってください。
 
 ---
 

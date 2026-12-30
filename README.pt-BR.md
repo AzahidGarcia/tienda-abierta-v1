@@ -1,9 +1,9 @@
-<!-- fuente: README.md a2b91202ecf3 -->
+<!-- fuente: README.md 8f0f01d479cb -->
 # Tienda Abierta
 
 [Español](README.md) · [English](README.en.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · **Português** · [Deutsch](README.de.md)
 
-> Os manuais já estão em português. As telas do aplicativo e as capturas continuam em espanhol por enquanto. Se alguma frase soar estranha, abra uma issue com a correção.
+> O aplicativo e os manuais já estão em português; o idioma é escolhido no próprio aplicativo. As capturas continuam em espanhol por enquanto. Se alguma frase soar estranha, abra uma issue com a correção.
 
 ![Uma loja de bairro com seu catálogo no celular, ao lado do painel de pedidos com dados de exemplo](docs/img/portada.png)
 
@@ -51,7 +51,7 @@ negócio e o pagamento online é opcional. O nome quer dizer "loja aberta".
 | Alimentos e bebidas | Padaria, Despensa, Bebidas, Kits | Apresentação |
 | Roupas e acessórios | Feminino, Masculino, Infantil, Acessórios | Tamanho |
 | Artesanato e presentes | Têxteis, Cerâmica, Madeira, Presentes | Modelo |
-| Mercearia | Despensa, Bebidas, Limpeza, Salgadinhos | Apresentação |
+| Mercearia | Despensa, Bebidas, Limpeza, Petiscos | Apresentação |
 | Beleza | Pele, Cabelo, Maquiagem, Kits | Apresentação |
 
 ---
@@ -357,7 +357,7 @@ por variáveis (`NEXT_PUBLIC_NOMBRE_NEGOCIO`, `NEXT_PUBLIC_ESLOGAN`, `NEXT_PUBLI
 | `alimentos` | Padaria, Despensa, Bebidas, Kits | Apresentação | O anterior mais ingredientes, tabela nutricional, selos (feito em casa, sem adição de açúcar, sem conservantes) e conteúdo líquido | zonas, retirada |
 | `ropa` | Feminino, Masculino, Infantil, Acessórios | Tamanho | Descrição, cuidados, advertências | envio, retirada |
 | `artesanias` | Têxteis, Cerâmica, Madeira, Presentes | Modelo | Descrição, cuidados, advertências | envio, retirada |
-| `abarrotes` | Despensa, Bebidas, Limpeza, Salgadinhos | Apresentação | O anterior mais ingredientes, tabela nutricional, selos (sem açúcar, sem conservantes) e conteúdo líquido | zonas, retirada |
+| `abarrotes` | Despensa, Bebidas, Limpeza, Petiscos | Apresentação | O anterior mais ingredientes, tabela nutricional, selos (sem açúcar, sem conservantes) e conteúdo líquido | zonas, retirada |
 | `belleza` | Pele, Cabelo, Maquiagem, Kits | Apresentação | O anterior mais ingredientes, selo "sem conservantes" e conteúdo líquido | envio, retirada |
 
 Para acrescentar um nicho, copie um preset em `packages/shared/nichos.ts`. Não é

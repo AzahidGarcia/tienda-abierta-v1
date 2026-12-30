@@ -34,6 +34,7 @@ computadora y en celular.
 14. [Solución de problemas](#14-solución-de-problemas)
 15. [Preguntas frecuentes](#15-preguntas-frecuentes)
 16. [Glosario](#16-glosario)
+17. [Idiomas](#17-idiomas)
 
 ---
 
@@ -977,3 +978,37 @@ dominio y la comisión del proveedor de pago en línea. Detalle en el README.
 | Redeploy | Volver a publicar la tienda para que tome los cambios de variables. |
 | Asistente de IA | El chat del panel que explica cómo usar cada pantalla y ayuda a redactar textos. |
 | `/instalar` | La página del panel que revisa la instalación y crea la primera cuenta. |
+
+---
+
+## 17. Idiomas
+
+La tienda y el panel están en español, inglés, chino, japonés, portugués y
+alemán, con variantes para Latinoamérica, Reino Unido y Portugal.
+
+**Cambiar de idioma.** Elige el tuyo en el selector de idioma:
+
+| Dónde | Dónde está el selector |
+|---|---|
+| Tienda | En el pie de página, abajo de todo. |
+| Panel | Al final del menú, arriba de **Cerrar sesión** (en celular, dentro del menú ☰). También debajo del formulario para entrar al panel y en `/instalar`. |
+
+La página cambia al momento. Tu navegador recuerda la elección por un año
+(cookie `idioma`); en otro navegador o en otro celular hay que elegirlo otra vez.
+Quien todavía no elige ve el idioma de la instalación (`IDIOMA_POR_DEFECTO`) o,
+si no está puesto, español de México.
+
+> [!NOTE]
+> Solo cambian los textos del sistema: botones, menús y avisos. Lo que escribe
+> la gente (productos, textos de **Contenido**, notas de pedidos) se queda como
+> se escribió, y los precios siguen en la moneda de la tienda. Los correos de
+> cuenta y el aviso de Slack van en el idioma de la instalación.
+
+**Corregir una traducción.** Las traducciones se hicieron con ayuda de IA y
+todavía no las revisa una persona nativa. Si un texto suena raro o está mal:
+
+1. Abre un issue en GitHub con el idioma, la pantalla, el texto que ves y cómo
+   debería decir.
+2. Si sabes editar archivos, los textos de las pantallas están en
+   `packages/shared/idiomas/<idioma>.json` y los de este manual en `docs/<idioma>/`.
+   Los pasos están en el [manual técnico](manual-tecnico.md#20-idiomas).

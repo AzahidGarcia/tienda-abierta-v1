@@ -1,4 +1,4 @@
-<!-- fuente: docs/manual-tecnico.md 16d451ce9438 -->
+<!-- fuente: docs/manual-tecnico.md 31f2dcc217dc -->
 # Technisches Handbuch · Tienda Abierta
 
 [Español](../manual-tecnico.md) · [English](../en/manual-tecnico.md) · [简体中文](../zh-CN/manual-tecnico.md) · [日本語](../ja/manual-tecnico.md) · [Português](../pt-BR/manual-tecnico.md) · **Deutsch**
@@ -33,7 +33,8 @@ Code kennst. Der Alltag (Shop und Verwaltungsbereich) steht im [Benutzerhandbuch
 17. [Erscheinungsbild: Themen und Design-Tokens](#17-erscheinungsbild-themen-und-design-tokens)
 18. [So bittest du eine KI um Hilfe beim Bearbeiten oder Anpassen an dein Geschäft](#18-so-bittest-du-eine-ki-um-hilfe-beim-bearbeiten-oder-anpassen-an-dein-geschäft)
 19. [KI-Assistent](#19-ki-assistent)
-20. [Voraussetzungen und kompatible Geräte](#voraussetzungen-und-kompatible-geräte-übersicht)
+20. [Sprachen](#20-sprachen)
+21. [Voraussetzungen und kompatible Geräte](#voraussetzungen-und-kompatible-geräte-übersicht)
 
 ### Schnelleinstieg: Wo fange ich an?
 
@@ -1246,6 +1247,43 @@ nichts programmieren: Nimm `openai` mit seiner `ASISTENTE_URL`. Wenn nicht:
    nimm ihn in `configs` auf, damit ihn die Tests zu Werkzeugen und Schlüsseln abdecken.
 5. Dokumentiere ihn in `backoffice/.env.example` und in diesem Abschnitt.
 6. `npm test`, `npm run type-check` und `npm run mapa:check` (schlägt das fehl: `npm run mapa`).
+
+---
+
+## 20. Sprachen
+
+Beide Apps, die Handbücher und das README gibt es auf Spanisch (Original),
+Englisch, vereinfachtem Chinesisch, Japanisch, brasilianischem Portugiesisch und
+Deutsch, dazu die kurzen Varianten `es-419`, `en-GB` und `pt-PT`. Die vollständige
+Anleitung steht in [scripts/idiomas/README.md](../../scripts/idiomas/README.md).
+
+**Welche Sprache verwendet wird**, in dieser Reihenfolge:
+
+1. Die, die jemand in der Auswahl gewählt hat (Fußzeile des Shops; Menü,
+   Anmeldeseite und `/instalar` des Verwaltungsbereichs). Sie wird ein Jahr lang
+   im Cookie `idioma` des Browsers gespeichert, für die Domain der jeweiligen App.
+2. Ohne Auswahl `IDIOMA_POR_DEFECTO`: `es-MX`, `es-419`, `en`, `en-GB`,
+   `zh-CN`, `ja`, `pt-BR`, `pt-PT` oder `de`. Ein unbekannter Wert wird ignoriert.
+3. Wenn auch der fehlt, `es-MX`.
+
+Die Sprache wird nicht aus dem Browser abgeleitet. Setz in Shop und
+Verwaltungsbereich denselben Wert für `IDIOMA_POR_DEFECTO` und veröffentliche
+beide nach einer Änderung neu; der Wert legt auch die Sprache der
+Slack-Benachrichtigung fest. Konto-E-Mails kommen aus der Supabase-Vorlage
+([docs/correos/README.md](correos/README.md)). Währung und Zeitzone ändern sich
+nicht mit der Sprache.
+
+**Eine Übersetzung korrigieren.**
+
+- Oberfläche: Such den Text in `packages/shared/idiomas/<LANG>.json`. Der
+  Schlüssel ist der spanische Text (was nach `||` steht, ist Kontext); ändere nur
+  den Wert und lass `{variables}` und die Markierungen `<1>…</1>` unverändert.
+  `es-419`, `en-GB` und `pt-PT` enthalten nur das Abweichende und erben den Rest.
+  Danach `npm run idiomas:revisa` ausführen.
+- Handbücher und README: Korrigiere `docs/<idioma>/…` oder `README.<idioma>.md` und
+  versiegle die Datei mit `node scripts/idiomas/revisa-idiomas.mjs <archivo> --sellar`.
+- Wenn du es nicht selbst ändern willst, eröffne ein Issue mit Sprache, Seite,
+  aktuellem Text und deinem Vorschlag.
 
 ---
 

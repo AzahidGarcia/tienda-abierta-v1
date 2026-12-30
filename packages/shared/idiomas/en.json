@@ -123,7 +123,7 @@
   "Color: {etiqueta}": "Color: {etiqueta}",
   "Colores": "Colors",
   "Compra sin cuenta": "Guest purchase",
-  "Compra única": "One-time purchase",
+  "Compra única": "One-time",
   "Con los datos de tu negocio. Recuerda que lo revise un abogado.": "With your business details. Remember to have a lawyer review it.",
   "Con quien hace la entrega, solo lo necesario para llevar tu pedido. Usamos proveedores de tecnología que guardan la información por nuestra cuenta (base de datos, alojamiento y avisos internos de nuevos pedidos); algunos pueden estar fuera de México. No vendemos ni cedemos tus datos.": "With whoever makes the delivery, only what is needed to bring you your order. We use technology providers that store the information on our behalf (database, hosting and internal new order alerts); some may be outside Mexico. We don't sell or transfer your data.",
   "Con quién se comparten": "Who it is shared with",
@@ -796,5 +796,8 @@
   "✓ Configuración guardada": "✓ Settings saved",
   "✓ Descuento aplicado: −{monto}": "✓ Discount applied: −{monto}",
   "✓ Guardado": "✓ Saved",
-  "✓ Perfil actualizado correctamente.": "✓ Profile updated."
+  "✓ Perfil actualizado correctamente.": "✓ Profile updated.",
+  "Página no encontrada": "Page not found",
+  "Esta página no existe o ya no está disponible.": "This page doesn't exist or is no longer available.",
+  "Volver al panel": "Back to the panel"
 }

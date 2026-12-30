@@ -1,11 +1,11 @@
-<!-- fuente: README.md a2b91202ecf3 -->
+<!-- fuente: README.md 8f0f01d479cb -->
 # Tienda Abierta
 
 [Español](README.md) · [English](README.en.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · [Português](README.pt-BR.md) · **Deutsch**
 
-> Die Handbücher gibt es schon auf Deutsch. Die Oberfläche der App und die Screenshots
-> sind vorerst noch auf Spanisch. Klingt hier etwas schief? Dann eröffne bitte ein
-> Issue mit deinem Korrekturvorschlag.
+> App und Handbücher gibt es jetzt auf Deutsch; die Sprache wählst du in der App.
+> Die Screenshots sind vorerst noch auf Spanisch. Klingt hier etwas schief? Dann
+> eröffne bitte ein Issue mit deinem Korrekturvorschlag.
 
 ![Ein Laden um die Ecke mit seinem Katalog auf dem Handy, daneben die Bestellübersicht mit Beispieldaten](docs/img/portada.png)
 

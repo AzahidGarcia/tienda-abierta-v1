@@ -1,9 +1,9 @@
-<!-- fuente: README.md a2b91202ecf3 -->
+<!-- fuente: README.md 8f0f01d479cb -->
 # Tienda Abierta
 
 [Español](README.md) · **English** · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · [Português](README.pt-BR.md) · [Deutsch](README.de.md)
 
-> The manuals are available in English. The app's screens and the screenshots are still in Spanish for now. If something reads oddly, open an issue with your correction.
+> The app and the manuals are now in English; you choose the language in the app. The screenshots are still in Spanish. If something reads oddly, open an issue with your correction.
 
 ![A neighborhood shop with its catalog on a phone, next to the orders panel with sample data](docs/img/portada.png)
 

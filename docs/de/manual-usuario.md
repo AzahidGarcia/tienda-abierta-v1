@@ -1,4 +1,4 @@
-<!-- fuente: docs/manual-usuario.md 9c1d65030f9a -->
+<!-- fuente: docs/manual-usuario.md 6b0ceb825e6f -->
 # Benutzerhandbuch · Tienda Abierta
 
 [Español](../manual-usuario.md) · [English](../en/manual-usuario.md) · [简体中文](../zh-CN/manual-usuario.md) · [日本語](../ja/manual-usuario.md) · [Português](../pt-BR/manual-usuario.md) · **Deutsch**
@@ -38,6 +38,7 @@ Screenshots des laufenden Systems am Computer und am Handy.
 14. [Problemlösung](#14-problemlösung)
 15. [Häufige Fragen](#15-häufige-fragen)
 16. [Glossar](#16-glossar)
+17. [Sprachen](#17-sprachen)
 
 ---
 
@@ -185,7 +186,7 @@ Die Startseite stellt den Shop vor und führt dich zu **Produkte ansehen** oder
 
 Unter **Produkte** filterst du nach Typ (im Beispiel: Lebensmittel, Getränke und
 Pakete), unter **Kategorien** siehst du jede Gruppe für sich. Auf den Produktkarten
-steht **Nur noch wenige**, wenn der Bestand knapp wird.
+steht **Wenige übrig**, wenn der Bestand knapp wird.
 
 ![Produktkatalog](../img/escritorio/tienda-catalogo.png)
 
@@ -457,7 +458,7 @@ ausverkauft ist.
 
 ![Bestand](../img/escritorio/panel-inventario.png)
 
-**Korrigieren** öffnet ein Fenster, in dem du Einheiten dazu- oder abbuchst:
+**Anpassen** öffnet ein Fenster, in dem du Einheiten dazu- oder abbuchst:
 
 ![Bestand korrigieren](../img/escritorio/panel-inventario-ajustar.png)
 
@@ -801,9 +802,9 @@ sequenceDiagram
 ### Ablauf D: Neue Ware aus der Produktion
 
 1. Von der **hausgemachten Granola** sind noch 3 Beutel da, und das Dashboard zeigt die Warnung.
-2. Unter **Bestand** tippt Mariana bei der Granola auf **Korrigieren**, bucht 30 dazu und
+2. Unter **Bestand** tippt Mariana bei der Granola auf **Anpassen**, bucht 30 dazu und
    schreibt „Produktion vom Montag“.
-3. Die Warnung verschwindet, und im Shop steht beim Produkt nicht mehr **Nur noch wenige**.
+3. Die Warnung verschwindet, und im Shop steht beim Produkt nicht mehr **Wenige übrig**.
 
 ---
 
@@ -1000,3 +1001,38 @@ Details im README.
 | Redeploy | Den Shop neu veröffentlichen, damit er geänderte Variablen übernimmt. |
 | KI-Assistent | Der Chat im Verwaltungsbereich, der jede Seite erklärt und beim Formulieren von Texten hilft. |
 | `/instalar` | Die Seite im Verwaltungsbereich, die die Installation prüft und das erste Konto anlegt. |
+
+---
+
+## 17. Sprachen
+
+Shop und Verwaltungsbereich gibt es auf Spanisch, Englisch, Chinesisch, Japanisch,
+Portugiesisch und Deutsch, dazu Varianten für Lateinamerika, Großbritannien und Portugal.
+
+**Sprache wechseln.** Wähl deine Sprache in der Sprachauswahl:
+
+| Wo | Wo die Auswahl ist |
+|---|---|
+| Shop | In der Fußzeile, ganz unten. |
+| Verwaltungsbereich | Unten im Menü, über **Abmelden** (auf dem Handy im Menü ☰). Außerdem unter dem Anmeldeformular des Verwaltungsbereichs und auf `/instalar`. |
+
+Die Seite wechselt sofort. Dein Browser merkt sich die Auswahl ein Jahr lang
+(Cookie `idioma`); in einem anderen Browser oder auf einem anderen Handy musst du
+sie noch einmal treffen. Wer noch nichts gewählt hat, sieht die Sprache der
+Installation (`IDIOMA_POR_DEFECTO`) oder, wenn sie nicht gesetzt ist, mexikanisches Spanisch.
+
+> [!NOTE]
+> Es ändern sich nur die Texte des Systems: Buttons, Menüs und Hinweise. Was
+> Menschen schreiben (Produkte, Texte unter **Inhalte**, Notizen zu Bestellungen),
+> bleibt so, wie es geschrieben wurde, und die Preise bleiben in der Währung des
+> Shops. Konto-E-Mails und die Slack-Benachrichtigung kommen in der Sprache der Installation.
+
+**Eine Übersetzung korrigieren.** Die Übersetzungen sind mit Hilfe von KI
+entstanden und wurden noch von keiner Muttersprachlerin und keinem Muttersprachler
+geprüft. Wenn ein Text seltsam klingt oder falsch ist:
+
+1. Eröffne auf GitHub ein Issue mit Sprache, Seite, dem Text, den du siehst, und
+   wie er lauten sollte.
+2. Wenn du Dateien bearbeiten kannst: Die Texte der Oberfläche stehen in
+   `packages/shared/idiomas/<idioma>.json`, die dieses Handbuchs in `docs/<idioma>/`.
+   Die Schritte stehen im [technischen Handbuch](manual-tecnico.md#20-sprachen).

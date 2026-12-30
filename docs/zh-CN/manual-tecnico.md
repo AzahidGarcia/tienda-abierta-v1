@@ -1,4 +1,4 @@
-<!-- fuente: docs/manual-tecnico.md 16d451ce9438 -->
+<!-- fuente: docs/manual-tecnico.md 31f2dcc217dc -->
 # 技术手册 · Tienda Abierta
 
 [Español](../manual-tecnico.md) · [English](../en/manual-tecnico.md) · **简体中文** · [日本語](../ja/manual-tecnico.md) · [Português](../pt-BR/manual-tecnico.md) · [Deutsch](../de/manual-tecnico.md)
@@ -28,7 +28,8 @@
 17. [外观：主题与设计 token](#17-外观主题与设计-token)
 18. [怎么请 AI 帮你修改，或适配你的生意](#18-怎么请-ai-帮你修改或适配你的生意)
 19. [AI 助手](#19-ai-助手)
-20. [系统要求与兼容设备](#系统要求与兼容设备概要)
+20. [语言](#20-语言)
+21. [系统要求与兼容设备](#系统要求与兼容设备概要)
 
 ### 快速路线：我该从哪里开始？
 
@@ -1020,6 +1021,26 @@ flowchart TD
 4. 在 `asistente.test.ts` 里测试它的请求格式和响应读取，并把它加到 `configs`，让工具和密钥的测试覆盖到它。
 5. 在 `backoffice/.env.example` 和本节里写上说明。
 6. 运行 `npm test`、`npm run type-check` 和 `npm run mapa:check`（如果失败，运行 `npm run mapa`）。
+
+---
+
+## 20. 语言
+
+两个应用、手册和 README 都有西班牙语（原文）、英语、简体中文、日语、巴西葡萄牙语和德语版本，另有简短的变体 `es-419`、`en-GB` 和 `pt-PT`。完整说明见 [scripts/idiomas/README.md](../../scripts/idiomas/README.md)。
+
+**使用哪种语言**，按以下顺序决定：
+
+1. 用户在选择器里选的语言（网店的页脚；面板的菜单、登录页和 `/instalar`）。它保存在浏览器的 cookie `idioma` 里一年，每个应用的域名各存一份。
+2. 如果没有选，就用 `IDIOMA_POR_DEFECTO`：`es-MX`、`es-419`、`en`、`en-GB`、`zh-CN`、`ja`、`pt-BR`、`pt-PT` 或 `de`。无法识别的值会被忽略。
+3. 如果也没有设定，就用 `es-MX`。
+
+不会根据浏览器自动判断。网店和面板要设置相同的 `IDIOMA_POR_DEFECTO`，修改后需要重新部署；它也决定 Slack 通知的语言。账号邮件来自 Supabase 的模板（[docs/correos/README.md](correos/README.md)）。货币和时区不随语言改变。
+
+**修正翻译。**
+
+- 界面：在 `packages/shared/idiomas/<LANG>.json` 里找到这段文字。键是西班牙语原文（`||` 后面的是上下文）；只改值，不要动 `{variables}` 和 `<1>…</1>` 标记。`es-419`、`en-GB` 和 `pt-PT` 只包含不同的部分，其余沿用上级语言。改完运行 `npm run idiomas:revisa`。
+- 手册和 README：修改 `docs/<idioma>/…` 或 `README.<idioma>.md`，再运行 `node scripts/idiomas/revisa-idiomas.mjs <archivo> --sellar` 更新校验标记。
+- 如果你不打算自己改，就提一个 issue，写明语言、页面、现在的文字和你的建议。
 
 ---
 

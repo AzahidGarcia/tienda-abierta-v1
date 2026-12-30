@@ -1,4 +1,4 @@
-<!-- fuente: docs/manual-tecnico.md 16d451ce9438 -->
+<!-- fuente: docs/manual-tecnico.md 31f2dcc217dc -->
 # Technical manual · Tienda Abierta
 
 [Español](../manual-tecnico.md) · **English** · [简体中文](../zh-CN/manual-tecnico.md) · [日本語](../ja/manual-tecnico.md) · [Português](../pt-BR/manual-tecnico.md) · [Deutsch](../de/manual-tecnico.md)
@@ -32,7 +32,8 @@ covered in the [user manual](manual-usuario.md).
 17. [Appearance: themes and design tokens](#17-appearance-themes-and-design-tokens)
 18. [How to ask an AI to help you edit it or adapt it to your business](#18-how-to-ask-an-ai-to-help-you-edit-it-or-adapt-it-to-your-business)
 19. [AI assistant](#19-ai-assistant)
-20. [Requirements and supported devices](#requirements-and-supported-devices-summary)
+20. [Languages](#20-languages)
+21. [Requirements and supported devices](#requirements-and-supported-devices-summary)
 
 ### Quick route: where do I start?
 
@@ -1229,6 +1230,41 @@ code: use `openai` with its `ASISTENTE_URL`. If not:
    add it to `configs` so the tests for tools and keys cover it.
 5. Document it in `backoffice/.env.example` and in this section.
 6. `npm test`, `npm run type-check` and `npm run mapa:check` (if it fails, `npm run mapa`).
+
+---
+
+## 20. Languages
+
+Both apps, the manuals and the README are available in Spanish (the original),
+English, Simplified Chinese, Japanese, Brazilian Portuguese and German, plus the
+short variants `es-419`, `en-GB` and `pt-PT`. The full guide is in
+[scripts/idiomas/README.md](../../scripts/idiomas/README.md).
+
+**Which language is used**, in this order:
+
+1. The one the person picked in the selector (the store's footer; the panel's
+   menu, sign-in page and `/instalar`). It's kept for a year in the browser's
+   `idioma` cookie, for each app's domain.
+2. If they haven't picked one, `IDIOMA_POR_DEFECTO`: `es-MX`, `es-419`, `en`, `en-GB`,
+   `zh-CN`, `ja`, `pt-BR`, `pt-PT` or `de`. A value that isn't recognized is ignored.
+3. If that isn't set either, `es-MX`.
+
+It isn't guessed from the browser. Set the same `IDIOMA_POR_DEFECTO` in the store
+and in the panel, and redeploy after changing it; it also sets the language of the
+Slack notification. Account emails come from the Supabase template
+([docs/correos/README.md](correos/README.md)). Currency and time zone don't
+change with the language.
+
+**Fixing a translation.**
+
+- Screens: find the text in `packages/shared/idiomas/<LANG>.json`. The key is
+  the Spanish text (whatever comes after `||` is context); change only the
+  value, without touching `{variables}` or `<1>…</1>` tags. `es-419`, `en-GB` and `pt-PT`
+  only hold what differs and inherit the rest. Then run `npm run idiomas:revisa`.
+- Manuals and README: fix `docs/<idioma>/…` or `README.<idioma>.md` and seal it with
+  `node scripts/idiomas/revisa-idiomas.mjs <archivo> --sellar`.
+- If you're not going to change it yourself, open an issue with the language,
+  the screen, the current text and your suggestion.
 
 ---
 

@@ -200,7 +200,7 @@
   "Descuento": "优惠",
   "Descuento ({codigo})": "优惠（{codigo}）",
   "Descuento para suscriptores (%)": "订阅顾客折扣（%）",
-  "Desde||fecha de registro": "注册时间",
+  "Desde||fecha de registro": "注册于",
   "Deshacer cambios": "撤销修改",
   "Despensa": "食材",
   "Despensa, limpieza y antojos. Pide en línea y recoge o recibe en tu colonia.": "食材、清洁用品和零食。在线下单，到店自提或送到你的街区。",
@@ -710,7 +710,7 @@
   "Un punto de partida completo. Después puedes ajustar cada detalle.": "一套完整的起点，之后可以调整每个细节。",
   "Uno o más productos no están disponibles.": "有一件或多件商品已下架。",
   "Usa número positivo para agregar, negativo para quitar": "正数是增加，负数是减少",
-  "Usos": "使用次数",
+  "Usos": "已用",
   "Valor * <1>(%)</1>": "面额 * <1>（%）</1>",
   "Valor * <1>(MXN)</1>": "面额 * <1>（MXN）</1>",
   "Variables de Supabase": "Supabase 变量",
@@ -791,5 +791,8 @@
   "✓ Configuración guardada": "✓ 设置已保存",
   "✓ Descuento aplicado: −{monto}": "✓ 已使用优惠券：−{monto}",
   "✓ Guardado": "✓ 已保存",
-  "✓ Perfil actualizado correctamente.": "✓ 个人资料已更新。"
+  "✓ Perfil actualizado correctamente.": "✓ 个人资料已更新。",
+  "Página no encontrada": "找不到页面",
+  "Esta página no existe o ya no está disponible.": "这个页面不存在，或已无法访问。",
+  "Volver al panel": "返回面板"
 }

@@ -29,7 +29,8 @@ y panel) está en el [manual de usuario](manual-usuario.md).
 17. [Apariencia: temas y tokens de diseño](#17-apariencia-temas-y-tokens-de-diseño)
 18. [Cómo pedirle a una IA que te ayude a editarlo o adaptarlo a tu negocio](#18-cómo-pedirle-a-una-ia-que-te-ayude-a-editarlo-o-adaptarlo-a-tu-negocio)
 19. [Asistente de IA](#19-asistente-de-ia)
-20. [Requisitos y dispositivos compatibles](#requisitos-y-dispositivos-compatibles-resumen)
+20. [Idiomas](#20-idiomas)
+21. [Requisitos y dispositivos compatibles](#requisitos-y-dispositivos-compatibles-resumen)
 
 ### Ruta rápida: ¿por dónde empiezo?
 
@@ -1225,6 +1226,41 @@ programar: usa `openai` con su `ASISTENTE_URL`. Si no:
    `configs` para que lo cubran las pruebas de herramientas y de llaves.
 5. Documéntalo en `backoffice/.env.example` y en esta sección.
 6. `npm test`, `npm run type-check` y `npm run mapa:check` (si falla, `npm run mapa`).
+
+---
+
+## 20. Idiomas
+
+Las dos apps, los manuales y el README están en español (el original), inglés,
+chino simplificado, japonés, portugués de Brasil y alemán, más variantes cortas
+`es-419`, `en-GB` y `pt-PT`. La guía completa está en
+[scripts/idiomas/README.md](../scripts/idiomas/README.md).
+
+**Qué idioma se usa**, en este orden:
+
+1. El que la persona eligió en el selector (pie de página de la tienda; menú,
+   entrada y `/instalar` del panel). Se guarda un año en la cookie `idioma` del
+   navegador, para el dominio de cada app.
+2. Si no eligió, `IDIOMA_POR_DEFECTO`: `es-MX`, `es-419`, `en`, `en-GB`,
+   `zh-CN`, `ja`, `pt-BR`, `pt-PT` o `de`. Un valor que no se reconoce se ignora.
+3. Si tampoco hay, `es-MX`.
+
+No se deduce del navegador. Pon el mismo `IDIOMA_POR_DEFECTO` en la tienda y en el
+panel y vuelve a desplegar después de cambiarlo; también fija el idioma del aviso
+de Slack. Los correos de cuenta salen de la plantilla de Supabase
+([docs/correos/README.md](correos/README.md)). La moneda y la zona horaria no
+cambian con el idioma.
+
+**Corregir una traducción.**
+
+- Pantallas: busca el texto en `packages/shared/idiomas/<LANG>.json`. La clave es
+  el texto en español (lo que va después de `||` es contexto); cambia solo el
+  valor, sin tocar `{variables}` ni marcas `<1>…</1>`. `es-419`, `en-GB` y `pt-PT`
+  solo traen lo distinto y lo demás lo heredan. Después corre `npm run idiomas:revisa`.
+- Manuales y README: corrige `docs/<idioma>/…` o `README.<idioma>.md` y séllalo con
+  `node scripts/idiomas/revisa-idiomas.mjs <archivo> --sellar`.
+- Si no lo vas a cambiar tú, abre un issue con el idioma, la pantalla, el texto
+  actual y tu propuesta.
 
 ---
 

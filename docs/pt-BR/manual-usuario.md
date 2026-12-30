@@ -1,4 +1,4 @@
-<!-- fuente: docs/manual-usuario.md 9c1d65030f9a -->
+<!-- fuente: docs/manual-usuario.md 6b0ceb825e6f -->
 # Manual do usuário · Tienda Abierta
 
 [Español](../manual-usuario.md) · [English](../en/manual-usuario.md) · [简体中文](../zh-CN/manual-usuario.md) · [日本語](../ja/manual-usuario.md) · **Português** · [Deutsch](../de/manual-usuario.md)
@@ -38,6 +38,7 @@ computador e no celular.
 14. [Solução de problemas](#14-solução-de-problemas)
 15. [Perguntas frequentes](#15-perguntas-frequentes)
 16. [Glossário](#16-glossário)
+17. [Idiomas](#17-idiomas)
 
 ---
 
@@ -241,7 +242,7 @@ desconto antes de pagar. O cupom vale para os produtos, não para o frete.
 | Pagar online agora | Vamos entrar em contato para o pagamento |
 |---|---|
 | ![Pagar online](../img/escritorio/checkout-6-pago-en-linea.png) | ![Escolher SPEI](../img/escritorio/checkout-7-te-contactamos.png) |
-| Só aparece se a loja tiver ativado. O botão diz **Ir para o pagamento** e leva à página segura do Stripe ou do Mercado Pago. Os dados do seu cartão nunca passam pela loja. | Você escolhe PayPal, SPEI (transferência bancária no México) ou OXXO (dinheiro, em uma rede mexicana de lojas de conveniência). O botão diz **Enviar pedido**: nada é cobrado nessa hora, e a loja entra em contato com você. |
+| Só aparece se a loja tiver ativado. O botão diz **Pagar agora** e leva à página segura do Stripe ou do Mercado Pago. Os dados do seu cartão nunca passam pela loja. | Você escolhe PayPal, SPEI (transferência bancária no México) ou OXXO (dinheiro, em uma rede mexicana de lojas de conveniência). O botão diz **Enviar pedido**: nada é cobrado nessa hora, e a loja entra em contato com você. |
 
 Você também pode deixar **Observações** (por exemplo, "tocar a campainha duas vezes").
 
@@ -662,7 +663,7 @@ muda as categorias, as palavras do formulário e as seções da página do produ
 | `alimentos` | Padaria, Despensa, Bebidas, Kits | Apresentação | Ingredientes, tabela nutricional, selos, conteúdo líquido, advertências | Zonas, retirada |
 | `ropa` | Feminino, Masculino, Infantil, Acessórios | Tamanho | Advertências | Envio, retirada |
 | `artesanias` | Têxteis, Cerâmica, Madeira, Presentes | Modelo | Advertências | Envio, retirada |
-| `abarrotes` | Despensa, Bebidas, Limpeza, Salgadinhos | Apresentação | Ingredientes, tabela nutricional, selos, conteúdo líquido, advertências | Zonas, retirada |
+| `abarrotes` | Despensa, Bebidas, Limpeza, Petiscos | Apresentação | Ingredientes, tabela nutricional, selos, conteúdo líquido, advertências | Zonas, retirada |
 | `belleza` | Pele, Cabelo, Maquiagem, Kits | Apresentação | Ingredientes, selos, conteúdo líquido, advertências | Envio, retirada |
 
 Em todos os tipos, a página do produto também mostra a descrição e **Modo de uso e cuidados**,
@@ -981,3 +982,37 @@ domínio e a taxa do provedor de pagamento online. Detalhes no README.
 | Redeploy | Publicar a loja de novo para que ela use as variáveis alteradas. |
 | Assistente de IA | O chat do painel que explica como usar cada tela e ajuda a redigir textos. |
 | `/instalar` | A página do painel que confere a instalação e cria a primeira conta. |
+
+---
+
+## 17. Idiomas
+
+A loja e o painel estão em espanhol, inglês, chinês, japonês, português e
+alemão, com variantes para a América Latina, o Reino Unido e Portugal.
+
+**Mudar de idioma.** Escolha o seu no seletor de idioma:
+
+| Onde | Onde fica o seletor |
+|---|---|
+| Loja | No rodapé, bem no fim da página. |
+| Painel | No fim do menu, acima de **Sair** (no celular, dentro do menu ☰). Também abaixo do formulário de entrada do painel e em `/instalar`. |
+
+A página muda na hora. O navegador lembra a sua escolha por um ano
+(cookie `idioma`); em outro navegador ou em outro celular, é preciso escolher de
+novo. Quem ainda não escolheu vê o idioma da instalação (`IDIOMA_POR_DEFECTO`)
+ou, se ele não estiver definido, espanhol do México.
+
+> [!NOTE]
+> Só mudam os textos do sistema: botões, menus e avisos. O que as pessoas
+> escrevem (produtos, textos de **Conteúdo**, observações dos pedidos) fica como
+> foi escrito, e os preços continuam na moeda da loja. Os e-mails de conta e o
+> aviso do Slack vão no idioma da instalação.
+
+**Corrigir uma tradução.** As traduções foram feitas com ajuda de IA e ainda
+não foram revisadas por um falante nativo. Se um texto soar estranho ou estiver errado:
+
+1. Abra uma issue no GitHub com o idioma, a tela, o texto que você vê e como
+   deveria ficar.
+2. Se você sabe editar arquivos, os textos das telas estão em
+   `packages/shared/idiomas/<idioma>.json` e os deste manual em `docs/<idioma>/`.
+   O passo a passo está no [manual técnico](manual-tecnico.md#20-idiomas).

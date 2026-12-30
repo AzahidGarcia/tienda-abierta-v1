@@ -1516,6 +1516,12 @@
       "backoffice/components/apariencia/editor-apariencia.tsx"
     ]
   },
+  "Esta página no existe o ya no está disponible.": {
+    "archivos": [
+      "backoffice/app/not-found.tsx",
+      "storefront/app/not-found.tsx"
+    ]
+  },
   "Estado": {
     "archivos": [
       "backoffice/app/(dashboard)/coupons/page.tsx",
@@ -3004,6 +3010,12 @@
       "storefront/app/aviso-de-privacidad/page.tsx"
     ]
   },
+  "Página no encontrada": {
+    "archivos": [
+      "backoffice/app/not-found.tsx",
+      "storefront/app/not-found.tsx"
+    ]
+  },
   "Quitar del carrito": {
     "archivos": [
       "storefront/components/cart/cart-drawer.tsx"
@@ -3746,6 +3758,7 @@
     "archivos": [
       "backoffice/components/apariencia/editor-apariencia.tsx",
       "storefront/app/account/orders/page.tsx",
+      "storefront/app/not-found.tsx",
       "storefront/app/page.tsx",
       "storefront/components/cart/cart-drawer.tsx",
       "storefront/components/checkout/checkout-form.tsx"
@@ -3800,6 +3813,11 @@
   "Volver a la tienda": {
     "archivos": [
       "storefront/app/pago/cancelado/page.tsx"
+    ]
+  },
+  "Volver al panel": {
+    "archivos": [
+      "backoffice/app/not-found.tsx"
     ]
   },
   "Volver al tema original": {
