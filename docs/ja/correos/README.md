@@ -1,4 +1,4 @@
-<!-- fuente: docs/correos/README.md ab2bf072bfbb -->
+<!-- fuente: docs/correos/README.md 075e1da64f21 -->
 # スペイン語のメールテンプレート
 
 [Español](../../correos/README.md) · [English](../../en/correos/README.md) · [简体中文](../../zh-CN/correos/README.md) · **日本語** · [Português](../../pt-BR/correos/README.md) · [Deutsch](../../de/correos/README.md)
@@ -15,6 +15,14 @@
    - **Redirect URLs**：`https://tu-tienda.mx/**`と`https://panel.tu-tienda.mx/**`を追加します（開発用には`http://localhost:3000/**`と`http://localhost:3001/**`も）。
 
 手順4をしないと、Supabaseが移動先を*Site URL*に置き換えてしまい、リンクが正しく動きません。
+
+## ほかの言語で送る
+
+Supabase のテンプレートは全員共通の 1 つだけなので、メールはストアのデフォルト言語で届きます。ほかの言語にするには：
+
+```bash
+node scripts/idiomas/genera-correos.mjs en   # docs/correos/en/ に書き出し、件名を表示します
+```
 
 ## 仕組み
 

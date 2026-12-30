@@ -1,4 +1,4 @@
-<!-- fuente: docs/correos/README.md ab2bf072bfbb -->
+<!-- fuente: docs/correos/README.md 075e1da64f21 -->
 # 西班牙语邮件模板
 
 [Español](../../correos/README.md) · [English](../../en/correos/README.md) · **简体中文** · [日本語](../../ja/correos/README.md) · [Português](../../pt-BR/correos/README.md) · [Deutsch](../../de/correos/README.md)
@@ -15,6 +15,14 @@
    - **Redirect URLs**：添加 `https://tu-tienda.mx/**` 和 `https://panel.tu-tienda.mx/**`（开发环境再加上 `http://localhost:3000/**`、`http://localhost:3001/**`）。
 
 如果跳过第 4 步，Supabase 会把跳转地址换成 *Site URL*，链接就坏了。
+
+## 换成其他语言
+
+Supabase 对所有人只用一套模板，所以邮件会用商店的默认语言发送。想换成其他语言：
+
+```bash
+node scripts/idiomas/genera-correos.mjs en   # 写入 docs/correos/en/ 并给出邮件主题
+```
 
 ## 为什么能用
 

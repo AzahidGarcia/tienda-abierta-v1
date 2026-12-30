@@ -1,4 +1,4 @@
-<!-- fuente: docs/correos/README.md ab2bf072bfbb -->
+<!-- fuente: docs/correos/README.md 075e1da64f21 -->
 # Modelos de e-mail em espanhol
 
 [Español](../../correos/README.md) · [English](../../en/correos/README.md) · [简体中文](../../zh-CN/correos/README.md) · [日本語](../../ja/correos/README.md) · **Português** · [Deutsch](../../de/correos/README.md)
@@ -24,6 +24,15 @@ computador e abre no celular).
      (e `http://localhost:3000/**`, `http://localhost:3001/**` para desenvolvimento).
 
 Sem o passo 4, o Supabase troca o destino pela *Site URL* e o link fica quebrado.
+
+## Em outro idioma
+
+O Supabase usa um único modelo para todo mundo, então os e-mails saem no idioma
+padrão da loja. Para tê-los em outro:
+
+```bash
+node scripts/idiomas/genera-correos.mjs en   # grava em docs/correos/en/ e mostra o assunto
+```
 
 ## Por que funcionam
 

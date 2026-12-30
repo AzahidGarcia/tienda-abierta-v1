@@ -1,4 +1,4 @@
-<!-- fuente: docs/correos/README.md ab2bf072bfbb -->
+<!-- fuente: docs/correos/README.md 075e1da64f21 -->
 # E-Mail-Vorlagen auf Spanisch
 
 [Español](../../correos/README.md) · [English](../../en/correos/README.md) · [简体中文](../../zh-CN/correos/README.md) · [日本語](../../ja/correos/README.md) · [Português](../../pt-BR/correos/README.md) · **Deutsch**
@@ -24,6 +24,15 @@ Beispiel, wenn jemand den Link am Computer anfordert und ihn am Handy öffnet).
      (für die Entwicklung auch `http://localhost:3000/**` und `http://localhost:3001/**`).
 
 Ohne Schritt 4 ersetzt Supabase das Ziel durch die *Site URL*, und der Link funktioniert nicht.
+
+## In einer anderen Sprache
+
+Supabase nutzt eine einzige Vorlage für alle, deshalb gehen die E-Mails in der
+Standardsprache des Shops raus. Für eine andere Sprache:
+
+```bash
+node scripts/idiomas/genera-correos.mjs en   # schreibt docs/correos/en/ und nennt den Betreff
+```
 
 ## Warum das funktioniert
 

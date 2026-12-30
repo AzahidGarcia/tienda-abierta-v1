@@ -1,4 +1,4 @@
-<!-- fuente: docs/correos/README.md ab2bf072bfbb -->
+<!-- fuente: docs/correos/README.md 075e1da64f21 -->
 # Email templates in Spanish
 
 [Español](../../correos/README.md) · **English** · [简体中文](../../zh-CN/correos/README.md) · [日本語](../../ja/correos/README.md) · [Português](../../pt-BR/correos/README.md) · [Deutsch](../../de/correos/README.md)
@@ -21,6 +21,15 @@ open it on their phone).
      (plus `http://localhost:3000/**` and `http://localhost:3001/**` for development).
 
 Without step 4, Supabase replaces the destination with the *Site URL* and the link is broken.
+
+## In another language
+
+Supabase uses a single template for everyone, so the emails go out in the store's
+default language. To get them in another one:
+
+```bash
+node scripts/idiomas/genera-correos.mjs en   # writes docs/correos/en/ and tells you the subject
+```
 
 ## Why they work
 
