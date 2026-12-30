@@ -2,14 +2,15 @@ import { createClient } from '@/lib/supabase/server'
 import { siteConfig } from '@tienda/shared/site-config'
 import { redirect } from 'next/navigation'
 import { formatCurrency } from '@tienda/shared/dinero'
-import type { Metadata } from 'next'
 import Link from 'next/link'
+import { leerTraductor, tituloTraducido } from '@tienda/shared/idiomas-servidor'
+import { marca } from '@tienda/shared/idiomas'
 
-export const metadata: Metadata = { title: 'Mis pedidos' }
+export const generateMetadata = tituloTraducido(marca('Mis pedidos'))
 
 const STATUS_LABEL: Record<string, string> = {
-  pending: 'Pendiente', confirmed: 'Confirmado', preparing: 'Preparando',
-  ready: 'Listo para entregar', delivered: 'Entregado', cancelled: 'Cancelado',
+  pending: marca('Pendiente'), confirmed: marca('Confirmado'), preparing: marca('Preparando'),
+  ready: marca('Listo para entregar'), delivered: marca('Entregado'), cancelled: marca('Cancelado'),
 }
 const STATUS_COLOR: Record<string, string> = {
   pending: 'text-yellow-600 bg-yellow-50',
@@ -21,6 +22,7 @@ const STATUS_COLOR: Record<string, string> = {
 }
 
 export default async function OrdersPage() {
+  const { t, locale } = await leerTraductor()
   const supabase = await createClient()
   const { data: { user } } = await supabase.auth.getUser()
   if (!user) redirect('/account/login')
@@ -37,15 +39,15 @@ export default async function OrdersPage() {
   return (
     <main className="pt-24 pb-16 px-4 max-w-3xl mx-auto">
       <div className="flex items-center gap-4 mb-8">
-        <Link href="/account" className="text-gray-400 hover:text-brand-ink transition-colors text-sm">← Cuenta</Link>
-        <h1 className="font-display text-3xl text-brand-ink font-semibold">Mis pedidos</h1>
+        <Link href="/account" className="text-gray-400 hover:text-brand-ink transition-colors text-sm">{t('← Cuenta')}</Link>
+        <h1 className="font-display text-3xl text-brand-ink font-semibold">{t('Mis pedidos')}</h1>
       </div>
 
       {(!orders || orders.length === 0) ? (
         <div className="text-center py-16">
-          <p className="text-gray-400 mb-4">Aún no tienes pedidos.</p>
+          <p className="text-gray-400 mb-4">{t('Aún no tienes pedidos.')}</p>
           <Link href="/products" className="bg-brand-accent text-white px-5 py-2.5 rounded-tema font-semibold text-sm hover:bg-brand-accent/90 transition-colors">
-            Ver productos
+            {t('Ver productos')}
           </Link>
         </div>
       ) : (
@@ -53,7 +55,7 @@ export default async function OrdersPage() {
           {orders.map(order => {
             const items = (order.order_items ?? []) as any[]
             const PAYMENT_LABEL: Record<string, string> = {
-              stripe: 'Tarjeta', mercadopago: 'MercadoPago', spei: 'SPEI', oxxo: 'OXXO', paypal: 'PayPal',
+              stripe: t('Tarjeta'), mercadopago: 'MercadoPago', spei: 'SPEI', oxxo: 'OXXO', paypal: 'PayPal',
             }
             return (
               <a key={order.id} href={`/account/orders/${order.id}`} className="block bg-white border-2 border-brand-muted rounded-tema p-5 hover:border-brand-accent transition-colors group">
@@ -61,12 +63,12 @@ export default async function OrdersPage() {
                   <div>
                     <p className="font-mono font-bold text-brand-ink">{order.order_number}</p>
                     <p className="text-xs text-gray-400 mt-0.5">
-                      {new Date(order.created_at).toLocaleDateString('es-MX', { year: 'numeric', month: 'long', day: 'numeric' })}
+                      {new Date(order.created_at).toLocaleDateString(locale, { year: 'numeric', month: 'long', day: 'numeric' })}
                     </p>
                   </div>
                   <div className="text-right">
                     <span className={`text-xs font-bold px-2.5 py-1 rounded-full ${STATUS_COLOR[order.status] ?? 'bg-gray-50 text-gray-500'}`}>
-                      {STATUS_LABEL[order.status] ?? order.status}
+                      {t(STATUS_LABEL[order.status] ?? order.status)}
                     </span>
                   </div>
                 </div>
@@ -84,7 +86,7 @@ export default async function OrdersPage() {
                     )
                   })}
                   {items.length > 3 && (
-                    <p className="text-xs text-gray-400 pl-4">+{items.length - 3} más</p>
+                    <p className="text-xs text-gray-400 pl-4">{t('+{n} más', { n: items.length - 3 })}</p>
                   )}
                 </div>
 
@@ -93,8 +95,8 @@ export default async function OrdersPage() {
                     {order.payment_method ? PAYMENT_LABEL[order.payment_method] ?? order.payment_method : '—'}
                   </p>
                   <div className="flex items-center gap-3">
-                    <p className="font-bold text-brand-ink">{formatCurrency(order.total_cents)}</p>
-                    <span className="text-brand-accent text-xs font-bold group-hover:underline">Ver →</span>
+                    <p className="font-bold text-brand-ink">{formatCurrency(order.total_cents, locale)}</p>
+                    <span className="text-brand-accent text-xs font-bold group-hover:underline">{t('Ver →')}</span>
                   </div>
                 </div>
               </a>

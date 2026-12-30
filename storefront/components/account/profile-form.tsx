@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import { updateProfile } from '@/app/actions/account'
+import { useIdioma } from '@tienda/shared/idiomas-react'
 
 interface Props {
   customerId: string
@@ -11,6 +12,7 @@ interface Props {
 }
 
 export function ProfileForm({ email, initialName, initialPhone }: Props) {
+  const { t } = useIdioma()
   const [name, setName]   = useState(initialName)
   const [phone, setPhone] = useState(initialPhone)
   const [saving, setSaving] = useState(false)
@@ -41,13 +43,13 @@ export function ProfileForm({ email, initialName, initialPhone }: Props) {
   return (
     <form onSubmit={handleSubmit} className="bg-white border-2 border-brand-muted rounded-tema p-6 space-y-5">
       <div>
-        <label className="block text-xs font-bold text-gray-500 mb-1">Correo electrónico</label>
+        <label className="block text-xs font-bold text-gray-500 mb-1">{t('Correo electrónico')}</label>
         <input type="email" value={email} disabled className={`${inputClass} bg-gray-50 text-gray-400 cursor-not-allowed`} />
-        <p className="text-xs text-gray-400 mt-1">El correo no se puede cambiar.</p>
+        <p className="text-xs text-gray-400 mt-1">{t('El correo no se puede cambiar.')}</p>
       </div>
 
       <div>
-        <label className="block text-xs font-bold text-gray-500 mb-1">Nombre completo</label>
+        <label className="block text-xs font-bold text-gray-500 mb-1">{t('Nombre completo')}</label>
         <input
           type="text"
           value={name}
@@ -56,12 +58,12 @@ export function ProfileForm({ email, initialName, initialPhone }: Props) {
           minLength={2}
           maxLength={120}
           className={inputClass}
-          placeholder="Tu nombre completo"
+          placeholder={t('Tu nombre completo')}
         />
       </div>
 
       <div>
-        <label className="block text-xs font-bold text-gray-500 mb-1">Teléfono</label>
+        <label className="block text-xs font-bold text-gray-500 mb-1">{t('Teléfono')}</label>
         <input
           type="tel"
           value={phone}
@@ -73,14 +75,14 @@ export function ProfileForm({ email, initialName, initialPhone }: Props) {
       </div>
 
       {error   && <p className="text-red-500 text-sm">{error}</p>}
-      {success && <p className="text-green-600 text-sm font-bold">✓ Perfil actualizado correctamente.</p>}
+      {success && <p className="text-green-600 text-sm font-bold">{t('✓ Perfil actualizado correctamente.')}</p>}
 
       <button
         type="submit"
         disabled={saving}
         className="w-full bg-brand-accent text-white py-3 rounded-full font-bold hover:bg-brand-accent/90 disabled:opacity-50 transition-colors"
       >
-        {saving ? 'Guardando...' : 'Guardar cambios'}
+        {saving ? t('Guardando...') : t('Guardar cambios')}
       </button>
     </form>
   )

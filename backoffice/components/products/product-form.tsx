@@ -6,7 +6,9 @@ import { useRouter } from 'next/navigation'
 import type { Database } from '@tienda/shared/database.types'
 import { centsToPesos, pesosToCents } from '@tienda/shared/dinero'
 import { siteConfig } from '@tienda/shared/site-config'
-import { etiquetaTipoProducto, type ColumnaSello, type TipoProducto } from '@tienda/shared/nichos'
+import { CATEGORIA_OTRO, etiquetaCategoria, etiquetaTipoProducto, type ColumnaSello, type TipoProducto } from '@tienda/shared/nichos'
+import { useIdioma } from '@tienda/shared/idiomas-react'
+import { marca } from '@tienda/shared/idiomas'
 
 type Product = Database['public']['Tables']['products']['Row'] & {
   product_variants?: Database['public']['Tables']['product_variants']['Row'][]
@@ -15,16 +17,25 @@ type Product = Database['public']['Tables']['products']['Row'] & {
 // El nicho (NEXT_PUBLIC_NICHO) decide qué secciones, tipos y sellos se ven aquí.
 // Los campos de secciones ocultas se conservan tal cual al guardar.
 const NICHO = siteConfig.nicho
+// En cosméticos otros idiomas usan otra palabra para "ingredientes" (de: Inhaltsstoffe, no Zutaten)
+const ES_BELLEZA = NICHO.nombre === 'belleza'
 
 // Categorías y colores sugeridos salen de packages/shared/site-config.ts
-const PRODUCT_OBJECTIVES = [...siteConfig.categories.map(c => c.name), 'Otro']
+// (se guardan en español; en pantalla se traducen con etiquetaCategoria)
+const PRODUCT_OBJECTIVES = [...siteConfig.categories.map(c => c.name), CATEGORIA_OTRO]
+// Nombre de la variante cuando solo hay una. Se GUARDA en la base: no se traduce.
+const VARIANTE_UNICA = 'Única'
 const ACCENT_COLORS = [
-  { label: 'Neutro', value: siteConfig.defaultProductColor },
+  { label: marca('Neutro'), value: siteConfig.defaultProductColor },
   ...siteConfig.categories.map(c => ({ label: c.name, value: c.color })),
-  { label: 'Personalizado', value: 'custom' },
+  { label: marca('Personalizado'), value: 'custom' },
 ]
 
 export function ProductForm({ product }: { product?: Product }) {
+  const { t, locale } = useIdioma()
+  // A media frase la variante va en minúscula, salvo en alemán: los sustantivos llevan mayúscula
+  const nombreVariante = t(NICHO.nombreVariante)
+  const variante = locale.startsWith('de') ? nombreVariante : nombreVariante.toLocaleLowerCase(locale)
   const router = useRouter()
   const [isPending, startTransition] = useTransition()
   const [error, setError] = useState<string | null>(null)
@@ -53,7 +64,7 @@ export function ProductForm({ product }: { product?: Product }) {
 
   // Variant (simplified: one variant for now)
   const existingVariant = product?.product_variants?.[0]
-  const [variantName, setVariantName]       = useState(existingVariant?.name ?? 'Única')
+  const [variantName, setVariantName]       = useState(existingVariant?.name ?? VARIANTE_UNICA)
   const [sku, setSku]                       = useState(existingVariant?.sku ?? '')
   // Ojo: aquí el precio está en PESOS; se convierte a centavos al guardar
   const [priceCents, setPriceCents]         = useState(existingVariant ? centsToPesos(existingVariant.price_cents) : 50)
@@ -72,7 +83,7 @@ export function ProductForm({ product }: { product?: Product }) {
     badge_no_preservatives: { val: badgeNoPreservatives, set: setBadgeNoPreservatives },
   }
   const sellosNicho = NICHO.secciones.sellos
-    ? (Object.keys(NICHO.sellos) as ColumnaSello[]).map(col => ({ col, label: NICHO.sellos[col]!, ...estadoSellos[col] }))
+    ? (Object.keys(NICHO.sellos) as ColumnaSello[]).map(col => ({ col, label: t(NICHO.sellos[col]!), ...estadoSellos[col] }))
     : []
 
   function handleSubmit(e: React.FormEvent) {
@@ -108,40 +119,40 @@ export function ProductForm({ product }: { product?: Product }) {
   return (
     <form onSubmit={handleSubmit} className="space-y-8">
       {/* Basic info */}
-      <Card title="Información básica">
+      <Card title={t('Información básica')}>
         <div className="grid sm:grid-cols-2 gap-4">
           <div className="sm:col-span-2">
-            <label className={labelClass}>Nombre del producto *</label>
-            <input value={name} onChange={e => setName(e.target.value)} required className={inputClass} placeholder="Nombre del producto" />
+            <label className={labelClass}>{t('Nombre del producto *')}</label>
+            <input value={name} onChange={e => setName(e.target.value)} required className={inputClass} placeholder={t('Nombre del producto')} />
           </div>
           <div>
-            <label className={labelClass}>Categoría *</label>
+            <label className={labelClass}>{t('Categoría *')}</label>
             <select value={objective} onChange={e => setObjective(e.target.value)} className={inputClass}>
-              {PRODUCT_OBJECTIVES.map(o => <option key={o}>{o}</option>)}
+              {PRODUCT_OBJECTIVES.map(o => <option key={o} value={o}>{etiquetaCategoria(t, o)}</option>)}
             </select>
           </div>
           <div>
-            <label className={labelClass}>Tipo</label>
+            <label className={labelClass}>{t('Tipo')}</label>
             <select value={productType} onChange={e => setProductType(e.target.value as TipoProducto)} className={inputClass}>
               {tiposVisibles.map(tipo => (
-                <option key={tipo} value={tipo}>{etiquetaTipoProducto(tipo, NICHO)}</option>
+                <option key={tipo} value={tipo}>{t(etiquetaTipoProducto(tipo, NICHO))}</option>
               ))}
             </select>
           </div>
           <div className="sm:col-span-2">
-            <label className={labelClass}>Tagline corto (aparece bajo el nombre)</label>
-            <input value={tagline} onChange={e => setTagline(e.target.value)} className={inputClass} placeholder="Frase corta que describe el producto" />
+            <label className={labelClass}>{t('Tagline corto (aparece bajo el nombre)')}</label>
+            <input value={tagline} onChange={e => setTagline(e.target.value)} className={inputClass} placeholder={t('Frase corta que describe el producto')} />
           </div>
           <div className="sm:col-span-2">
-            <label className={labelClass}>Descripción larga</label>
+            <label className={labelClass}>{t('Descripción larga')}</label>
             <textarea rows={3} value={description} onChange={e => setDescription(e.target.value)} className={inputClass} />
           </div>
         </div>
       </Card>
 
       {/* Color */}
-      <Card title="Color del producto">
-        <p className="text-xs text-gray-400 mb-3">Este color define el bloque visual del producto en la tienda. Cada producto tiene su propio color.</p>
+      <Card title={t('Color del producto')}>
+        <p className="text-xs text-gray-400 mb-3">{t('Este color define el bloque visual del producto en la tienda. Cada producto tiene su propio color.')}</p>
         <div className="grid grid-cols-3 sm:grid-cols-6 gap-2 mb-3">
           {ACCENT_COLORS.map(c => (
             <button
@@ -152,7 +163,7 @@ export function ProductForm({ product }: { product?: Product }) {
               {c.value !== 'custom' && (
                 <div className="w-8 h-8 rounded-full mx-auto mb-1" style={{ backgroundColor: c.value }} />
               )}
-              <p className="text-[10px] font-medium text-gray-600 leading-tight">{c.label}</p>
+              <p className="text-[10px] font-medium text-gray-600 leading-tight">{t(c.label)}</p>
             </button>
           ))}
         </div>
@@ -166,43 +177,43 @@ export function ProductForm({ product }: { product?: Product }) {
       </Card>
 
       {/* Detalles: cada bloque aparece solo si el nicho lo usa (packages/shared/nichos.ts) */}
-      <Card title="Detalles del producto">
+      <Card title={t('Detalles del producto')}>
         <div className="grid sm:grid-cols-2 gap-4">
           {NICHO.secciones.ingredientes && (
             <div>
-              <label className={labelClass}>Ingredientes (resumen corto)</label>
-              <input value={ingredientsCombo} onChange={e => setIngredientsCombo(e.target.value)} className={inputClass} placeholder="Ejemplo: Espinaca · Pepino" />
+              <label className={labelClass}>{ES_BELLEZA ? t('Ingredientes (resumen corto)', undefined, 'belleza') : t('Ingredientes (resumen corto)')}</label>
+              <input value={ingredientsCombo} onChange={e => setIngredientsCombo(e.target.value)} className={inputClass} placeholder={t('Ejemplo: Espinaca · Pepino')} />
             </div>
           )}
           {NICHO.secciones.contenidoNeto && (
             <div>
-              <label className={labelClass}>Contenido neto</label>
-              <input value={netContent} onChange={e => setNetContent(e.target.value)} className={inputClass} placeholder={NICHO.ejemploContenido || '(opcional)'} />
+              <label className={labelClass}>{t('Contenido neto')}</label>
+              <input value={netContent} onChange={e => setNetContent(e.target.value)} className={inputClass} placeholder={NICHO.ejemploContenido || t('(opcional)')} />
             </div>
           )}
           {NICHO.secciones.ingredientes && (
             <>
               <div>
-                <label className={labelClass}>Ingrediente destacado (opcional)</label>
-                <input value={functionalCompound} onChange={e => setFunctionalCompound(e.target.value)} className={inputClass} placeholder="(opcional)" />
+                <label className={labelClass}>{t('Ingrediente destacado (opcional)')}</label>
+                <input value={functionalCompound} onChange={e => setFunctionalCompound(e.target.value)} className={inputClass} placeholder={t('(opcional)')} />
               </div>
               <div>
-                <label className={labelClass}>Cantidad del ingrediente (opcional)</label>
-                <input value={functionalAmount} onChange={e => setFunctionalAmount(e.target.value)} className={inputClass} placeholder="(opcional)" />
+                <label className={labelClass}>{t('Cantidad del ingrediente (opcional)')}</label>
+                <input value={functionalAmount} onChange={e => setFunctionalAmount(e.target.value)} className={inputClass} placeholder={t('(opcional)')} />
               </div>
               <div className="sm:col-span-2">
-                <label className={labelClass}>Lista completa de ingredientes (separados por coma)</label>
-                <input value={ingredientsList} onChange={e => setIngredientsList(e.target.value)} className={inputClass} placeholder="Ingrediente 1, Ingrediente 2" />
+                <label className={labelClass}>{ES_BELLEZA ? t('Lista completa de ingredientes (separados por coma)', undefined, 'belleza') : t('Lista completa de ingredientes (separados por coma)')}</label>
+                <input value={ingredientsList} onChange={e => setIngredientsList(e.target.value)} className={inputClass} placeholder={t('Ingrediente 1, Ingrediente 2')} />
               </div>
             </>
           )}
           <div className="sm:col-span-2">
-            <label className={labelClass}>Modo de uso o cuidados (opcional)</label>
+            <label className={labelClass}>{t('Modo de uso o cuidados (opcional)')}</label>
             <textarea rows={2} value={usageInstructions} onChange={e => setUsageInstructions(e.target.value)} className={inputClass} />
           </div>
           {NICHO.secciones.advertencias && (
             <div className="sm:col-span-2">
-              <label className={labelClass}>Advertencias (una por línea)</label>
+              <label className={labelClass}>{t('Advertencias (una por línea)')}</label>
               <textarea rows={2} value={warnings} onChange={e => setWarnings(e.target.value)} className={inputClass} />
             </div>
           )}
@@ -221,19 +232,19 @@ export function ProductForm({ product }: { product?: Product }) {
       </Card>
 
       {/* Pricing & variant */}
-      <Card title={`${NICHO.nombreVariante} y precio`}>
-        <p className="text-xs text-gray-400 mb-4">Un producto puede tener varias variantes ({NICHO.nombreVariante.toLowerCase()}). Aquí gestionas la principal; si solo hay una, deja &quot;Única&quot;.</p>
+      <Card title={t('{variante} y precio', { variante: t(NICHO.nombreVariante) })}>
+        <p className="text-xs text-gray-400 mb-4">{t('Un producto puede tener varias variantes ({variante}). Aquí gestionas la principal; si solo hay una, deja "{unica}".', { variante, unica: VARIANTE_UNICA })}</p>
         <div className="grid sm:grid-cols-3 gap-4">
           <div>
-            <label className={labelClass}>{NICHO.nombreVariante}</label>
-            <input value={variantName} onChange={e => setVariantName(e.target.value)} className={inputClass} placeholder={NICHO.ejemploVariante} />
+            <label className={labelClass}>{t(NICHO.nombreVariante)}</label>
+            <input value={variantName} onChange={e => setVariantName(e.target.value)} className={inputClass} placeholder={t(NICHO.ejemploVariante)} />
           </div>
           <div>
-            <label className={labelClass}>SKU (código único)</label>
+            <label className={labelClass}>{t('SKU (código único)')}</label>
             <input value={sku} onChange={e => setSku(e.target.value)} className={`${inputClass} font-mono uppercase`} placeholder="PROD-001" />
           </div>
           <div>
-            <label className={labelClass}>Precio (MXN)</label>
+            <label className={labelClass}>{t('Precio (MXN)')}</label>
             <div className="relative">
               <span className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 text-sm">$</span>
               <input
@@ -250,15 +261,15 @@ export function ProductForm({ product }: { product?: Product }) {
       {/* Status */}
       <div className="flex items-center justify-between bg-white border border-gray-200 rounded-xl p-4">
         <div>
-          <p className="font-medium text-gray-900">Estado del producto</p>
-          <p className="text-xs text-gray-400">{isActive ? 'Visible en la tienda' : 'Oculto para los clientes'}</p>
+          <p className="font-medium text-gray-900">{t('Estado del producto')}</p>
+          <p className="text-xs text-gray-400">{isActive ? t('Visible en la tienda') : t('Oculto para los clientes')}</p>
         </div>
         <label className="flex items-center gap-2 cursor-pointer">
           <input type="checkbox" checked={isActive} onChange={e => setIsActive(e.target.checked)} className="sr-only" />
           <div className={`w-12 h-6 rounded-full transition-colors ${isActive ? 'bg-green-500' : 'bg-gray-300'} relative`}>
             <div className={`absolute top-0.5 w-5 h-5 bg-white rounded-full shadow transition-transform ${isActive ? 'translate-x-6' : 'translate-x-0.5'}`} />
           </div>
-          <span className="text-sm font-medium text-gray-700">{isActive ? 'Activo' : 'Inactivo'}</span>
+          <span className="text-sm font-medium text-gray-700">{isActive ? t('Activo') : t('Inactivo')}</span>
         </label>
       </div>
 
@@ -266,11 +277,11 @@ export function ProductForm({ product }: { product?: Product }) {
 
       <div className="flex gap-3">
         <button type="button" onClick={() => router.back()} className="px-5 py-2.5 border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50 font-medium text-sm">
-          Cancelar
+          {t('Cancelar')}
         </button>
         <button type="submit" disabled={isPending}
           className="flex-1 bg-brand-accent text-white py-2.5 rounded-lg font-bold text-sm hover:bg-brand-accent/90 disabled:opacity-50 transition-colors">
-          {isPending ? 'Guardando...' : product ? 'Guardar cambios' : 'Crear producto'}
+          {isPending ? t('Guardando...') : product ? t('Guardar cambios') : t('Crear producto')}
         </button>
       </div>
     </form>

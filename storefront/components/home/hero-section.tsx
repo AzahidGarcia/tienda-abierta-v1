@@ -4,6 +4,8 @@ import { motion } from 'framer-motion'
 import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
 import { siteConfig } from '@tienda/shared/site-config'
+import { etiquetaCategoria } from '@tienda/shared/nichos'
+import { useIdioma } from '@tienda/shared/idiomas-react'
 
 interface Props {
   headline: string
@@ -15,6 +17,7 @@ interface Props {
 // Portada principal. Colores, fuentes y esquinas salen de Panel → Apariencia;
 // título, texto, botón e imagen salen de Panel → Contenido.
 export function HeroSection({ headline, subline, cta, heroBgImage }: Props) {
+  const { t } = useIdioma()
   const categorias = siteConfig.categories.slice(0, 4)
 
   return (
@@ -44,7 +47,7 @@ export function HeroSection({ headline, subline, cta, heroBgImage }: Props) {
               href="#categorias"
               className="inline-flex items-center justify-center border border-brand-ink/15 text-brand-ink font-semibold px-7 py-3.5 rounded-tema hover:border-brand-ink/40 hover:bg-white/60 transition-colors"
             >
-              Ver categorías
+              {t('Ver categorías')}
             </Link>
           </div>
         </motion.div>
@@ -63,7 +66,7 @@ export function HeroSection({ headline, subline, cta, heroBgImage }: Props) {
                   style={{ background: `linear-gradient(160deg, ${cat.color}22, ${cat.color}44)` }}
                 >
                   <span className="w-8 h-8 rounded-full mb-3" style={{ backgroundColor: cat.color }} />
-                  <span className="font-display text-lg sm:text-xl font-semibold text-brand-ink">{cat.name}</span>
+                  <span className="font-display text-lg sm:text-xl font-semibold text-brand-ink">{etiquetaCategoria(t, cat.name)}</span>
                 </div>
               ))}
             </div>

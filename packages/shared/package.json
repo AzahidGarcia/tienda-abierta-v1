@@ -16,7 +16,12 @@
     "./pagos-config": "./pagos-config.ts",
     "./firmas-pago": "./firmas-pago.ts",
     "./apariencia": "./apariencia.ts",
-    "./asistente": "./asistente.ts"
+    "./asistente": "./asistente.ts",
+    "./idiomas": "./idiomas.ts",
+    "./idiomas-catalogos": "./idiomas-catalogos.ts",
+    "./idiomas-servidor": "./idiomas-servidor.ts",
+    "./idiomas-partes": "./idiomas-partes.ts",
+    "./idiomas-react": "./idiomas-react.tsx"
   },
   "scripts": {
     "test": "node --test",

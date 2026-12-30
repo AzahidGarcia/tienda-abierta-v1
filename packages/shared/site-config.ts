@@ -26,6 +26,7 @@
 
 import { presetNicho, type PresetNicho } from './nichos.ts'
 import { parsearModosEntrega, type ModoEntrega } from './entrega.ts'
+import { marca, traducirSiEsDeFabrica, type Traductor } from './idiomas.ts'
 
 // Variables que un emprendedor puede cambiar sin programar.
 // (Las de Supabase, pago en línea, etc. se documentan en los .env.example.)
@@ -46,12 +47,12 @@ export interface VariablesMarca {
 // Valores por defecto (prioridad 3). Son de ejemplo: cámbialos con variables.
 export const VALORES_POR_DEFECTO = {
   nombre: 'Tienda Abierta',
-  ciudad: 'Tu ciudad',
+  ciudad: marca('Tu ciudad'),
   correoContacto: 'contacto@example.org',
-  razonSocial: 'Tu Negocio S.A. de C.V.',
-  domicilio: 'Domicilio de tu negocio',
+  razonSocial: marca('Tu Negocio S.A. de C.V.'),
+  domicilio: marca('Domicilio de tu negocio'),
   correoPrivacidad: 'privacidad@example.org',
-  direccionTienda: 'Pregunta la dirección de la tienda al confirmar tu pedido.',
+  direccionTienda: marca('Pregunta la dirección de la tienda al confirmar tu pedido.'),
 } as const
 
 // Devuelve el texto de la variable si tiene algo escrito; si no, el respaldo.
@@ -73,7 +74,6 @@ export function construirSiteConfig(env: VariablesMarca) {
     shortName: nombre,
     tagline: texto(env.NEXT_PUBLIC_ESLOGAN, nicho.tagline),
     description: nicho.descripcion,
-    locale: 'es_MX',
     city: texto(env.NEXT_PUBLIC_CIUDAD, VALORES_POR_DEFECTO.ciudad),
 
     // Contacto público
@@ -127,11 +127,12 @@ export function construirSiteConfig(env: VariablesMarca) {
       subscriptions: false,
     },
 
+    // Se pintan con t()
     checkout: {
-      successTitle: 'Pedido recibido',
-      successMessage: 'Te contactaremos para el pago.',
-      paymentNote: 'Elige cómo prefieres pagar y te contactaremos para completar el pago.',
-      submitLabel: 'Enviar pedido',
+      successTitle: marca('Pedido recibido'),
+      successMessage: marca('Te contactaremos para el pago.'),
+      paymentNote: marca('Elige cómo prefieres pagar y te contactaremos para completar el pago.'),
+      submitLabel: marca('Enviar pedido'),
     },
   }
 }
@@ -153,3 +154,18 @@ export const siteConfig = construirSiteConfig({
 })
 
 export type SiteConfig = typeof siteConfig
+
+// Los textos de la marca en el idioma de la pantalla. Lo que escribió el negocio
+// en sus variables se respeta tal cual; solo se traducen los de fábrica.
+export function textosMarca(t: Traductor['t'], config: SiteConfig = siteConfig) {
+  const deFabrica = [config.nicho.tagline, ...Object.values(VALORES_POR_DEFECTO)]
+  const traducir = (valor: string) => traducirSiEsDeFabrica(t, valor, deFabrica)
+  return {
+    eslogan: traducir(config.tagline),
+    descripcion: t(config.description),
+    ciudad: traducir(config.city),
+    direccionTienda: traducir(config.entrega.direccionTienda),
+    razonSocial: traducir(config.privacy.legalName),
+    domicilio: traducir(config.privacy.address),
+  }
+}

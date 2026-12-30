@@ -11,21 +11,25 @@
 // fuente que no existe) nunca rompe la tienda; se cambia por el valor del
 // tema por defecto.
 //
+// Los textos van marcados con marca(): se traducen al pintarlos, con t().
+//
 // Si cambias esto, revisa docs/MAPA.md para ver a quién afecta.
 // ============================================================
+
+import { marca } from './idiomas.ts'
 
 // ── Fuentes ─────────────────────────────────────────────────
 // Cada fuente se carga en storefront/lib/fuentes.ts y backoffice/lib/fuentes.ts
 // con next/font (se sirven desde tu propio dominio, sin llamar a Google).
 // La variable CSS de cada una tiene que coincidir con la de este listado.
 export const FUENTES = {
-  jakarta:   { nombre: 'Plus Jakarta Sans', variable: '--font-jakarta',   estilo: 'Sans moderna' },
-  inter:     { nombre: 'Inter',             variable: '--font-inter',     estilo: 'Sans neutra' },
-  manrope:   { nombre: 'Manrope',           variable: '--font-manrope',   estilo: 'Sans geométrica' },
-  grotesk:   { nombre: 'Space Grotesk',     variable: '--font-grotesk',   estilo: 'Sans con carácter' },
-  fraunces:  { nombre: 'Fraunces',          variable: '--font-fraunces',  estilo: 'Serif editorial' },
-  dmserif:   { nombre: 'DM Serif Display',  variable: '--font-dmserif',   estilo: 'Serif elegante' },
-  lora:      { nombre: 'Lora',              variable: '--font-lora',      estilo: 'Serif clásica' },
+  jakarta:   { nombre: 'Plus Jakarta Sans', variable: '--font-jakarta',   estilo: marca('Sans moderna') },
+  inter:     { nombre: 'Inter',             variable: '--font-inter',     estilo: marca('Sans neutra') },
+  manrope:   { nombre: 'Manrope',           variable: '--font-manrope',   estilo: marca('Sans geométrica') },
+  grotesk:   { nombre: 'Space Grotesk',     variable: '--font-grotesk',   estilo: marca('Sans con carácter') },
+  fraunces:  { nombre: 'Fraunces',          variable: '--font-fraunces',  estilo: marca('Serif editorial') },
+  dmserif:   { nombre: 'DM Serif Display',  variable: '--font-dmserif',   estilo: marca('Serif elegante') },
+  lora:      { nombre: 'Lora',              variable: '--font-lora',      estilo: marca('Serif clásica') },
 } as const
 
 export type FuenteId = keyof typeof FUENTES
@@ -33,10 +37,10 @@ export const FUENTE_IDS = Object.keys(FUENTES) as FuenteId[]
 
 // ── Secciones de la portada ─────────────────────────────────
 export const SECCIONES_PORTADA = {
-  hero:       'Portada principal (título y botones)',
-  categorias: 'Categorías',
-  productos:  'Productos',
-  nosotros:   'Acerca de nosotros',
+  hero:       marca('Portada principal (título y botones)'),
+  categorias: marca('Categorías'),
+  productos:  marca('Productos'),
+  nosotros:   marca('Acerca de nosotros'),
 } as const
 
 export type SeccionId = keyof typeof SECCIONES_PORTADA
@@ -68,7 +72,7 @@ export interface Tema { id: string; nombre: string; descripcion: string; aparien
 
 export const TEMAS: Tema[] = [
   {
-    id: 'lino', nombre: 'Lino', descripcion: 'Cálido y editorial: fondo crema, títulos con serif y acento terracota.',
+    id: 'lino', nombre: marca('Lino'), descripcion: marca('Cálido y editorial: fondo crema, títulos con serif y acento terracota.'),
     apariencia: {
       tema: 'lino',
       colores: { acento: '#B4532A', texto: '#1C1917', fondo: '#FAF7F2', suave: '#EAE4DA', secundario: '#6B635A' },
@@ -77,7 +81,7 @@ export const TEMAS: Tema[] = [
     },
   },
   {
-    id: 'grafito', nombre: 'Grafito', descripcion: 'Limpio y neutro: blanco, gris carbón y azul.',
+    id: 'grafito', nombre: marca('Grafito'), descripcion: marca('Limpio y neutro: blanco, gris carbón y azul.'),
     apariencia: {
       tema: 'grafito',
       colores: { acento: '#2F5BD3', texto: '#111827', fondo: '#FFFFFF', suave: '#E5E7EB', secundario: '#6B7280' },
@@ -86,7 +90,7 @@ export const TEMAS: Tema[] = [
     },
   },
   {
-    id: 'bosque', nombre: 'Bosque', descripcion: 'Natural y sereno: verdes suaves y serif elegante.',
+    id: 'bosque', nombre: marca('Bosque'), descripcion: marca('Natural y sereno: verdes suaves y serif elegante.'),
     apariencia: {
       tema: 'bosque',
       colores: { acento: '#3F6B4F', texto: '#1E2A23', fondo: '#F5F7F3', suave: '#DFE6DC', secundario: '#5F6E64' },
@@ -95,7 +99,7 @@ export const TEMAS: Tema[] = [
     },
   },
   {
-    id: 'coral', nombre: 'Coral', descripcion: 'Alegre y moderno: coral sobre blanco cálido, títulos en mayúsculas.',
+    id: 'coral', nombre: marca('Coral'), descripcion: marca('Alegre y moderno: coral sobre blanco cálido, títulos en mayúsculas.'),
     apariencia: {
       tema: 'coral',
       colores: { acento: '#C2413D', texto: '#2A2024', fondo: '#FFFAF8', suave: '#F2E4E0', secundario: '#7A6A6E' },
@@ -104,7 +108,7 @@ export const TEMAS: Tema[] = [
     },
   },
   {
-    id: 'arena', nombre: 'Arena', descripcion: 'Sobrio y clásico: tonos arena, dorado y serif tradicional.',
+    id: 'arena', nombre: marca('Arena'), descripcion: marca('Sobrio y clásico: tonos arena, dorado y serif tradicional.'),
     apariencia: {
       tema: 'arena',
       colores: { acento: '#8A6A2F', texto: '#2B2721', fondo: '#F7F3EC', suave: '#E7DFD1', secundario: '#6F665A' },

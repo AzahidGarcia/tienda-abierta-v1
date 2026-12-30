@@ -5,8 +5,10 @@ import { X, Minus, Plus, ShoppingCart } from 'lucide-react'
 import { formatCurrency } from '@tienda/shared/dinero'
 import Link from 'next/link'
 import { motion, AnimatePresence } from 'framer-motion'
+import { useIdioma } from '@tienda/shared/idiomas-react'
 
 export function CartDrawer() {
+  const { t, locale } = useIdioma()
   const { items, isOpen, setIsOpen, updateQuantity, removeItem, subtotal, itemCount } = useCart()
 
   return (
@@ -30,12 +32,12 @@ export function CartDrawer() {
             <div className="flex items-center justify-between px-5 py-4 border-b border-brand-muted">
               <div className="flex items-center gap-2">
                 <ShoppingCart size={18} className="text-brand-ink" />
-                <h2 className="font-bold text-brand-ink">Tu carrito</h2>
+                <h2 className="font-bold text-brand-ink">{t('Tu carrito')}</h2>
                 {itemCount > 0 && (
                   <span className="bg-brand-accent text-white text-xs font-bold px-1.5 py-0.5 rounded-full">{itemCount}</span>
                 )}
               </div>
-              <button onClick={() => setIsOpen(false)} className="p-1.5 hover:bg-brand-muted rounded-md transition-colors" aria-label="Cerrar">
+              <button onClick={() => setIsOpen(false)} className="p-1.5 hover:bg-brand-muted rounded-md transition-colors" aria-label={t('Cerrar')}>
                 <X size={18} />
               </button>
             </div>
@@ -45,13 +47,13 @@ export function CartDrawer() {
               {items.length === 0 ? (
                 <div className="h-full flex flex-col items-center justify-center text-center py-10">
                   <ShoppingCart size={48} className="text-brand-muted mb-4" />
-                  <p className="font-semibold text-gray-500 mb-1">Tu carrito está vacío</p>
-                  <p className="text-sm text-gray-400 mb-5">Agrega un producto para comenzar.</p>
+                  <p className="font-semibold text-gray-500 mb-1">{t('Tu carrito está vacío')}</p>
+                  <p className="text-sm text-gray-400 mb-5">{t('Agrega un producto para comenzar.')}</p>
                   <button
                     onClick={() => setIsOpen(false)}
                     className="bg-brand-accent text-white px-5 py-2.5 rounded-tema font-semibold text-sm hover:bg-brand-accent/90 transition-colors"
                   >
-                    Ver productos
+                    {t('Ver productos')}
                   </button>
                 </div>
               ) : (
@@ -69,11 +71,11 @@ export function CartDrawer() {
                               <p className="text-xs text-gray-500">{item.variantName}</p>
                               {item.isSubscription && (
                                 <span className="text-xs bg-green-50 text-green-700 px-1.5 py-0.5 rounded font-medium">
-                                  Suscripción −{item.subscriptionDiscount}%
+                                  {t('Suscripción −{porcentaje}%', { porcentaje: item.subscriptionDiscount })}
                                 </span>
                               )}
                             </div>
-                            <button onClick={() => removeItem(item.variantId, item.isSubscription)} aria-label="Quitar del carrito" className="text-gray-300 hover:text-red-500 transition-colors p-0.5 flex-shrink-0">
+                            <button onClick={() => removeItem(item.variantId, item.isSubscription)} aria-label={t('Quitar del carrito')} className="text-gray-300 hover:text-red-500 transition-colors p-0.5 flex-shrink-0">
                               <X size={14} />
                             </button>
                           </div>
@@ -83,7 +85,7 @@ export function CartDrawer() {
                               <button
                                 onClick={() => updateQuantity(item.variantId, item.isSubscription, item.quantity - 1)}
                                 className="w-6 h-6 flex items-center justify-center text-brand-ink hover:text-brand-accent transition-colors"
-                                aria-label="Quitar uno"
+                                aria-label={t('Quitar uno')}
                               >
                                 <Minus size={12} />
                               </button>
@@ -91,12 +93,12 @@ export function CartDrawer() {
                               <button
                                 onClick={() => updateQuantity(item.variantId, item.isSubscription, item.quantity + 1)}
                                 className="w-6 h-6 flex items-center justify-center text-brand-ink hover:text-brand-accent transition-colors"
-                                aria-label="Agregar uno"
+                                aria-label={t('Agregar uno')}
                               >
                                 <Plus size={12} />
                               </button>
                             </div>
-                            <p className="font-bold text-sm">{formatCurrency(effectivePrice * item.quantity)}</p>
+                            <p className="font-bold text-sm">{formatCurrency(effectivePrice * item.quantity, locale)}</p>
                           </div>
                         </div>
                       </div>
@@ -110,22 +112,22 @@ export function CartDrawer() {
             {items.length > 0 && (
               <div className="border-t border-brand-muted p-5 space-y-3">
                 <div className="flex justify-between items-center">
-                  <span className="text-sm text-gray-600">Subtotal</span>
-                  <span className="font-bold text-lg">{formatCurrency(subtotal)}</span>
+                  <span className="text-sm text-gray-600">{t('Subtotal')}</span>
+                  <span className="font-bold text-lg">{formatCurrency(subtotal, locale)}</span>
                 </div>
-                <p className="text-xs text-gray-400 text-center">Código de cupón en el checkout</p>
+                <p className="text-xs text-gray-400 text-center">{t('Código de cupón en el checkout')}</p>
                 <Link
                   href="/checkout"
                   onClick={() => setIsOpen(false)}
                   className="block w-full bg-brand-accent text-white text-center py-3 rounded-tema font-semibold text-sm hover:bg-brand-accent/90 transition-colors"
                 >
-                  Ir al checkout
+                  {t('Ir al checkout')}
                 </Link>
                 <button
                   onClick={() => setIsOpen(false)}
                   className="block w-full text-center text-sm text-gray-500 hover:text-brand-ink transition-colors"
                 >
-                  Seguir comprando
+                  {t('Seguir comprando')}
                 </button>
               </div>
             )}

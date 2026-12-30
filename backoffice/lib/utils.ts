@@ -9,8 +9,9 @@ export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs))
 }
 
-export function formatDate(dateString: string): string {
-  return new Intl.DateTimeFormat('es-MX', {
+// `locale` es el del traductor; la zona horaria siempre es la de la tienda.
+export function formatDate(dateString: string, locale: string): string {
+  return new Intl.DateTimeFormat(locale, {
     year: 'numeric', month: 'short', day: 'numeric',
     hour: '2-digit', minute: '2-digit',
     // Siempre en la zona horaria de la tienda, no la del servidor

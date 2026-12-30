@@ -4,10 +4,12 @@ import { formatCurrency } from '@tienda/shared/dinero'
 import { ShoppingCart } from 'lucide-react'
 import Link from 'next/link'
 import { ORDER_STATUSES, type OrderStatus } from '@tienda/shared/estados-pedido'
+import { leerTraductor } from '@tienda/shared/idiomas-servidor'
+import { marca } from '@tienda/shared/idiomas'
 
 const STATUS_LABEL: Record<string, string> = {
-  pending: 'Pendiente', confirmed: 'Confirmado', preparing: 'Preparando',
-  ready: 'Listo', delivered: 'Entregado', cancelled: 'Cancelado',
+  pending: marca('Pendiente'), confirmed: marca('Confirmado'), preparing: marca('Preparando'),
+  ready: marca('Listo'), delivered: marca('Entregado'), cancelled: marca('Cancelado'),
 }
 const STATUS_COLOR: Record<string, string> = {
   pending: 'bg-yellow-100 text-yellow-800',
@@ -18,7 +20,7 @@ const STATUS_COLOR: Record<string, string> = {
   cancelled: 'bg-red-100 text-red-800',
 }
 const PAYMENT_LABEL: Record<string, string> = {
-  stripe: 'Tarjeta', mercadopago: 'MercadoPago', spei: 'SPEI', oxxo: 'OXXO', paypal: 'PayPal',
+  stripe: marca('Tarjeta'), mercadopago: 'MercadoPago', spei: 'SPEI', oxxo: 'OXXO', paypal: 'PayPal',
 }
 
 export default async function OrdersPage({
@@ -26,6 +28,7 @@ export default async function OrdersPage({
 }: {
   searchParams: Promise<{ status?: string; page?: string }>
 }) {
+  const { t, tn, locale } = await leerTraductor()
   // Verifica que sea staff ANTES de usar el cliente con service-role
   const { db: supabase } = await requireStaff()
   // En Next 15+ `searchParams` llega como Promise: hay que esperarlo.
@@ -56,21 +59,21 @@ export default async function OrdersPage({
     <div className="p-6 max-w-7xl mx-auto">
       <div className="flex items-center justify-between mb-6">
         <div>
-          <h1 className="text-2xl font-bold text-gray-900">Pedidos</h1>
-          <p className="text-gray-500 text-sm">{count ?? 0} pedidos en total</p>
+          <h1 className="text-2xl font-bold text-gray-900">{t('Pedidos')}</h1>
+          <p className="text-gray-500 text-sm">{tn(count ?? 0, '{n} pedido en total', '{n} pedidos en total')}</p>
         </div>
       </div>
 
       {/* Status filter tabs */}
       <div className="flex gap-1 mb-4 overflow-x-auto pb-1">
         {[
-          { key: undefined, label: 'Todos' },
-          { key: 'pending', label: 'Pendientes' },
-          { key: 'confirmed', label: 'Confirmados' },
-          { key: 'preparing', label: 'Preparando' },
-          { key: 'ready', label: 'Listos' },
-          { key: 'delivered', label: 'Entregados' },
-          { key: 'cancelled', label: 'Cancelados' },
+          { key: undefined, label: t('Todos') },
+          { key: 'pending', label: t('Pendientes') },
+          { key: 'confirmed', label: t('Confirmados') },
+          { key: 'preparing', label: t('Preparando') },
+          { key: 'ready', label: t('Listos') },
+          { key: 'delivered', label: t('Entregados') },
+          { key: 'cancelled', label: t('Cancelados') },
         ].map(({ key, label }) => (
           <a
             key={label}
@@ -90,19 +93,19 @@ export default async function OrdersPage({
         <table className="w-full min-w-[640px]">
           <thead>
             <tr className="border-b border-gray-100 bg-gray-50">
-              <th className="text-left px-5 py-3 text-xs font-semibold text-gray-500 uppercase tracking-wide">Pedido</th>
-              <th className="text-left px-5 py-3 text-xs font-semibold text-gray-500 uppercase tracking-wide hidden md:table-cell">Cliente</th>
-              <th className="text-left px-5 py-3 text-xs font-semibold text-gray-500 uppercase tracking-wide hidden lg:table-cell">Fecha</th>
-              <th className="text-left px-5 py-3 text-xs font-semibold text-gray-500 uppercase tracking-wide">Estado</th>
-              <th className="text-left px-5 py-3 text-xs font-semibold text-gray-500 uppercase tracking-wide hidden md:table-cell">Pago</th>
-              <th className="text-right px-5 py-3 text-xs font-semibold text-gray-500 uppercase tracking-wide">Total</th>
+              <th className="text-left px-5 py-3 text-xs font-semibold text-gray-500 uppercase tracking-wide">{t('Pedido')}</th>
+              <th className="text-left px-5 py-3 text-xs font-semibold text-gray-500 uppercase tracking-wide hidden md:table-cell">{t('Cliente')}</th>
+              <th className="text-left px-5 py-3 text-xs font-semibold text-gray-500 uppercase tracking-wide hidden lg:table-cell">{t('Fecha')}</th>
+              <th className="text-left px-5 py-3 text-xs font-semibold text-gray-500 uppercase tracking-wide">{t('Estado')}</th>
+              <th className="text-left px-5 py-3 text-xs font-semibold text-gray-500 uppercase tracking-wide hidden md:table-cell">{t('Pago')}</th>
+              <th className="text-right px-5 py-3 text-xs font-semibold text-gray-500 uppercase tracking-wide">{t('Total')}</th>
               <th className="px-5 py-3"></th>
             </tr>
           </thead>
           <tbody className="divide-y divide-gray-50">
             {(orders ?? []).map(order => {
               const customer = order.customers
-              const clientName = customer?.full_name ?? order.guest_name ?? 'Invitado'
+              const clientName = customer?.full_name ?? order.guest_name ?? t('Invitado')
               return (
                 <tr key={order.id} className="hover:bg-gray-50 transition-colors">
                   <td className="px-5 py-4">
@@ -113,24 +116,24 @@ export default async function OrdersPage({
                     <p className="text-xs text-gray-400">{customer?.email ?? order.guest_email}</p>
                   </td>
                   <td className="px-5 py-4 hidden lg:table-cell">
-                    <span className="text-sm text-gray-500">{formatDate(order.created_at)}</span>
+                    <span className="text-sm text-gray-500">{formatDate(order.created_at, locale)}</span>
                   </td>
                   <td className="px-5 py-4">
                     <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${STATUS_COLOR[order.status] ?? 'bg-gray-100 text-gray-600'}`}>
-                      {STATUS_LABEL[order.status] ?? order.status}
+                      {t(STATUS_LABEL[order.status] ?? order.status)}
                     </span>
                   </td>
                   <td className="px-5 py-4 hidden md:table-cell">
                     <span className="text-sm text-gray-600">
-                      {order.payment_method ? PAYMENT_LABEL[order.payment_method] ?? order.payment_method : '—'}
+                      {order.payment_method ? t(PAYMENT_LABEL[order.payment_method] ?? order.payment_method) : '—'}
                     </span>
                   </td>
                   <td className="px-5 py-4 text-right">
-                    <span className="text-sm font-semibold text-gray-900">{formatCurrency(order.total_cents)}</span>
+                    <span className="text-sm font-semibold text-gray-900">{formatCurrency(order.total_cents, locale)}</span>
                   </td>
                   <td className="px-5 py-4 text-right">
                     <Link href={`/orders/${order.id}`} className="text-sm text-brand-accent hover:underline font-medium">
-                      Ver
+                      {t('Ver')}
                     </Link>
                   </td>
                 </tr>
@@ -141,7 +144,7 @@ export default async function OrdersPage({
         {(!orders || orders.length === 0) && (
           <div className="p-12 text-center">
             <ShoppingCart size={40} className="mx-auto text-gray-300 mb-3" />
-            <p className="text-gray-400">No hay pedidos para mostrar.</p>
+            <p className="text-gray-400">{t('No hay pedidos para mostrar.')}</p>
           </div>
         )}
       </div>

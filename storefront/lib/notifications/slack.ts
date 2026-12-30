@@ -3,6 +3,8 @@
 // (nunca de la base de datos). Si no está definida, no hace nada.
 
 import { formatCurrency } from '@tienda/shared/dinero'
+import { traductorDeInstalacion } from '@tienda/shared/idiomas-servidor'
+import { marca } from '@tienda/shared/idiomas'
 
 interface SlackOrderPayload {
   orderNumber: string
@@ -19,13 +21,16 @@ export function escapeSlack(text: string): string {
 }
 
 const PAYMENT_LABELS: Record<string, string> = {
-  stripe: 'Tarjeta', mercadopago: 'MercadoPago', spei: 'SPEI', oxxo: 'OXXO', paypal: 'PayPal',
+  stripe: marca('Tarjeta'), mercadopago: 'MercadoPago', spei: 'SPEI', oxxo: 'OXXO', paypal: 'PayPal',
 }
 
 export async function notifySlack(payload: SlackOrderPayload) {
   const webhookUrl = process.env.SLACK_WEBHOOK_URL
   if (!webhookUrl) return
 
+  // Lo lee el equipo, no quien compra: va en el idioma de la instalación
+  const { t, locale } = traductorDeInstalacion()
+  const metodo = PAYMENT_LABELS[payload.paymentMethod]
   const itemsText = payload.items.map(i => `• ${i.quantity}× ${escapeSlack(i.name)}`).join('\n')
 
   try {
@@ -34,16 +39,16 @@ export async function notifySlack(payload: SlackOrderPayload) {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         blocks: [
-          { type: 'header', text: { type: 'plain_text', text: `Nuevo pedido ${payload.orderNumber}` } },
+          { type: 'header', text: { type: 'plain_text', text: t('Nuevo pedido {numero}', { numero: payload.orderNumber }) } },
           {
             type: 'section',
             fields: [
-              { type: 'mrkdwn', text: `*Cliente:*\n${escapeSlack(payload.customerName)}` },
-              { type: 'mrkdwn', text: `*Total:*\n${formatCurrency(payload.totalCents)} MXN` },
-              { type: 'mrkdwn', text: `*Pago (pendiente):*\n${PAYMENT_LABELS[payload.paymentMethod] ?? escapeSlack(payload.paymentMethod)}` },
+              { type: 'mrkdwn', text: `*${t('Cliente:')}*\n${escapeSlack(payload.customerName)}` },
+              { type: 'mrkdwn', text: `*${t('Total:')}*\n${formatCurrency(payload.totalCents, locale)} MXN` },
+              { type: 'mrkdwn', text: `*${t('Pago (pendiente):')}*\n${metodo ? t(metodo) : escapeSlack(payload.paymentMethod)}` },
             ],
           },
-          { type: 'section', text: { type: 'mrkdwn', text: `*Productos:*\n${itemsText}` } },
+          { type: 'section', text: { type: 'mrkdwn', text: `*${t('Productos:')}*\n${itemsText}` } },
         ],
       }),
     })

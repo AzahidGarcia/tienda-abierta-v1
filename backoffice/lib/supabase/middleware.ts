@@ -1,6 +1,8 @@
 import { createServerClient } from '@supabase/ssr'
 import { NextResponse, type NextRequest } from 'next/server'
 import type { Database } from '@tienda/shared/database.types'
+import { COOKIE_IDIOMA, elegirIdioma } from '@tienda/shared/idiomas'
+import { traductorDe } from '@tienda/shared/idiomas-catalogos'
 
 export async function updateSession(request: NextRequest) {
   // /instalar debe abrir aunque falten las variables de Supabase (justo eso
@@ -46,10 +48,11 @@ export async function updateSession(request: NextRequest) {
 
   // Las rutas de API (app/api/*) contestan JSON: redirigir a /login le
   // devolvería una página HTML a un fetch(). Cada ruta vuelve a verificar.
+  const { t } = traductorDe(elegirIdioma(request.cookies.get(COOKIE_IDIOMA)?.value, process.env.IDIOMA_POR_DEFECTO))
   const esApi = request.nextUrl.pathname.startsWith('/api/')
 
   if (!user && !isPublicPath) {
-    if (esApi) return NextResponse.json({ error: 'Inicia sesión en el panel.' }, { status: 401 })
+    if (esApi) return NextResponse.json({ error: t('Inicia sesión en el panel.') }, { status: 401 })
     const url = request.nextUrl.clone()
     url.pathname = '/login'
     return NextResponse.redirect(url)
@@ -66,7 +69,7 @@ export async function updateSession(request: NextRequest) {
 
     if (!staff) {
       await supabase.auth.signOut()
-      if (esApi) return NextResponse.json({ error: 'Tu cuenta no es del equipo.' }, { status: 403 })
+      if (esApi) return NextResponse.json({ error: t('Tu cuenta no es del equipo.') }, { status: 403 })
       const url = request.nextUrl.clone()
       url.pathname = '/login'
       url.searchParams.set('error', 'unauthorized')

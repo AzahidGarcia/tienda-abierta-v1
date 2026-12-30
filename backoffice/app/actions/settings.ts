@@ -6,6 +6,7 @@ import { z } from 'zod'
 // (z.uuid() de zod 4 es más estricto y rechazaría IDs de prueba no RFC).
 import { requireAdmin } from '@/lib/auth'
 import { pesosToCents } from '@tienda/shared/dinero'
+import { leerTraductor } from '@tienda/shared/idiomas-servidor'
 
 // Configuración de la tienda: SOLO administradores.
 // El webhook de Slack ya no se guarda aquí: se configura con la variable de
@@ -19,10 +20,11 @@ const settingsSchema = z.object({
 })
 
 export async function saveSettings(input: { subscriptionDiscount: string; lowStockThreshold: string; shippingFlat?: string }) {
+  const { t } = await leerTraductor()
   const { db } = await requireAdmin()
 
   const parsed = settingsSchema.safeParse({ ...input, shippingFlat: input.shippingFlat ?? '' })
-  if (!parsed.success) return { error: 'Revisa los valores: deben ser números enteros válidos.' }
+  if (!parsed.success) return { error: t('Revisa los valores: deben ser números enteros válidos.') }
 
   // Se guardan como números JSON (antes se guardaban como texto doblemente serializado)
   const updates = [
@@ -34,7 +36,7 @@ export async function saveSettings(input: { subscriptionDiscount: string; lowSto
     const { error } = await db.from('app_config').update({ value: update.value }).eq('key', update.key)
     if (error) {
       console.error('[settings] error guardando', update.key, error)
-      return { error: 'No se pudo guardar la configuración.' }
+      return { error: t('No se pudo guardar la configuración.') }
     }
   }
 
@@ -44,18 +46,18 @@ export async function saveSettings(input: { subscriptionDiscount: string; lowSto
     const { error } = await db.from('app_config').delete().eq('key', 'shipping_flat_cents')
     if (error) {
       console.error('[settings] error quitando costo de envío', error)
-      return { error: 'No se pudo guardar la configuración.' }
+      return { error: t('No se pudo guardar la configuración.') }
     }
   } else {
     const pesos = Number(envio)
-    if (!Number.isFinite(pesos) || pesos < 0 || pesos > 100000) return { error: 'El costo de envío debe ser un número de 0 en adelante.' }
+    if (!Number.isFinite(pesos) || pesos < 0 || pesos > 100000) return { error: t('El costo de envío debe ser un número de 0 en adelante.') }
     const { error } = await db.from('app_config').upsert(
       { key: 'shipping_flat_cents', value: pesosToCents(pesos), label: 'Costo de envío nacional (centavos)' },
       { onConflict: 'key' },
     )
     if (error) {
       console.error('[settings] error guardando costo de envío', error)
-      return { error: 'No se pudo guardar la configuración.' }
+      return { error: t('No se pudo guardar la configuración.') }
     }
   }
 
@@ -69,10 +71,11 @@ const zoneSchema = z.object({
 })
 
 export async function addDeliveryZone(colonia: string, cp?: string) {
+  const { t } = await leerTraductor()
   const { db } = await requireAdmin()
 
   const parsed = zoneSchema.safeParse({ colonia, cp: cp ? cp : null })
-  if (!parsed.success) return { error: 'Nombre de zona o código postal inválido.' }
+  if (!parsed.success) return { error: t('Nombre de zona o código postal inválido.') }
 
   const { data: zone, error } = await db
     .from('delivery_zones')
@@ -82,20 +85,21 @@ export async function addDeliveryZone(colonia: string, cp?: string) {
 
   if (error) {
     console.error('[settings] error agregando zona', error)
-    return { error: 'No se pudo agregar la zona.' }
+    return { error: t('No se pudo agregar la zona.') }
   }
   revalidatePath('/settings')
   return { zone }
 }
 
 export async function removeDeliveryZone(id: string) {
+  const { t } = await leerTraductor()
   const { db } = await requireAdmin()
-  if (!z.guid().safeParse(id).success) return { error: 'Zona inválida.' }
+  if (!z.guid().safeParse(id).success) return { error: t('Zona inválida.') }
 
   const { error } = await db.from('delivery_zones').update({ is_active: false }).eq('id', id)
   if (error) {
     console.error('[settings] error quitando zona', error)
-    return { error: 'No se pudo quitar la zona.' }
+    return { error: t('No se pudo quitar la zona.') }
   }
   revalidatePath('/settings')
   return { success: true }

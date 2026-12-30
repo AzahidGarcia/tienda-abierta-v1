@@ -8,6 +8,8 @@ import { siteConfig } from '@tienda/shared/site-config'
 import { leerSesionStaff } from '@/lib/auth'
 import { configAsistente } from '@/lib/asistente'
 import { permitirUsoAsistente } from '@/lib/limite-uso'
+import { leerTraductor } from '@tienda/shared/idiomas-servidor'
+import { marca } from '@tienda/shared/idiomas'
 
 // ============================================================
 // POST /api/asistente — el asistente de IA interno del panel.
@@ -34,7 +36,7 @@ import { permitirUsoAsistente } from '@/lib/limite-uso'
 // ============================================================
 
 // Mensaje igual para cualquier falla del proveedor: el detalle va a la consola del servidor
-const ERROR_PROVEEDOR = 'El asistente no pudo responder. Revisa la configuración del proveedor.'
+const ERROR_PROVEEDOR = marca('El asistente no pudo responder. Revisa la configuración del proveedor.')
 
 // Respuesta JSON que ningún navegador ni proxy debe guardar en caché
 function responder(datos: { respuesta: string } | { error: string }, status = 200) {
@@ -45,34 +47,36 @@ function responder(datos: { respuesta: string } | { error: string }, status = 20
 }
 
 export async function POST(req: Request) {
+  const traductor = await leerTraductor()
+  const { t } = traductor
   // 1. Defensa CSRF: si el navegador dice de qué sitio viene, tiene que ser este
   const hosts = [req.headers.get('host'), req.headers.get('x-forwarded-host')]
   if (!origenPermitido(req.headers.get('origin'), hosts)) {
-    return responder({ error: 'Origen no permitido.' }, 403)
+    return responder({ error: t('Origen no permitido.') }, 403)
   }
 
   // 2. Solo cuentas activas del equipo (el proxy ya lo revisó; se vuelve a revisar aquí)
   const sesion = await leerSesionStaff()
   if (sesion.estado === 'sin-sesion') {
-    return responder({ error: 'Inicia sesión en el panel.' }, 401)
+    return responder({ error: t('Inicia sesión en el panel.') }, 401)
   }
   if (sesion.estado === 'no-staff') {
-    return responder({ error: 'Tu cuenta no es del equipo.' }, 403)
+    return responder({ error: t('Tu cuenta no es del equipo.') }, 403)
   }
 
   // 3. ¿Está configurado?
   const config = configAsistente()
   if (!config.activo) {
-    return responder({ error: 'El asistente no está configurado.' }, 503)
+    return responder({ error: t('El asistente no está configurado.') }, 503)
   }
 
   // 4. Solo JSON y como máximo 64 KB (se cuentan los bytes reales al leer)
   if (!esContenidoJson(req.headers.get('content-type'))) {
-    return responder({ error: 'La petición debe ser JSON.' }, 415)
+    return responder({ error: t('La petición debe ser JSON.') }, 415)
   }
   const crudo = await leerCuerpoConLimite(req, LIMITES_ASISTENTE.cuerpoMaxBytes)
   if (crudo === null) {
-    return responder({ error: 'La conversación es muy larga. Empieza una nueva.' }, 413)
+    return responder({ error: t('La conversación es muy larga. Empieza una nueva.') }, 413)
   }
 
   // 5. Validar lo que llegó del navegador: solo se toman mensajes y ruta
@@ -80,9 +84,9 @@ export async function POST(req: Request) {
   try {
     cuerpo = JSON.parse(crudo)
   } catch {
-    return responder({ error: 'Petición inválida.' }, 400)
+    return responder({ error: t('Petición inválida.') }, 400)
   }
-  const validacion = validarMensajes(cuerpo)
+  const validacion = validarMensajes(cuerpo, traductor)
   if (!validacion.ok) {
     return responder({ error: validacion.error }, 400)
   }
@@ -90,12 +94,12 @@ export async function POST(req: Request) {
 
   // 6. Límite de uso por persona (por user_id, nunca compartido)
   if (!permitirUsoAsistente(sesion.user.id)) {
-    return responder({ error: 'Enviaste muchos mensajes seguidos. Espera un minuto.' }, 429)
+    return responder({ error: t('Enviaste muchos mensajes seguidos. Espera un minuto.') }, 429)
   }
 
   // Modo demo: responde sin llamar a nadie (para probar la interfaz)
   if (config.proveedor === 'demo') {
-    return responder({ respuesta: respuestaDemo(mensajes[mensajes.length - 1].texto) })
+    return responder({ respuesta: respuestaDemo(mensajes[mensajes.length - 1].texto, traductor) })
   }
 
   // 7. Preguntarle al proveedor, con tiempo máximo. El rol sale de la sesión
@@ -105,7 +109,7 @@ export async function POST(req: Request) {
     nicho: siteConfig.nicho,
     ruta,
     rol: rolDelPanel(sesion.staff.role),
-  })
+  }, traductor)
   const { url, init } = armarPeticion(config, sistema, mensajes)
 
   const control = new AbortController()
@@ -117,7 +121,7 @@ export async function POST(req: Request) {
     if (!res.ok) {
       // Se registra el código y el inicio del error del proveedor (nunca la llave ni los mensajes)
       console.error(`[asistente] ${config.proveedor} respondió ${res.status}: ${detalleParaConsola(texto, config.llave)}`)
-      return responder({ error: ERROR_PROVEEDOR }, 502)
+      return responder({ error: t(ERROR_PROVEEDOR) }, 502)
     }
 
     let json: unknown = null
@@ -126,7 +130,7 @@ export async function POST(req: Request) {
     const respuesta = leerRespuesta(config.proveedor, json)
     if (!respuesta) {
       console.error(`[asistente] ${config.proveedor} respondió sin texto (modelo ${config.modelo})`)
-      return responder({ error: ERROR_PROVEEDOR }, 502)
+      return responder({ error: t(ERROR_PROVEEDOR) }, 502)
     }
 
     return responder({ respuesta })
@@ -136,7 +140,7 @@ export async function POST(req: Request) {
       : detalleParaConsola(e instanceof Error ? e.message : String(e), config.llave)
     // Se anota solo el servidor (host), no la dirección completa
     console.error(`[asistente] no se pudo llamar a ${config.proveedor} (${url.split('/')[2] ?? ''}): ${motivo}`)
-    return responder({ error: ERROR_PROVEEDOR }, control.signal.aborted ? 504 : 502)
+    return responder({ error: t(ERROR_PROVEEDOR) }, control.signal.aborted ? 504 : 502)
   } finally {
     clearTimeout(temporizador)
   }

@@ -5,6 +5,7 @@ import { z } from 'zod'
 // zod 4: z.guid() acepta cualquier UUID 8-4-4-4-12, igual que z.string().uuid() en zod 3
 // (z.uuid() de zod 4 es más estricto y rechazaría IDs de prueba no RFC).
 import { requireStaff } from '@/lib/auth'
+import { leerTraductor } from '@tienda/shared/idiomas-servidor'
 
 const adjustSchema = z.object({
   inventoryId: z.guid(),
@@ -16,10 +17,11 @@ const adjustSchema = z.object({
 })
 
 export async function adjustInventory(rawInput: z.input<typeof adjustSchema>) {
+  const { t } = await leerTraductor()
   const { db, user } = await requireStaff()
 
   const parsed = adjustSchema.safeParse(rawInput)
-  if (!parsed.success) return { error: 'Datos inválidos.' }
+  if (!parsed.success) return { error: t('Datos inválidos.') }
   const input = parsed.data
 
   const { data: currentInv, error: readError } = await db
@@ -30,9 +32,9 @@ export async function adjustInventory(rawInput: z.input<typeof adjustSchema>) {
 
   if (readError) {
     console.error('[inventory] error leyendo inventario', readError)
-    return { error: 'Error al actualizar el inventario.' }
+    return { error: t('Error al actualizar el inventario.') }
   }
-  if (!currentInv || currentInv.variant_id !== input.variantId) return { error: 'Inventario no encontrado.' }
+  if (!currentInv || currentInv.variant_id !== input.variantId) return { error: t('Inventario no encontrado.') }
 
   // Nota: es leer-y-escribir (no atómico). Para un panel con pocas personas
   // es suficiente; `.eq('quantity', ...)` evita pisar un cambio simultáneo.
@@ -51,10 +53,10 @@ export async function adjustInventory(rawInput: z.input<typeof adjustSchema>) {
 
   if (updateError) {
     console.error('[inventory] error actualizando', updateError)
-    return { error: 'Error al actualizar el inventario.' }
+    return { error: t('Error al actualizar el inventario.') }
   }
   if (!updated || updated.length === 0) {
-    return { error: 'El inventario cambió mientras lo editabas. Recarga la página.' }
+    return { error: t('El inventario cambió mientras lo editabas. Recarga la página.') }
   }
 
   // Se registra el cambio real aplicado (puede ser menor si se topó en 0)

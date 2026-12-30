@@ -1,5 +1,7 @@
 # Manual técnico · Tienda Abierta
 
+**Español** · [English](en/manual-tecnico.md) · [简体中文](zh-CN/manual-tecnico.md) · [日本語](ja/manual-tecnico.md) · [Português](pt-BR/manual-tecnico.md) · [Deutsch](de/manual-tecnico.md)
+
 Para quien instala, despliega o mantiene Tienda Abierta. Trae diagramas de la
 arquitectura y de los flujos, y capturas reales de la instalación guiada. Las
 secciones 4, 5, 12 a 14 y 19 sirven también sin programar; las demás suponen que
@@ -27,7 +29,8 @@ y panel) está en el [manual de usuario](manual-usuario.md).
 17. [Apariencia: temas y tokens de diseño](#17-apariencia-temas-y-tokens-de-diseño)
 18. [Cómo pedirle a una IA que te ayude a editarlo o adaptarlo a tu negocio](#18-cómo-pedirle-a-una-ia-que-te-ayude-a-editarlo-o-adaptarlo-a-tu-negocio)
 19. [Asistente de IA](#19-asistente-de-ia)
-20. [Requisitos y dispositivos compatibles](#requisitos-y-dispositivos-compatibles-resumen)
+20. [Idiomas](#20-idiomas)
+21. [Requisitos y dispositivos compatibles](#requisitos-y-dispositivos-compatibles-resumen)
 
 ### Ruta rápida: ¿por dónde empiezo?
 
@@ -193,7 +196,7 @@ npm run dev:panel                        # http://localhost:3001 (otra terminal)
 Staff de ejemplo: `admin@example.org` / `dev-password-123` (solo local). Los
 correos locales se ven en Inbucket/Mailpit, en la dirección que imprime `supabase start`.
 
-Los datos de ejemplo (`seed.sql`) son de una juguería: pon `NEXT_PUBLIC_NICHO=alimentos`
+Los datos de ejemplo (`seed.sql`) son de una panadería con despensa y bebidas: pon `NEXT_PUBLIC_NICHO=alimentos`
 en los dos `.env.local` para que categorías y fichas coincidan.
 
 ---
@@ -513,7 +516,7 @@ flowchart LR
 | El cliente se registra y nunca llega la confirmación | Sin SMTP propio | Sección 6 |
 | "Email address not authorized" | Sin SMTP propio | Sección 6 |
 | El enlace del correo cae en la página de inicio | Falta la dirección en *Redirect URLs* | Sección 4.1 paso 3 |
-| "El enlace no es válido o ya expiró" | Ya se usó o venció | Pedir otro |
+| "El enlace del correo no es válido o ya expiró" | Ya se usó o venció | Pedir otro |
 | "Tu cuenta no tiene acceso al panel" | No está en `staff_profiles` o está inactiva | Sección 4.2 |
 | "Lo sentimos, todavía no entregamos en esa zona" | Zona sin dar de alta | *Configuración → Zonas de entrega* |
 | Un pedido no avanza de estado | La transición no está permitida o no hay inventario | Revisa el mensaje; la tabla vive en `cambiar_estado_pedido()` |
@@ -544,6 +547,8 @@ el panel, con el mismo valor) elige un *preset* de `packages/shared/nichos.ts`:
 Cada preset define: eslogan y descripción de ejemplo, categorías (nombre y color),
 cómo se llama la variante, las etiquetas de los tipos de producto, qué secciones
 de la ficha se muestran, el texto de cada sello y los modos de entrega sugeridos.
+La descripción y *Modo de uso y cuidados* no dependen del preset: la ficha las muestra
+en todos los nichos si el producto las tiene.
 
 **Prioridad** (la documenta `packages/shared/site-config.ts`): gana la variable
 `NEXT_PUBLIC_*` si tiene algo escrito; si no, el preset del nicho; si no, el valor
@@ -594,7 +599,7 @@ a la migración 006 quedan como `zonas` con envío 0.
 ## 14. Pago en línea (opcional)
 
 Apagado por defecto. Cuando está apagado o le falta algo, la tienda funciona como
-siempre ("te contactamos para el pago") y el motivo queda en el log de la tienda
+siempre ("Te contactaremos para el pago") y el motivo queda en el log de la tienda
 (solo nombres de variables).
 
 ### 14.1 Cómo funciona
@@ -993,7 +998,7 @@ Ejemplo de uso (la respuesta real depende del modelo):
 ```text
 Persona: ¿Cómo cancelo un pedido que ya confirmé?
 Asistente: 1. Abre Pedidos y entra al pedido.
-           2. En "Estado del pedido" elige Cancelado (se puede antes de Entregado).
+           2. En "Estado del pedido" elige "Cancelar pedido" (se puede antes de Entregado).
            3. Las existencias regresan solas al inventario.
 ```
 
@@ -1224,6 +1229,41 @@ programar: usa `openai` con su `ASISTENTE_URL`. Si no:
 
 ---
 
+## 20. Idiomas
+
+Las dos apps, los manuales y el README están en español (el original), inglés,
+chino simplificado, japonés, portugués de Brasil y alemán, más variantes cortas
+`es-419`, `en-GB` y `pt-PT`. La guía completa está en
+[scripts/idiomas/README.md](../scripts/idiomas/README.md).
+
+**Qué idioma se usa**, en este orden:
+
+1. El que la persona eligió en el selector (pie de página de la tienda; menú,
+   entrada y `/instalar` del panel). Se guarda un año en la cookie `idioma` del
+   navegador, para el dominio de cada app.
+2. Si no eligió, `IDIOMA_POR_DEFECTO`: `es-MX`, `es-419`, `en`, `en-GB`,
+   `zh-CN`, `ja`, `pt-BR`, `pt-PT` o `de`. Un valor que no se reconoce se ignora.
+3. Si tampoco hay, `es-MX`.
+
+No se deduce del navegador. Pon el mismo `IDIOMA_POR_DEFECTO` en la tienda y en el
+panel y vuelve a desplegar después de cambiarlo; también fija el idioma del aviso
+de Slack. Los correos de cuenta salen de la plantilla de Supabase
+([docs/correos/README.md](correos/README.md)). La moneda y la zona horaria no
+cambian con el idioma.
+
+**Corregir una traducción.**
+
+- Pantallas: busca el texto en `packages/shared/idiomas/<LANG>.json`. La clave es
+  el texto en español (lo que va después de `||` es contexto); cambia solo el
+  valor, sin tocar `{variables}` ni marcas `<1>…</1>`. `es-419`, `en-GB` y `pt-PT`
+  solo traen lo distinto y lo demás lo heredan. Después corre `npm run idiomas:revisa`.
+- Manuales y README: corrige `docs/<idioma>/…` o `README.<idioma>.md` y séllalo con
+  `node scripts/idiomas/revisa-idiomas.mjs <archivo> --sellar`.
+- Si no lo vas a cambiar tú, abre un issue con el idioma, la pantalla, el texto
+  actual y tu propuesta.
+
+---
+
 ## Requisitos y dispositivos compatibles (resumen)
 
 **Para usarlo (clientes y equipo).** Funciona en el
@@ -1237,7 +1277,7 @@ sea de estas versiones o más nuevo:
 | Firefox | 111 (marzo 2023) | |
 | Safari | 16.4 (marzo 2023) | iPhone y iPad con iOS/iPadOS 16.4 o más nuevo; en iPhone todos los navegadores usan el motor de Safari |
 
-Las versiones salen de lo que exigen Next.js 16 ([navegadores soportados](https://nextjs.org/docs/architecture/supported-browsers)); están
+Las versiones salen de lo que exige Next.js 16 ([navegadores soportados](https://nextjs.org/docs/architecture/supported-browsers)); están
 fijadas en `browserslist` de `storefront/package.json` y `backoffice/package.json`. Internet Explorer y navegadores más
 viejos no funcionan.
 

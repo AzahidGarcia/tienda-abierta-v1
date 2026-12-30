@@ -1,13 +1,13 @@
-<!-- fuente: README.md 1963ec06b7e4 -->
+<!-- fuente: README.md 8f0f01d479cb -->
 # Tienda Abierta
 
 [Español](README.md) · [English](README.en.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · [Português](README.pt-BR.md) · **Deutsch**
 
-> Die App, die Handbücher und die verlinkten Screenshots sind noch auf Spanisch
-> und werden gerade übersetzt. Klingt hier etwas schief? Dann eröffne bitte ein
-> Issue mit deinem Korrekturvorschlag.
+> App und Handbücher gibt es jetzt auf Deutsch; die Sprache wählst du in der App.
+> Die Screenshots sind vorerst noch auf Spanisch. Klingt hier etwas schief? Dann
+> eröffne bitte ein Issue mit deinem Korrekturvorschlag.
 
-![Ein Laden um die Ecke mit seinem Katalog auf dem Handy, daneben die Bestellübersicht mit Beispieldaten](./docs/img/portada.png)
+![Ein Laden um die Ecke mit seinem Katalog auf dem Handy, daneben die Bestellübersicht mit Beispieldaten](docs/img/portada.png)
 
 **Dein Onlineshop samt Verwaltungsbereich, bereit zum Verkaufen.** Tienda Abierta
 (spanisch für „offener Laden“) bringt Katalog, Warenkorb, Checkout mit Gutscheinen,
@@ -19,11 +19,11 @@ selbst, ob du Online-Zahlung brauchst.
 > - **Was es ist:** ein Open-Source-Onlineshop mit Verwaltungsbereich (Bestellungen, Bestand, Produkte, Gutscheine).
 > - **Für wen:** kleine Geschäfte, die über WhatsApp oder soziale Netzwerke verkaufen und einen eigenen Shop wollen, und alle, die ihn für sie installieren.
 > - **So installierst du es:** Du fügst eine SQL-Datei in Supabase ein und veröffentlichst die beiden Apps per Button ([ohne Programmieren](#ohne-programmieren-für-selbstständige)).
-> - **Du programmierst oder bist ein KI-Agent:** Fang mit [AGENTS.md](./AGENTS.md) an (und mit [llms.txt](./llms.txt)).
+> - **Du programmierst oder bist ein KI-Agent:** Fang mit [AGENTS.md](AGENTS.md) an (und mit [llms.txt](llms.txt)).
 
 | Der Shop, den deine Kundschaft sieht | Der Verwaltungsbereich, in dem du Bestellungen bearbeitest |
 |---|---|
-| ![Startseite des Shops](./docs/img/escritorio/tienda-inicio.png) | ![Dashboard](./docs/img/escritorio/panel-inicio.png) |
+| ![Startseite des Shops](docs/img/escritorio/tienda-inicio.png) | ![Dashboard](docs/img/escritorio/panel-inicio.png) |
 
 > Ein Open-Source-Projekt von [Strivark](https://strivark.com), entwickelt von
 > [Azahid García](https://github.com/AzahidGarcia) (MIT-Lizenz). Die Screenshots sind echt und zeigen
@@ -76,7 +76,7 @@ selbst, ob du Online-Zahlung brauchst.
 Es läuft auf Handy, Tablet und Computer, mit jedem Betriebssystem und einem aktuellen
 Browser ([Voraussetzungen](#voraussetzungen-und-kompatible-geräte)). End-to-End
 getestet in Chromium, Firefox und Safari, auf Handy, Tablet und Desktop
-([Tests](./e2e/README.md)).
+([Tests](e2e/README.md)).
 
 ---
 
@@ -86,21 +86,21 @@ getestet in Chromium, Firefox und Safari, auf Handy, Tablet und Desktop
 
 | Katalog | Produktseite und Warenkorb | Checkout: Lieferung und Zahlung |
 |---|---|---|
-| ![Katalog](./docs/img/escritorio/tienda-catalogo.png) | ![Warenkorb](./docs/img/escritorio/tienda-carrito.png) | ![Checkout](./docs/img/escritorio/checkout-6-pago-en-linea.png) |
+| ![Katalog](docs/img/escritorio/tienda-catalogo.png) | ![Warenkorb](docs/img/escritorio/tienda-carrito.png) | ![Checkout](docs/img/escritorio/checkout-6-pago-en-linea.png) |
 
 **Bestellungen bearbeiten**
 
 | Bestellungen (*Pedidos*) | Details einer Bestellung | Bestand (*Inventario*) |
 |---|---|---|
-| ![Bestellungen](./docs/img/escritorio/panel-pedidos.png) | ![Details einer Bestellung](./docs/img/escritorio/panel-pedido-detalle.png) | ![Bestand korrigieren](./docs/img/escritorio/panel-inventario-ajustar.png) |
+| ![Bestellungen](docs/img/escritorio/panel-pedidos.png) | ![Details einer Bestellung](docs/img/escritorio/panel-pedido-detalle.png) | ![Bestand korrigieren](docs/img/escritorio/panel-inventario-ajustar.png) |
 
 **Am Handy**
 
 | Shop | Checkout | Meine Bestellungen (*Mis pedidos*) | Verwaltungsbereich |
 |---|---|---|---|
-| <img src="./docs/img/celular/tienda-catalogo.png" width="180" alt="Katalog am Handy"> | <img src="./docs/img/celular/checkout-4-recoger.png" width="180" alt="Checkout am Handy"> | <img src="./docs/img/celular/cuenta-pedidos.png" width="180" alt="Meine Bestellungen am Handy"> | <img src="./docs/img/celular/panel-pedido-detalle.png" width="180" alt="Verwaltungsbereich am Handy"> |
+| <img src="docs/img/celular/tienda-catalogo.png" width="180" alt="Katalog am Handy"> | <img src="docs/img/celular/checkout-4-recoger.png" width="180" alt="Checkout am Handy"> | <img src="docs/img/celular/cuenta-pedidos.png" width="180" alt="Meine Bestellungen am Handy"> | <img src="docs/img/celular/panel-pedido-detalle.png" width="180" alt="Verwaltungsbereich am Handy"> |
 
-Alle Seiten sind im [Benutzerhandbuch](./docs/manual-usuario.md) Schritt für Schritt erklärt.
+Alle Seiten sind im [Benutzerhandbuch](docs/de/manual-usuario.md) Schritt für Schritt erklärt.
 
 ---
 
@@ -113,14 +113,14 @@ sich in wenigen Sekunden.
 
 | Lino (Standard) | Grafito | Bosque | Coral |
 |---|---|---|---|
-| ![Thema Lino](./docs/img/escritorio/tienda-inicio.png) | ![Thema Grafito](./docs/img/escritorio/tema-grafito.png) | ![Thema Bosque](./docs/img/escritorio/tema-bosque.png) | ![Thema Coral](./docs/img/escritorio/tema-coral.png) |
+| ![Thema Lino](docs/img/escritorio/tienda-inicio.png) | ![Thema Grafito](docs/img/escritorio/tema-grafito.png) | ![Thema Bosque](docs/img/escritorio/tema-bosque.png) | ![Thema Coral](docs/img/escritorio/tema-coral.png) |
 
-![Editor für das Erscheinungsbild mit Vorschau](./docs/img/escritorio/apariencia-1-tema.png)
+![Editor für das Erscheinungsbild mit Vorschau](docs/img/escritorio/apariencia-1-tema.png)
 
 | Wer | Was sich ändern lässt | Wo |
 |---|---|---|
-| Ohne Programmieren | Thema, 5 Farben, Schrift für Überschriften und Text, Großschreibung, Ecken, Produkte pro Reihe, Reihenfolge und Sichtbarkeit der Bereiche auf der Startseite | Panel → Erscheinungsbild ([Handbuch](./docs/manual-usuario.md#apariencia-solo-administración)) |
-| Mit Programmieren | Neue Themen, neue Schriften, neue Bereiche für die Startseite, Design-Tokens | `packages/shared/apariencia.ts`, `globals.css` und `lib/fuentes.ts` jeder App ([technisches Handbuch](./docs/manual-tecnico.md#17-apariencia-temas-y-tokens-de-diseño)) |
+| Ohne Programmieren | Thema, 5 Farben, Schrift für Überschriften und Text, Großschreibung, Ecken, Produkte pro Reihe, Reihenfolge und Sichtbarkeit der Bereiche auf der Startseite | Panel → Erscheinungsbild ([Handbuch](docs/de/manual-usuario.md#erscheinungsbild-nur-administration)) |
+| Mit Programmieren | Neue Themen, neue Schriften, neue Bereiche für die Startseite, Design-Tokens | `packages/shared/apariencia.ts`, `globals.css` und `lib/fuentes.ts` jeder App ([technisches Handbuch](docs/de/manual-tecnico.md#17-erscheinungsbild-themen-und-design-tokens)) |
 
 Der Editor warnt, wenn eine Farbe schlecht lesbar ist (Kontrast unter 4,5:1), und
 lehnt falsch geschriebene Farbwerte ab. Nur die Administration kann Änderungen
@@ -137,9 +137,9 @@ oder jeder kompatiblen API, Claude, Gemini oder einem eigenen Modell (Ollama, LM
 Studio). Er antwortet nur mit Text: Er liest die Datenbank nicht, ändert nichts und
 kennt nur die Seiten, die das jeweilige Konto mit seiner Rolle nutzen darf.
 
-![KI-Assistent im Verwaltungsbereich (Testmodus)](./docs/img/escritorio/asistente.png)
+![KI-Assistent im Verwaltungsbereich (Testmodus)](docs/img/escritorio/asistente.png)
 
-Variablen, Anbieter und Schutzmaßnahmen: [technisches Handbuch, Abschnitt 19](./docs/manual-tecnico.md#19-asistente-de-ia).
+Variablen, Anbieter und Schutzmaßnahmen: [technisches Handbuch, Abschnitt 19](docs/de/manual-tecnico.md#19-ki-assistent).
 
 ---
 
@@ -159,8 +159,8 @@ es mit Kontext: was du verkaufst, was du ändern willst und die passenden Dateie
 Bevor du veröffentlichst, was die KI geändert hat: Sieh dir den Diff an, führe
 `npm test`, `npm run type-check` und die E2E-Tests aus und probiere es in einem Branch
 aus. Die vollständige Anleitung mit Beispielanweisungen zum Kopieren steht im
-[Benutzerhandbuch](./docs/manual-usuario.md#cómo-pedirle-a-una-ia-que-te-ayude-a-editarlo-o-adaptarlo-a-tu-negocio)
-(ohne Programmieren) und im [technischen Handbuch](./docs/manual-tecnico.md#18-cómo-pedirle-a-una-ia-que-te-ayude-a-editarlo-o-adaptarlo-a-tu-negocio) (mit Programmieren).
+[Benutzerhandbuch](docs/de/manual-usuario.md#so-bittest-du-eine-ki-um-hilfe-beim-bearbeiten-oder-anpassen-an-dein-geschäft)
+(ohne Programmieren) und im [technischen Handbuch](docs/de/manual-tecnico.md#18-so-bittest-du-eine-ki-um-hilfe-beim-bearbeiten-oder-anpassen-an-dein-geschäft) (mit Programmieren).
 
 ---
 
@@ -182,10 +182,10 @@ flowchart LR
 
 | Handbuch | Für wen | Was drinsteht |
 |---|---|---|
-| [Benutzerhandbuch](./docs/manual-usuario.md) | Kundschaft, Team und Inhaber | Jede Seite mit Screenshots, Ablaufdiagramme, Rollen und Berechtigungen, Beispiele je Branche, Problemlösung, häufige Fragen und Glossar. |
-| [Technisches Handbuch](./docs/manual-tecnico.md) | Wer installiert oder wartet | Architektur in Diagrammen, Installation mit Screenshots, Variablen, E-Mail, Backups, Online-Zahlung, KI-Assistent, Tests und technisches Glossar. |
-| [Standardentscheidungen](./docs/DECISIONES.md) | Wer es anpasst | Warum es so voreingestellt ist. |
-| [Betrieb](./docs/OPERACION.md) | Wer es wartet | Backups, Monitoring und Wiederherstellung. |
+| [Benutzerhandbuch](docs/de/manual-usuario.md) | Kundschaft, Team und Inhaber | Jede Seite mit Screenshots, Ablaufdiagramme, Rollen und Berechtigungen, Beispiele je Branche, Problemlösung, häufige Fragen und Glossar. |
+| [Technisches Handbuch](docs/de/manual-tecnico.md) | Wer installiert oder wartet | Architektur in Diagrammen, Installation mit Screenshots, Variablen, E-Mail, Backups, Online-Zahlung, KI-Assistent, Tests und technisches Glossar. |
+| [Standardentscheidungen](docs/de/DECISIONES.md) | Wer es anpasst | Warum es so voreingestellt ist. |
+| [Betrieb](docs/de/OPERACION.md) | Wer es wartet | Backups, Monitoring und Wiederherstellung. |
 
 ---
 
@@ -213,13 +213,13 @@ oder Render). Alle haben für den Anfang einen kostenlosen Tarif; lies den Hinwe
 2. **Lege ein Projekt bei Supabase an** (kostenlos): [supabase.com](https://supabase.com).
    Bewahre das Datenbankpasswort an einem sicheren Ort auf.
 3. **Lege die Datenbank an.** Öffne die Datei
-   [`supabase/instalacion-completa.sql`](./supabase/instalacion-completa.sql),
+   [`supabase/instalacion-completa.sql`](supabase/instalacion-completa.sql),
    kopiere den ganzen Inhalt, füge ihn in Supabase > **SQL Editor** ein und klicke genau
    einmal auf **Run**. Dort muss „Success“ stehen.
 4. **Kopiere deine Supabase-Schlüssel** aus *Project Settings > API*: die Projekt-URL,
    den Schlüssel `anon` und den Schlüssel `service_role` (dieser ist geheim).
 5. **Veröffentliche Shop und Verwaltungsbereich** mit den Buttons und fülle die
-   Variablen aus, die das Formular abfragt (was jede bedeutet: [Variablen](./docs/manual-tecnico.md#5-variables-de-entorno)).
+   Variablen aus, die das Formular abfragt (was jede bedeutet: [Variablen](docs/de/manual-tecnico.md#5-umgebungsvariablen)).
 
    | Vercel (ein Button pro App) | Render (beide Apps zusammen) |
    |---|---|
@@ -237,13 +237,13 @@ oder Render). Alle haben für den Anfang einen kostenlosen Tarif; lies den Hinwe
 
    | 6. Prüfung in `/instalar` | 7. Erstes Konto |
    |---|---|
-   | ![Prüfung der Installation](./docs/img/instalacion/instalar-1-revision.png) | ![Das erste Konto anlegen](./docs/img/instalacion/instalar-2-formulario.png) |
+   | ![Prüfung der Installation](docs/img/instalacion/instalar-1-revision.png) | ![Das erste Konto anlegen](docs/img/instalacion/instalar-2-formulario.png) |
 8. **Lege deine Produkte an**, direkt im Verwaltungsbereich (*Produkte > Produkt hinzufügen*,
    spanisch *Productos > Agregar producto*), und stelle *Bestand*, *Inhalte*
    (*Contenido*, Texte der Startseite) und *Einstellungen* (*Configuración*,
    Liefergebiete und Versandkosten) ein.
 9. **Richte die E-Mail ein**, damit deine Kundschaft die Kontobestätigung bekommt
-   ([technisches Handbuch, Abschnitt 6](./docs/manual-tecnico.md#6-correo-confirmar-cuenta-y-recuperar-contraseña)).
+   ([technisches Handbuch, Abschnitt 6](docs/de/manual-tecnico.md#6-e-mail-konto-bestätigen-und-passwort-zurücksetzen)).
 10. **(Optional) Aktiviere die Online-Zahlung** mit Stripe oder Mercado Pago:
     [Online-Zahlung](#online-zahlung-optional).
 
@@ -263,7 +263,7 @@ sagen die kostenlosen Tarife heute (abgerufen am 18. Dezember 2026):
 | Netlify Free | 300 Credits im Monat mit festem Limit, ohne automatisches Nachladen; laut Netlify ideal für kleine Experimente. Kommerzielle Nutzung erwähnt die Preisseite nicht. | [Preise](https://netlify.com/pricing) und [Tarife mit Credits](https://docs.netlify.com/manage/billing/billing-for-credit-based-plans/credit-based-pricing-plans/) |
 
 Für Netlify gibt es keinen Button: Lege zwei Sites aus demselben Repository an, eine mit
-`storefront` als *Base directory* und eine mit `backoffice` ([technisches Handbuch, 4.3](./docs/manual-tecnico.md#43-tienda-y-panel)).
+`storefront` als *Base directory* und eine mit `backoffice` ([technisches Handbuch, 4.3](docs/de/manual-tecnico.md#43-shop-und-verwaltungsbereich)).
 
 ---
 
@@ -369,7 +369,7 @@ Statusübergänge einer Bestellung ist die SQL-Funktion `cambiar_estado_pedido()
 | `belleza` | Haut, Haare, Make-up, Sets | Packungsgröße | Wie oben, dazu Inhaltsstoffe, Siegel „ohne Konservierungsstoffe“ und Nettofüllmenge | Versand, Abholung |
 
 Eine Branche hinzufügen: Kopiere ein Preset in `packages/shared/nichos.ts`. Die Datenbank
-musst du dafür nicht anfassen ([technisches Handbuch, Abschnitt 12](./docs/manual-tecnico.md#12-nichos-y-personalización-sin-código)).
+musst du dafür nicht anfassen ([technisches Handbuch, Abschnitt 12](docs/de/manual-tecnico.md#12-branchen-und-anpassung-ohne-code)).
 
 ### Befehle
 
@@ -417,7 +417,7 @@ npm run impacto -- <nombreDeLaFuncion>   # ganze Aufrufkette und welche Seiten/A
 npm run mapa                              # erzeugt docs/MAPA.md neu (listet auch SQL-Funktionen, Trigger, Policies und .rpc())
 ```
 
-[docs/MAPA.md](./docs/MAPA.md) wird automatisch erzeugt, und die CI schlägt fehl, wenn die
+[docs/MAPA.md](docs/MAPA.md) wird automatisch erzeugt, und die CI schlägt fehl, wenn die
 Datei veraltet ist, genau wie bei `supabase/instalacion-completa.sql`.
 
 ---
@@ -436,20 +436,20 @@ STRIPE_WEBHOOK_SECRET=...       # oder MERCADOPAGO_WEBHOOK_SECRET=... (empfohlen
 Trage dann beim Anbieter die URL für die Meldungen ein: `<url-de-tu-tienda>/api/pagos-en-linea/aviso`.
 Fehlt etwas, fällt der Shop nicht aus: Er läuft ohne Online-Zahlung weiter und vermerkt es
 im Log. Testschlüssel, Echtbetrieb und Gebühren:
-[technisches Handbuch, Abschnitt 14](./docs/manual-tecnico.md#14-pago-en-línea-opcional).
+[technisches Handbuch, Abschnitt 14](docs/de/manual-tecnico.md#14-online-zahlung-optional).
 
 ## Betrieb
 
-Backups, Monitoring, Wiederherstellung und Aufbewahrung von Daten: [docs/OPERACION.md](./docs/OPERACION.md).
+Backups, Monitoring, Wiederherstellung und Aufbewahrung von Daten: [docs/OPERACION.md](docs/de/OPERACION.md).
 
 ## Sicherheit
 
 Siehe die Migration `003_oss_security_hardening.sql` (Härtung von RLS, Funktionen und
-Storage) und [SECURITY.md](./SECURITY.md).
+Storage) und [SECURITY.md](SECURITY.md).
 
 ## Lizenz
 
-[MIT](./LICENSE)
+[MIT](LICENSE)
 
 ### Das Projekt unterstützen
 

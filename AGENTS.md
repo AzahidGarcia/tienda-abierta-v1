@@ -42,6 +42,7 @@ npm workspaces · pruebas con `node --test` y Playwright · Node.js 20.9+.
 | Pago en línea y firmas | `packages/shared/{pagos-config,firmas-pago}.ts` |
 | Apariencia (temas y tokens) | `packages/shared/apariencia.ts` + `globals.css` y `lib/fuentes.ts` de cada app |
 | Asistente de IA (proveedores, roles, defensas) | `packages/shared/asistente.ts` |
+| Idiomas (traductor y catálogos) | `packages/shared/idiomas*.ts` y `packages/shared/idiomas/<LANG>.json` |
 | Quién puede qué | RLS en `supabase/migrations/` (sobre todo 001 y 003) + `backoffice/lib/auth.ts` |
 
 ## Comandos (desde la raíz)
@@ -56,6 +57,7 @@ npm run lint                # ESLint en las dos apps
 npm run build               # compila las dos apps
 npm run mapa                # regenera docs/MAPA.md (CI falla si quedó viejo: mapa:check)
 npm run impacto -- <fn>     # quién se ve afectado si cambias una función
+npm run idiomas:extrae      # junta los textos traducibles; idiomas:revisa revisa catálogos y texto sin traducir
 npm run sql:instalacion     # regenera supabase/instalacion-completa.sql (CI: sql:instalacion:check)
 cd e2e && npx playwright test --project=escritorio-chromium   # e2e (necesita Supabase local; ver e2e/README.md)
 ```
@@ -63,6 +65,7 @@ cd e2e && npx playwright test --project=escritorio-chromium   # e2e (necesita Su
 ## Convenciones
 
 - Español en código, comentarios, textos de UI y commits. Código sencillo y comentado: explica el porqué.
+- Todo texto que ve una persona pasa por el traductor: `t('Guardar cambios')`, y `marca('...')` en listas constantes. Guía: [scripts/idiomas/README.md](./scripts/idiomas/README.md#pantallas).
 - Una regla de negocio vive en UN archivo de `packages/shared/` con su prueba; las apps no la duplican.
 - Base de datos: migración NUEVA con el siguiente número (`008_*.sql`). Nunca edites una migración vieja.
   Después corre `npm run sql:instalacion`.

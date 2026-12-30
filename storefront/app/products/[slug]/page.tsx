@@ -6,17 +6,21 @@ import { siteConfig } from '@tienda/shared/site-config'
 import { etiquetaTipoProducto, type ColumnaSello } from '@tienda/shared/nichos'
 import { AddToCartSection } from '@/components/products/add-to-cart-section'
 import type { Metadata } from 'next'
+import { leerTraductor } from '@tienda/shared/idiomas-servidor'
+import { marca } from '@tienda/shared/idiomas'
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const { t } = await leerTraductor()
   // En Next 15+ `params` llega como Promise: hay que esperarlo.
   const { slug } = await params
   const supabase = await createClient()
   const { data } = await supabase.from('products').select('name, tagline').eq('slug', slug).single()
-  if (!data) return { title: 'Producto no encontrado' }
+  if (!data) return { title: t('Producto no encontrado') }
   return { title: `${data.name} — ${data.tagline ?? siteConfig.name}` }
 }
 
 export default async function ProductPage({ params }: { params: Promise<{ slug: string }> }) {
+  const { t, locale } = await leerTraductor()
   const { slug } = await params
   const supabase = await createClient()
 
@@ -53,6 +57,11 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
     ? reviews.reduce((s, r) => s + r.rating, 0) / reviews.length
     : null
 
+  // Un decimal, con el separador del idioma (4.5 o 4,5)
+  const promedio = avgRating !== null
+    ? new Intl.NumberFormat(locale, { minimumFractionDigits: 1, maximumFractionDigits: 1 }).format(avgRating)
+    : null
+
   // Qué secciones se muestran depende del nicho (packages/shared/nichos.ts).
   // Si el nicho no usa una sección, se oculta aunque la columna tenga datos.
   const { secciones, sellos } = siteConfig.nicho
@@ -60,7 +69,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
   const warnings = secciones.advertencias ? (product.warnings ?? []) as string[] : []
   const ingredientes = secciones.ingredientes ? (product.ingredients_list ?? []) as string[] : []
   const sellosActivos = secciones.sellos
-    ? (Object.keys(sellos) as ColumnaSello[]).filter(col => product[col]).map(col => sellos[col]!)
+    ? (Object.keys(sellos) as ColumnaSello[]).filter(col => product[col]).map(col => t(sellos[col]!))
     : []
 
   return (
@@ -88,7 +97,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
         <div>
           {/* Tipo y contenido */}
           <p className="text-xs font-semibold tracking-[0.18em] uppercase text-brand-accent mb-3">
-            {etiquetaTipoProducto(product.product_type, siteConfig.nicho)}
+            {t(etiquetaTipoProducto(product.product_type, siteConfig.nicho))}
             {secciones.contenidoNeto && product.net_content ? ` · ${product.net_content}` : ''}
           </p>
 
@@ -134,14 +143,14 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
         <div className="space-y-8">
           {product.description && (
             <div>
-              <SectionTitle>Acerca de este producto</SectionTitle>
+              <SectionTitle>{t('Acerca de este producto')}</SectionTitle>
               <p className="text-brand-subtle leading-relaxed">{product.description}</p>
             </div>
           )}
 
           {product.usage_instructions && (
             <div>
-              <SectionTitle>Modo de uso y cuidados</SectionTitle>
+              <SectionTitle>{t('Modo de uso y cuidados')}</SectionTitle>
               <p className="text-brand-subtle leading-relaxed">{product.usage_instructions}</p>
             </div>
           )}
@@ -149,7 +158,8 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
           {/* Lista de ingredientes */}
           {ingredientes.length > 0 && (
             <div>
-              <SectionTitle>Ingredientes</SectionTitle>
+              {/* En cosméticos otros idiomas usan otra palabra (de: Inhaltsstoffe, no Zutaten) */}
+              <SectionTitle>{siteConfig.nicho.nombre === 'belleza' ? t('Ingredientes', undefined, 'belleza') : t('Ingredientes')}</SectionTitle>
               <p className="text-brand-subtle text-sm">{ingredientes.join(', ')}.</p>
             </div>
           )}
@@ -158,16 +168,16 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
         {/* Right: nutrition table */}
         {Object.keys(nutrition).length > 0 && (
           <div>
-            <SectionTitle>Información nutrimental</SectionTitle>
+            <SectionTitle>{t('Información nutrimental')}</SectionTitle>
             <div className="border border-brand-muted rounded-tema overflow-hidden bg-white">
               <div className="bg-brand-muted/60 text-brand-ink px-4 py-2">
-                <p className="font-display text-lg font-semibold">Datos nutrimentales</p>
-                {product.net_content && <p className="text-xs text-brand-subtle">Porción: {product.net_content}</p>}
+                <p className="font-display text-lg font-semibold">{t('Datos nutrimentales')}</p>
+                {product.net_content && <p className="text-xs text-brand-subtle">{t('Porción: {contenido}', { contenido: product.net_content })}</p>}
               </div>
               <div className="divide-y divide-brand-muted">
                 {Object.entries(nutrition).map(([key, val]) => (
                   <div key={key} className="flex justify-between px-4 py-2 text-sm">
-                    <span className="capitalize text-gray-700">{NUTR_LABELS[key] ?? key}</span>
+                    <span className="capitalize text-gray-700">{t(NUTR_LABELS[key] ?? key)}</span>
                     <span className="font-bold">{val} {NUTR_UNITS[key] ?? 'g'}</span>
                   </div>
                 ))}
@@ -181,7 +191,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
       {reviews.length > 0 && (
         <div className="bg-brand-muted/50 py-12 px-4">
           <div className="max-w-6xl mx-auto">
-            <SectionTitle>Reseñas {avgRating !== null && `· ${avgRating.toFixed(1)} ★`}</SectionTitle>
+            <SectionTitle>{t('Reseñas · {promedio} ★', { promedio: promedio ?? '' })}</SectionTitle>
             <div className="grid md:grid-cols-2 gap-4 mt-4">
               {reviews.map(r => (
                 <div key={r.id} className="bg-white rounded-tema p-5 shadow-sm">
@@ -225,8 +235,8 @@ function Stars({ rating, color }: { rating: number; color: string }) {
 }
 
 const NUTR_LABELS: Record<string, string> = {
-  calories: 'Calorías', protein: 'Proteína', fat: 'Grasa total',
-  carbs: 'Carbohidratos', sugar: 'Azúcares', sodium: 'Sodio', fiber: 'Fibra',
+  calories: marca('Calorías'), protein: marca('Proteína'), fat: marca('Grasa total'),
+  carbs: marca('Carbohidratos'), sugar: marca('Azúcares'), sodium: marca('Sodio'), fiber: marca('Fibra'),
 }
 const NUTR_UNITS: Record<string, string> = {
   calories: 'kcal', sodium: 'mg',

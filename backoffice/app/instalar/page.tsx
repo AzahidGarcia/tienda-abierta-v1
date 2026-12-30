@@ -1,11 +1,14 @@
 import Link from 'next/link'
-import type { Metadata } from 'next'
 import { siteConfig } from '@tienda/shared/site-config'
 import { createAuthClient } from '@/lib/supabase/server'
 import { existeAdmin, revisarInstalacion, supabaseConfigurado, type EstadoPaso } from '@/lib/instalacion'
 import { PrimerAdminForm } from '@/components/instalar/primer-admin-form'
+import { SelectorIdioma } from '@tienda/shared/idiomas-react'
+import { leerTraductor, tituloTraducido } from '@tienda/shared/idiomas-servidor'
+import { conPartes } from '@tienda/shared/idiomas-partes'
+import { marca } from '@tienda/shared/idiomas'
 
-export const metadata: Metadata = { title: 'Instalación' }
+export const generateMetadata = tituloTraducido(marca('Instalación'))
 // Se revisa en cada visita (variables y base de datos pueden cambiar)
 export const dynamic = 'force-dynamic'
 
@@ -39,12 +42,13 @@ async function esAdminConSesion(): Promise<boolean> {
 }
 
 const ICONO: Record<EstadoPaso, { simbolo: string; clase: string; texto: string }> = {
-  ok:    { simbolo: '✓', clase: 'bg-green-100 text-green-700', texto: 'Listo' },
-  falta: { simbolo: '✗', clase: 'bg-red-100 text-red-700',     texto: 'Falta' },
-  aviso: { simbolo: '!', clase: 'bg-amber-100 text-amber-700', texto: 'Revisar' },
+  ok:    { simbolo: '✓', clase: 'bg-green-100 text-green-700', texto: marca('Listo', 'instalación') },
+  falta: { simbolo: '✗', clase: 'bg-red-100 text-red-700',     texto: marca('Falta', 'instalación') },
+  aviso: { simbolo: '!', clase: 'bg-amber-100 text-amber-700', texto: marca('Revisar', 'instalación') },
 }
 
 export default async function InstalarPage() {
+  const { t } = await leerTraductor()
   const hayAdmin = await existeAdmin()
   const verDetalle = !hayAdmin || await esAdminConSesion()
 
@@ -53,14 +57,14 @@ export default async function InstalarPage() {
       <div className="max-w-2xl mx-auto space-y-6">
         <div>
           <p className="text-sm text-gray-500">{siteConfig.name}</p>
-          <h1 className="text-2xl font-bold text-gray-900">Instalación</h1>
+          <h1 className="text-2xl font-bold text-gray-900">{t('Instalación')}</h1>
         </div>
 
         {!verDetalle ? (
           <div className="bg-white rounded-xl border border-gray-200 p-6">
-            <p className="font-semibold text-gray-900">El sistema ya está instalado.</p>
-            <p className="text-sm text-gray-500 mt-1">Entra con una cuenta de administración para ver la lista de verificación.</p>
-            <Link href="/login" className="inline-block mt-4 bg-brand-accent text-white px-4 py-2 rounded-lg text-sm font-semibold">Entrar al panel</Link>
+            <p className="font-semibold text-gray-900">{t('El sistema ya está instalado.')}</p>
+            <p className="text-sm text-gray-500 mt-1">{t('Entra con una cuenta de administración para ver la lista de verificación.')}</p>
+            <Link href="/login" className="inline-block mt-4 bg-brand-accent text-white px-4 py-2 rounded-lg text-sm font-semibold">{t('Entrar al panel')}</Link>
           </div>
         ) : (
           <>
@@ -68,14 +72,18 @@ export default async function InstalarPage() {
             {hayAdmin === false && <PrimerAdminForm />}
             {hayAdmin && (
               <p className="text-sm text-gray-500">
-                Ya hay una cuenta de administración. <Link href="/" className="underline">Ir al panel</Link>.
+                {conPartes(t('Ya hay una cuenta de administración. <1>Ir al panel</1>.'), {
+                  1: texto => <Link href="/" className="underline">{texto}</Link>,
+                })}
               </p>
             )}
           </>
         )}
 
+        <SelectorIdioma className="text-xs text-gray-600 bg-white border border-gray-200 rounded-md px-2 py-1" />
+
         <p className="text-xs text-gray-400">
-          Guía paso a paso: docs/manual-tecnico.md, sección &quot;Instalación guiada&quot;, en el repositorio del proyecto.
+          {t('Guía paso a paso: docs/manual-tecnico.md, sección "Instalación guiada", en el repositorio del proyecto.')}
         </p>
       </div>
     </main>
@@ -83,6 +91,7 @@ export default async function InstalarPage() {
 }
 
 async function ListaVerificacion({ hayAdmin }: { hayAdmin: boolean | null }) {
+  const { t } = await leerTraductor()
   const pasos = await revisarInstalacion(hayAdmin)
   return (
     <ul className="bg-white rounded-xl border border-gray-200 divide-y divide-gray-100">
@@ -90,7 +99,7 @@ async function ListaVerificacion({ hayAdmin }: { hayAdmin: boolean | null }) {
         const icono = ICONO[paso.estado]
         return (
           <li key={paso.titulo} className="flex items-start gap-3 p-4">
-            <span className={`w-6 h-6 flex-shrink-0 rounded-full flex items-center justify-center text-sm font-bold ${icono.clase}`} aria-label={icono.texto}>
+            <span className={`w-6 h-6 flex-shrink-0 rounded-full flex items-center justify-center text-sm font-bold ${icono.clase}`} aria-label={t(icono.texto, undefined, 'instalación')}>
               {icono.simbolo}
             </span>
             <div>

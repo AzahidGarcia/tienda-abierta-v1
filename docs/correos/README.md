@@ -1,5 +1,7 @@
 # Plantillas de correo en español
 
+**Español** · [English](../en/correos/README.md) · [简体中文](../zh-CN/correos/README.md) · [日本語](../ja/correos/README.md) · [Português](../pt-BR/correos/README.md) · [Deutsch](../de/correos/README.md)
+
 Supabase manda los correos de cuenta (confirmar registro, recuperar contraseña).
 Estas plantillas los ponen en español y hacen que el enlace funcione aunque la
 persona abra el correo en otro dispositivo (por ejemplo, pidió el enlace en la
@@ -18,6 +20,15 @@ computadora y lo abre en el celular).
      (y `http://localhost:3000/**`, `http://localhost:3001/**` para desarrollo).
 
 Sin el paso 4 Supabase cambia el destino por la *Site URL* y el enlace queda roto.
+
+## En otro idioma
+
+Supabase usa una sola plantilla para todas las personas, así que los correos van
+en el idioma por defecto de la tienda. Para tenerlos en otro:
+
+```bash
+node scripts/idiomas/genera-correos.mjs en   # escribe docs/correos/en/ y dice el asunto
+```
 
 ## Por qué funcionan
 

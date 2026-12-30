@@ -9,6 +9,8 @@ import type { Database, Json } from '@tienda/shared/database.types'
 import { siteConfig } from '@tienda/shared/site-config'
 import { costoEnvioCents, problemaDireccion, resolverEntrega, totalConEnvio } from '@tienda/shared/entrega'
 import { proveedorActivo, monedaPagos, urlSitio } from '@/lib/pagos-en-linea/tipos'
+import { leerTraductor } from '@tienda/shared/idiomas-servidor'
+import { marca } from '@tienda/shared/idiomas'
 
 // ============================================================
 // Checkout — ÚNICA forma de crear pedidos.
@@ -71,12 +73,14 @@ type PlaceOrderResult =
   | { error: string; orderNumber?: undefined }
 
 const AVISO_COBRO_FALLIDO =
-  'No pudimos abrir el pago en línea. Tu pedido quedó registrado y te contactaremos para completar el pago.'
+  marca('No pudimos abrir el pago en línea. Tu pedido quedó registrado y te contactaremos para completar el pago.')
 
 // Mensaje genérico para errores internos (el detalle va al log del servidor)
-const GENERIC_ERROR = 'No pudimos procesar tu pedido. Intenta de nuevo en unos minutos.'
+const GENERIC_ERROR = marca('No pudimos procesar tu pedido. Intenta de nuevo en unos minutos.')
 
 export async function placeOrder(input: PlaceOrderInput): Promise<PlaceOrderResult> {
+  const traductor = await leerTraductor()
+  const { t } = traductor
   // --- Usuario: se obtiene de la sesión (cookie), nunca del navegador ---
   const authClient = await createClient()
   const { data: { user } } = await authClient.auth.getUser()
@@ -98,23 +102,23 @@ export async function placeOrder(input: PlaceOrderInput): Promise<PlaceOrderResu
   const notes    = input.formData.notes ? sanitize(input.formData.notes, MAX_NOTES) : null
   const paymentPedido = sanitize(input.formData.paymentMethod, 20)
 
-  if (!fullName || fullName.length < 2) return { error: 'Nombre inválido.' }
-  if (!validateEmail(email))            return { error: 'Correo inválido.' }
-  if (!validatePhone(phone))            return { error: 'Teléfono inválido.' }
-  if (!Array.isArray(input.items) || input.items.length === 0) return { error: 'El carrito está vacío.' }
-  if (input.items.length > 50)          return { error: 'Demasiados productos en el carrito.' }
-  if (input.items.some(i => !UUID_RE.test(String(i.variantId)))) return { error: 'Uno o más productos no están disponibles.' }
+  if (!fullName || fullName.length < 2) return { error: t('Nombre inválido.') }
+  if (!validateEmail(email))            return { error: t('Correo inválido.') }
+  if (!validatePhone(phone))            return { error: t('Teléfono inválido.') }
+  if (!Array.isArray(input.items) || input.items.length === 0) return { error: t('El carrito está vacío.') }
+  if (input.items.length > 50)          return { error: t('Demasiados productos en el carrito.') }
+  if (input.items.some(i => !UUID_RE.test(String(i.variantId)))) return { error: t('Uno o más productos no están disponibles.') }
 
   // --- Forma de pago: en línea (si hay proveedor activo) o "te contactamos" ---
   const pagoEnLinea = paymentPedido === PAGO_EN_LINEA
   const proveedor = pagoEnLinea ? proveedorActivo() : null
   if (pagoEnLinea && !proveedor) {
-    return { error: 'El pago en línea no está disponible en este momento. Elige otra forma de pago.' }
+    return { error: t('El pago en línea no está disponible en este momento. Elige otra forma de pago.') }
   }
   const payment: PaymentMethod | null = proveedor
     ? proveedor.nombre
     : (ALLOWED_PAYMENT_METHODS as string[]).includes(paymentPedido) ? paymentPedido as PaymentMethod : null
-  if (!payment) return { error: 'Método de pago inválido.' }
+  if (!payment) return { error: t('Método de pago inválido.') }
 
   // --- Entrega: modo, costo y dirección (todo validado aquí, nunca en el navegador) ---
   const { data: filaEnvio } = await db
@@ -126,10 +130,11 @@ export async function placeOrder(input: PlaceOrderInput): Promise<PlaceOrderResu
     sanitize(input.formData.deliveryMode, 20),
     siteConfig.entrega.modos,
     costoEnvioCents(filaEnvio?.value, siteConfig.entrega.costoEnvioVariable),
+    traductor,
   )
   if (!entrega.ok) return { error: entrega.error }
 
-  const problema = problemaDireccion(entrega.modo, { calle: street, numeroExterior: extNum, colonia, cp, ciudad, estado })
+  const problema = problemaDireccion(entrega.modo, { calle: street, numeroExterior: extNum, colonia, cp, ciudad, estado }, traductor)
   if (problema) return { error: problema }
 
   // Zonas: la colonia tiene que estar dada de alta y activa en el panel
@@ -141,7 +146,7 @@ export async function placeOrder(input: PlaceOrderInput): Promise<PlaceOrderResu
       .eq('is_active', true)
       .maybeSingle()
 
-    if (!zone) return { error: 'Lo sentimos, todavía no entregamos en esa zona.' }
+    if (!zone) return { error: t('Lo sentimos, todavía no entregamos en esa zona.') }
   }
 
   // --- Precios y stock desde la BD ---
@@ -154,10 +159,10 @@ export async function placeOrder(input: PlaceOrderInput): Promise<PlaceOrderResu
 
   if (variantsError) {
     console.error('[checkout] error leyendo variantes', variantsError)
-    return { error: GENERIC_ERROR }
+    return { error: t(GENERIC_ERROR) }
   }
   if (!variants || variants.length !== variantIds.length) {
-    return { error: 'Uno o más productos no están disponibles.' }
+    return { error: t('Uno o más productos no están disponibles.') }
   }
 
   const variantMap = new Map(variants.map(v => [v.id, v]))
@@ -177,14 +182,14 @@ export async function placeOrder(input: PlaceOrderInput): Promise<PlaceOrderResu
     const v = variantMap.get(variantId)!
     const product = v.products
     if (!v.is_active || !product?.is_active) {
-      return { error: `"${product?.name ?? v.name}" ya no está disponible.` }
+      return { error: t('"{producto}" ya no está disponible.', { producto: product?.name ?? v.name }) }
     }
 
     // Stock: siempre se revisa. Sin fila de inventario = sin existencias.
     // (El descuento real del stock lo hace el trigger al confirmar el pedido.)
     const stock = v.inventory?.quantity ?? 0
     if (stock < qty) {
-      return { error: `"${product.name}" no tiene suficientes existencias (disponibles: ${stock}).` }
+      return { error: t('"{producto}" no tiene suficientes existencias (disponibles: {n}).', { producto: product.name, n: stock }) }
     }
 
     // TODO(suscripciones): mientras siteConfig.features.subscriptions sea false,
@@ -217,11 +222,11 @@ export async function placeOrder(input: PlaceOrderInput): Promise<PlaceOrderResu
 
   if (input.couponId) {
     const couponId = sanitize(input.couponId, 36)
-    if (!UUID_RE.test(couponId)) return { error: 'Cupón no válido.' }
+    if (!UUID_RE.test(couponId)) return { error: t('Cupón no válido.') }
 
     const { data: coupon } = await db.from('coupons').select('*').eq('id', couponId).maybeSingle()
-    if (!coupon) return { error: 'Cupón no válido.' }
-    const problem = couponProblem(coupon, subtotalCents)
+    if (!coupon) return { error: t('Cupón no válido.') }
+    const problem = couponProblem(coupon, subtotalCents, new Date(), traductor)
     if (problem) return { error: problem }
 
     discountCents = couponDiscountCents(coupon, subtotalCents)
@@ -240,7 +245,7 @@ export async function placeOrder(input: PlaceOrderInput): Promise<PlaceOrderResu
               { onConflict: 'id', ignoreDuplicates: true })
     if (customerError) {
       console.error('[checkout] error creando customer', customerError)
-      return { error: GENERIC_ERROR }
+      return { error: t(GENERIC_ERROR) }
     }
   }
 
@@ -248,7 +253,7 @@ export async function placeOrder(input: PlaceOrderInput): Promise<PlaceOrderResu
   const { data: orderNumber, error: numberError } = await db.rpc('generate_order_number')
   if (numberError || !orderNumber) {
     console.error('[checkout] error generando número de pedido', numberError)
-    return { error: GENERIC_ERROR }
+    return { error: t(GENERIC_ERROR) }
   }
 
   // --- Dirección (no aplica cuando el cliente recoge en tienda) ---
@@ -276,7 +281,7 @@ export async function placeOrder(input: PlaceOrderInput): Promise<PlaceOrderResu
 
     if (addrError || !address) {
       console.error('[checkout] error guardando dirección', addrError)
-      return { error: GENERIC_ERROR }
+      return { error: t(GENERIC_ERROR) }
     }
     addressId = address.id
   }
@@ -307,7 +312,7 @@ export async function placeOrder(input: PlaceOrderInput): Promise<PlaceOrderResu
 
   if (orderError || !order) {
     console.error('[checkout] error creando pedido', orderError)
-    return { error: GENERIC_ERROR }
+    return { error: t(GENERIC_ERROR) }
   }
 
   // Si algo falla después de crear el pedido, lo borramos (sus ítems se
@@ -325,7 +330,7 @@ export async function placeOrder(input: PlaceOrderInput): Promise<PlaceOrderResu
 
   if (itemsError) {
     await rollback('error guardando ítems', itemsError)
-    return { error: GENERIC_ERROR }
+    return { error: t(GENERIC_ERROR) }
   }
 
   // --- Cupón: incremento atómico (falla si se agotó mientras tanto) ---
@@ -333,7 +338,7 @@ export async function placeOrder(input: PlaceOrderInput): Promise<PlaceOrderResu
     const { data: claimed, error: couponError } = await db.rpc('increment_coupon_uses', { p_coupon_id: verifiedCouponId })
     if (couponError || !claimed) {
       await rollback('no se pudo aplicar el cupón', couponError)
-      return { error: 'El cupón ya no está disponible. Quítalo e intenta de nuevo.' }
+      return { error: t('El cupón ya no está disponible. Quítalo e intenta de nuevo.') }
     }
   }
 
@@ -358,7 +363,7 @@ export async function placeOrder(input: PlaceOrderInput): Promise<PlaceOrderResu
       const cobro = await proveedor.crearCobro({
         montoCentavos: totalCents,
         moneda:        monedaPagos(),
-        concepto:      `Pedido ${orderNumber} · ${siteConfig.name}`,
+        concepto:      t('Pedido {numero} · {tienda}', { numero: orderNumber, tienda: siteConfig.name }),
         referencia:    orderId,
         urlExito:      `${sitio}/pago/gracias?pedido=${numero}`,
         urlCancelar:   `${sitio}/pago/cancelado?pedido=${numero}`,
@@ -375,7 +380,7 @@ export async function placeOrder(input: PlaceOrderInput): Promise<PlaceOrderResu
       return { orderNumber, urlPago: cobro.url }
     } catch (err) {
       console.error(`[checkout] no se pudo crear el cobro con ${proveedor.nombre}`, err)
-      return { orderNumber, avisoPago: AVISO_COBRO_FALLIDO }
+      return { orderNumber, avisoPago: t(AVISO_COBRO_FALLIDO) }
     }
   }
 

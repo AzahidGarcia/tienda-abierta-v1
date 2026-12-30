@@ -1,5 +1,7 @@
 # Decisiones por defecto
 
+**Español** · [English](en/DECISIONES.md) · [简体中文](zh-CN/DECISIONES.md) · [日本語](ja/DECISIONES.md) · [Português](pt-BR/DECISIONES.md) · [Deutsch](de/DECISIONES.md)
+
 Cómo viene configurada Tienda Abierta al instalarla y por qué. Cada decisión se
 puede cambiar; aquí se dice dónde.
 
@@ -15,6 +17,7 @@ puede cambiar; aquí se dice dónde.
 | 8 | Hosting | Lo elige quien instala | README, "Dónde publicarla" |
 | 9 | Aviso de privacidad | Plantilla con nota visible | Variables de datos legales y revisión de un abogado |
 | 10 | Respaldos automáticos | Apagados | Secretos `RESPALDO_DB_URL` y `RESPALDO_CLAVE` en GitHub ([OPERACION.md](./OPERACION.md)) |
+| 11 | Identidad visual | Neutra, con el tema Lino | Panel → Apariencia |
 
 ---
 
@@ -100,7 +103,7 @@ nicho > valor por defecto (documentada en `packages/shared/site-config.ts`).
   página. Los textos que cambian seguido (portada) ya viven en el panel
   (*Contenido*).
 - Los colores y fuentes ya no van aquí: se eligen en el panel (*Apariencia*, ver
-  la decisión "Identidad visual propia y editor de apariencia").
+  la decisión 11).
 
 ## 7. La base se instala con un solo archivo SQL
 
@@ -132,7 +135,7 @@ negocio en variables, muestra una nota visible mientras no se llenen y menciona
 al proveedor de pago cuando el pago en línea está activo. Siempre debe revisarlo
 un abogado antes de vender.
 
-## Respaldos automáticos apagados
+## 10. Respaldos automáticos apagados
 
 **Por qué:** el respaldo lleva datos personales de tus clientes. El flujo
 `.github/workflows/respaldo.yml` no hace nada hasta que agregas sus dos secretos;
@@ -141,7 +144,7 @@ conserva 7 días. Úsalo solo en un repositorio privado. Supabase Free no hace
 respaldos.
 
 
-## Identidad visual propia y editor de apariencia
+## 11. Identidad visual propia y editor de apariencia
 
 El proyecto nació de una tienda real con marca propia. Para que la versión
 abierta no copie esa identidad, se cambió por una neutra: tema claro "Lino",

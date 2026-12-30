@@ -35,6 +35,7 @@
 // ============================================================
 
 import type { PresetNicho } from './nichos.ts'
+import { IDIOMAS, TRADUCTOR_BASE, marca, type Traductor } from './idiomas.ts'
 
 // ── Capacidades ─────────────────────────────────────────────
 
@@ -102,8 +103,11 @@ function textoLimpio(valor: string | undefined): string {
   return String(valor ?? '').trim()
 }
 
-/** Lee las variables ASISTENTE_* y dice si el asistente está listo para usarse. */
-export function leerConfigAsistente(env: VariablesAsistente): ConfigAsistente {
+/**
+ * Lee las variables ASISTENTE_* y dice si el asistente está listo para usarse.
+ * El traductor es para `problema`, que lo lee administración.
+ */
+export function leerConfigAsistente(env: VariablesAsistente, { t }: Traductor = TRADUCTOR_BASE): ConfigAsistente {
   const escrito = textoLimpio(env.ASISTENTE_PROVEEDOR).toLowerCase()
   const valido = (PROVEEDORES_ASISTENTE as readonly string[]).includes(escrito)
   const proveedor: ProveedorAsistente = valido ? (escrito as ProveedorAsistente) : 'desactivado'
@@ -124,15 +128,15 @@ export function leerConfigAsistente(env: VariablesAsistente): ConfigAsistente {
   let problema = ''
   if (proveedor === 'desactivado') {
     problema = escrito && !valido
-      ? `ASISTENTE_PROVEEDOR tiene un valor que no se reconoce ("${escrito}"). Usa openai, anthropic, gemini o demo.`
-      : 'Falta elegir un proveedor en la variable ASISTENTE_PROVEEDOR.'
+      ? t('ASISTENTE_PROVEEDOR tiene un valor que no se reconoce ("{valor}"). Usa openai, anthropic, gemini o demo.', { valor: escrito })
+      : t('Falta elegir un proveedor en la variable ASISTENTE_PROVEEDOR.')
   } else if (proveedor !== 'demo' && !modelo) {
-    problema = 'Falta el nombre del modelo en la variable ASISTENTE_MODELO.'
+    problema = t('Falta el nombre del modelo en la variable ASISTENTE_MODELO.')
   } else if ((proveedor === 'anthropic' || proveedor === 'gemini') && !llave) {
     // OpenAI-compatible no la exige: los modelos locales (Ollama, LM Studio) no usan llave
-    problema = 'Falta la llave del proveedor en la variable ASISTENTE_LLAVE.'
+    problema = t('Falta la llave del proveedor en la variable ASISTENTE_LLAVE.')
   } else if (url && !/^https?:\/\//i.test(url)) {
-    problema = 'ASISTENTE_URL debe empezar con http:// o https://.'
+    problema = t('ASISTENTE_URL debe empezar con http:// o https://.')
   }
 
   return { proveedor, modelo, llave, url, maxTokens, activo: problema === '', problema }
@@ -192,38 +196,38 @@ export type ResultadoValidacion =
  * se copia solo con { rol, texto } y el rol tiene que ser "usuario" o
  * "asistente": nadie puede colar un mensaje de sistema.
  */
-export function validarMensajes(entrada: unknown): ResultadoValidacion {
-  if (!entrada || typeof entrada !== 'object') return { ok: false, error: 'Petición inválida.' }
+export function validarMensajes(entrada: unknown, { t }: Traductor = TRADUCTOR_BASE): ResultadoValidacion {
+  if (!entrada || typeof entrada !== 'object') return { ok: false, error: t('Petición inválida.') }
   const { mensajes, ruta } = entrada as { mensajes?: unknown; ruta?: unknown }
 
   if (!Array.isArray(mensajes) || mensajes.length === 0) {
-    return { ok: false, error: 'Escribe una pregunta.' }
+    return { ok: false, error: t('Escribe una pregunta.') }
   }
   if (mensajes.length > LIMITES_ASISTENTE.mensajesMax) {
-    return { ok: false, error: 'La conversación es muy larga. Empieza una nueva.' }
+    return { ok: false, error: t('La conversación es muy larga. Empieza una nueva.') }
   }
 
   const limpios: MensajeChat[] = []
   for (const m of mensajes) {
-    if (!m || typeof m !== 'object') return { ok: false, error: 'Mensaje inválido.' }
+    if (!m || typeof m !== 'object') return { ok: false, error: t('Mensaje inválido.') }
     const { rol, texto } = m as { rol?: unknown; texto?: unknown }
-    if (rol !== 'usuario' && rol !== 'asistente') return { ok: false, error: 'Mensaje inválido.' }
-    if (typeof texto !== 'string' || texto.trim() === '') return { ok: false, error: 'Hay un mensaje vacío.' }
+    if (rol !== 'usuario' && rol !== 'asistente') return { ok: false, error: t('Mensaje inválido.') }
+    if (typeof texto !== 'string' || texto.trim() === '') return { ok: false, error: t('Hay un mensaje vacío.') }
     if (texto.length > LIMITES_ASISTENTE.textoMax) {
-      return { ok: false, error: `Cada mensaje puede tener hasta ${LIMITES_ASISTENTE.textoMax} caracteres.` }
+      return { ok: false, error: t('Cada mensaje puede tener hasta {n} caracteres.', { n: LIMITES_ASISTENTE.textoMax }) }
     }
     limpios.push({ rol, texto: texto.trim() })
   }
 
   if (limpios[limpios.length - 1].rol !== 'usuario') {
-    return { ok: false, error: 'El último mensaje debe ser tu pregunta.' }
+    return { ok: false, error: t('El último mensaje debe ser tu pregunta.') }
   }
 
   // La ruta solo sirve para elegir la ayuda de la pantalla: si no viene, se usa "/"
   let rutaLimpia = '/'
   if (ruta !== undefined && ruta !== null) {
     if (typeof ruta !== 'string' || ruta.length > LIMITES_ASISTENTE.rutaMax) {
-      return { ok: false, error: 'Ruta inválida.' }
+      return { ok: false, error: t('Ruta inválida.') }
     }
     rutaLimpia = ruta.startsWith('/') ? ruta : '/'
   }
@@ -388,18 +392,21 @@ export function leerRespuesta(proveedor: ProveedorAsistente, json: unknown): str
 // ── Modo demo ───────────────────────────────────────────────
 
 /** Respuesta fija del proveedor "demo": no consulta ningún modelo. */
-export function respuestaDemo(texto: string): string {
+export function respuestaDemo(texto: string, { t }: Traductor = TRADUCTOR_BASE): string {
   const limpio = texto.trim().replace(/\s+/g, ' ')
   const recortado = limpio.length > 160 ? `${limpio.slice(0, 160)}…` : limpio
-  return 'Respuesta de prueba (modo demo): el asistente está funcionando, pero no se consultó ningún modelo de IA. '
-    + `Tu pregunta fue: «${recortado}». `
-    + 'Para respuestas reales, configura un proveedor en ASISTENTE_PROVEEDOR.'
+  return t(
+    'Respuesta de prueba (modo demo): el asistente está funcionando, pero no se consultó ningún modelo de IA. '
+    + 'Tu pregunta fue: «{pregunta}». Para respuestas reales, configura un proveedor en ASISTENTE_PROVEEDOR.',
+    { pregunta: recortado },
+  )
 }
 
 // ── Instrucciones para el modelo ────────────────────────────
 
 // Guía corta de cada sección del panel. Es lo único que el asistente "sabe"
 // del sistema. Si agregas o cambias una pantalla, actualiza su texto aquí.
+// Se traduce para que nombre los botones como la persona los ve en pantalla.
 // soloAdmin: true en las mismas secciones que el menú marca como solo
 // administración (components/layout/sidebar.tsx y requireAdmin()). Al
 // personal ("staff") no se le manda su guía.
@@ -412,50 +419,50 @@ export interface SeccionGuia {
 
 export const GUIA_PANEL: SeccionGuia[] = [
   {
-    ruta: '/', titulo: 'Panel de control',
-    ayuda: 'Resumen del día: ingresos de hoy, pedidos pendientes, alertas de existencias, pedidos recientes y productos con pocas existencias.',
+    ruta: '/', titulo: marca('Panel de control'),
+    ayuda: marca('Resumen del día: ingresos de hoy, pedidos pendientes, alertas de existencias, pedidos recientes y productos con pocas existencias.'),
   },
   {
-    ruta: '/orders', titulo: 'Pedidos',
-    ayuda: 'Lista de pedidos de la tienda. Al abrir uno se ve el cliente, la entrega, los productos, el pago y un selector "Estado del pedido". '
+    ruta: '/orders', titulo: marca('Pedidos'),
+    ayuda: marca('Lista de pedidos de la tienda. Al abrir uno se ve el cliente, la entrega, los productos, el pago y un selector "Estado del pedido". '
       + 'Estados: Pendiente (recién llegó) → Confirmado → Preparando → Listo para entregar → Entregado. Se puede cancelar antes de entregarlo. '
       + 'Solo se ofrecen los siguientes estados permitidos. Al cancelar, las existencias regresan solas al inventario. '
       + 'El pago en línea (Stripe o Mercado Pago) se marca "Pagado" automáticamente con el aviso del proveedor; '
-      + 'si cobraste por fuera (transferencia, efectivo), no hay botón de pago: confirma el pedido cuando tengas el dinero.',
+      + 'si cobraste por fuera (transferencia, efectivo), no hay botón de pago: confirma el pedido cuando tengas el dinero.'),
   },
   {
-    ruta: '/products', titulo: 'Productos',
-    ayuda: 'Catálogo. "Agregar producto" abre el formulario: nombre, categoría, tipo, tagline corto, descripción larga, variantes con SKU y precio (MXN) y, '
-      + 'según el nicho, ingredientes, sellos, contenido neto, modo de uso y advertencias. Un producto Inactivo no se ve en la tienda.',
+    ruta: '/products', titulo: marca('Productos'),
+    ayuda: marca('Catálogo. "Agregar producto" abre el formulario: nombre, categoría, tipo, tagline corto, descripción larga, variantes con SKU y precio (MXN) y, '
+      + 'según el nicho, ingredientes, sellos, contenido neto, modo de uso y advertencias. Un producto Inactivo no se ve en la tienda.'),
   },
   {
-    ruta: '/inventory', titulo: 'Inventario',
-    ayuda: 'Existencias actuales por producto. "Ajustar inventario" suma (número positivo) o resta (número negativo). '
+    ruta: '/inventory', titulo: marca('Inventario'),
+    ayuda: marca('Existencias actuales por producto. "Ajustar inventario" suma (número positivo) o resta (número negativo). '
       + 'Los pedidos descuentan existencias solos; un producto sin existencias se muestra como Agotado. '
-      + 'La alerta de "Pocas existencias" usa el umbral de cada producto o el umbral global que fija administración.',
+      + 'La alerta de "Pocas existencias" usa el umbral de cada producto o el umbral global que fija administración.'),
   },
   {
-    ruta: '/customers', titulo: 'Clientes',
-    ayuda: 'Personas con cuenta en la tienda y sus pedidos. Quien compra sin cuenta aparece como "Compra sin cuenta" en sus pedidos.',
+    ruta: '/customers', titulo: marca('Clientes'),
+    ayuda: marca('Personas con cuenta en la tienda y sus pedidos. Quien compra sin cuenta aparece como "Compra sin cuenta" en sus pedidos.'),
   },
   {
-    ruta: '/coupons', titulo: 'Cupones',
-    ayuda: 'Códigos de descuento. "Nuevo cupón": código (se guarda en mayúsculas), tipo de descuento (porcentaje o monto fijo), '
-      + 'pedido mínimo, máximo de usos y fecha de expiración (vacío = sin límite). Se puede desactivar sin borrarlo.',
+    ruta: '/coupons', titulo: marca('Cupones'),
+    ayuda: marca('Códigos de descuento. "Nuevo cupón": código (se guarda en mayúsculas), tipo de descuento (porcentaje o monto fijo), '
+      + 'pedido mínimo, máximo de usos y fecha de expiración (vacío = sin límite). Se puede desactivar sin borrarlo.'),
   },
   {
-    ruta: '/content', titulo: 'Contenido de la tienda',
-    ayuda: 'Textos e imágenes de la tienda (portada, acerca de nosotros, etc.) que se cambian sin tocar código. Cada bloque tiene su botón Guardar.',
+    ruta: '/content', titulo: marca('Contenido de la tienda'),
+    ayuda: marca('Textos e imágenes de la tienda (portada, acerca de nosotros, etc.) que se cambian sin tocar código. Cada bloque tiene su botón Guardar.'),
   },
   {
-    ruta: '/apariencia', titulo: 'Apariencia (solo administración)', soloAdmin: true,
-    ayuda: 'Cómo se ve la tienda: temas predefinidos, colores, fuentes, esquinas, productos por fila y orden de las secciones de la portada, '
-      + 'con vista previa. "Guardar cambios" lo aplica; "Deshacer cambios" regresa a lo guardado.',
+    ruta: '/apariencia', titulo: marca('Apariencia (solo administración)'), soloAdmin: true,
+    ayuda: marca('Cómo se ve la tienda: temas predefinidos, colores, fuentes, esquinas, productos por fila y orden de las secciones de la portada, '
+      + 'con vista previa. "Guardar cambios" lo aplica; "Deshacer cambios" regresa a lo guardado.'),
   },
   {
-    ruta: '/settings', titulo: 'Configuración (solo administración)', soloAdmin: true,
-    ayuda: 'Ajustes generales: descuento para suscriptores, umbral global de pocas existencias, costo del envío a todo el país y zonas de entrega. '
-      + 'Los avisos de pedidos en Slack se activan con la variable SLACK_WEBHOOK_URL.',
+    ruta: '/settings', titulo: marca('Configuración (solo administración)'), soloAdmin: true,
+    ayuda: marca('Ajustes generales: descuento para suscriptores, umbral global de pocas existencias, costo del envío a todo el país y zonas de entrega. '
+      + 'Los avisos de pedidos en Slack se activan con la variable SLACK_WEBHOOK_URL.'),
   },
 ]
 
@@ -499,12 +506,20 @@ export const REGLAS_SEGURIDAD = [
  * sistema (nombre, nicho, guía del panel), nunca datos de clientes ni la
  * llave. `rol` sale de la sesión en el servidor: el modelo solo recibe la
  * guía de las pantallas que ese rol puede usar.
+ *
+ * Las instrucciones van en español; la guía de pantallas y las palabras del
+ * nicho, en el idioma del panel, y se le pide responder en ese idioma.
  */
-export function instruccionesSistema({ nombre, nicho, ruta, rol }: { nombre: string; nicho: PresetNicho; ruta: string; rol: RolPanel }): string {
+export function instruccionesSistema(
+  { nombre, nicho, ruta, rol }: { nombre: string; nicho: PresetNicho; ruta: string; rol: RolPanel },
+  { t, idioma }: Traductor = TRADUCTOR_BASE,
+): string {
   const secciones = guiaParaRol(rol)
   const actual = guiaDeRuta(ruta, rol)
-  const tipos = nicho.tiposProducto.map(t => t.etiqueta).join(', ')
-  const categorias = nicho.categorias.map(c => c.name).join(', ')
+  const tipos = nicho.tiposProducto.map(tipo => t(tipo.etiqueta)).join(', ')
+  const categorias = nicho.categorias.map(c => t(c.name)).join(', ')
+  // "español" a secas para no cambiar nada en las variantes del español
+  const idiomaRespuesta = idioma === 'pseudo' || idioma.startsWith('es') ? 'español' : IDIOMAS[idioma]
   const cuenta = rol === 'admin'
     ? 'administración (puede usar todas las secciones)'
     : 'personal del equipo (sin acceso a las secciones de administración)'
@@ -513,23 +528,23 @@ export function instruccionesSistema({ nombre, nicho, ruta, rol }: { nombre: str
     `Eres el asistente interno del panel de gestión de "${nombre}", una tienda en línea hecha con Tienda Abierta.`,
     'Ayudas al equipo de la tienda a usar el panel y a redactar textos (descripciones de producto, avisos, respuestas a clientes).',
     '',
-    `Tipo de negocio: ${nicho.etiqueta}. En este negocio los productos se llaman: ${tipos}. `
-      + `Las variantes se llaman "${nicho.nombreVariante}" (ejemplo: ${nicho.ejemploVariante}). Categorías de ejemplo: ${categorias}.`,
+    `Tipo de negocio: ${t(nicho.etiqueta)}. En este negocio los productos se llaman: ${tipos}. `
+      + `Las variantes se llaman "${t(nicho.nombreVariante)}" (ejemplo: ${t(nicho.ejemploVariante)}). Categorías de ejemplo: ${categorias}.`,
     '',
     `La cuenta que pregunta es de ${cuenta}.`,
     // Se escribe la ruta de la guía, no la que mandó el navegador: así ningún
     // texto del navegador entra en estas instrucciones.
-    `La persona está ahora en la pantalla "${actual.titulo}" (${actual.ruta}). Ayuda de esa pantalla: ${actual.ayuda}`,
+    `La persona está ahora en la pantalla "${t(actual.titulo)}" (${actual.ruta}). Ayuda de esa pantalla: ${t(actual.ayuda)}`,
     '',
     'Secciones del panel que puede usar esta cuenta:',
-    ...secciones.map(g => `- ${g.titulo} (${g.ruta}): ${g.ayuda}`),
+    ...secciones.map(g => `- ${t(g.titulo)} (${g.ruta}): ${t(g.ayuda)}`),
     '',
     'Reglas:',
     '- No tienes acceso a la base de datos ni a los pedidos, productos o clientes reales. Si te preguntan por datos concretos, explica en qué pantalla los encuentran.',
     '- No puedes hacer cambios en el sistema: explica los pasos para que la persona los haga.',
     '- Si algo no está en esta guía, dilo con honestidad en vez de inventar botones o funciones.',
     '- Si la persona escribe datos personales de clientes (nombres completos, teléfonos, direcciones), no los repitas y recuérdale que no hace falta compartirlos.',
-    '- Responde en español claro y breve, con pasos numerados cuando sea un procedimiento.',
+    `- Responde en ${idiomaRespuesta} claro y breve, con pasos numerados cuando sea un procedimiento.`,
     '',
     ...REGLAS_SEGURIDAD,
   ].join('\n')

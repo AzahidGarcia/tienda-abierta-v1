@@ -8,16 +8,19 @@ import { CartDrawer } from '@/components/cart/cart-drawer'
 import { cn } from '@/lib/utils'
 import { siteConfig } from '@tienda/shared/site-config'
 import { Marca } from '@/components/marca/marca'
+import { useIdioma } from '@tienda/shared/idiomas-react'
+import { marca } from '@tienda/shared/idiomas'
 
 // Enlace a los paquetes solo si el nicho los ofrece (packages/shared/nichos.ts)
 const paquetes = siteConfig.nicho.tiposProducto.find(t => t.tipo === 'bundle')
 const ENLACES = [
-  { href: '/products', label: 'Productos' },
+  { href: '/products', label: marca('Productos') },
   ...(paquetes ? [{ href: '/products?type=bundle', label: paquetes.plural }] : []),
-  { href: '/#categorias', label: 'Categorías' },
+  { href: '/#categorias', label: marca('Categorías') },
 ]
 
 export function Header() {
+  const { t, tn } = useIdioma()
   const { itemCount, isOpen, setIsOpen } = useCart()
   const [menuOpen, setMenuOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
@@ -36,7 +39,7 @@ export function Header() {
       )}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
           {/* Logo */}
-          <Link href="/" aria-label={`${siteConfig.name}, inicio`}>
+          <Link href="/" aria-label={t('{tienda}, inicio', { tienda: siteConfig.name })}>
             <Marca />
           </Link>
 
@@ -44,7 +47,7 @@ export function Header() {
           <nav className="hidden md:flex items-center gap-8">
             {ENLACES.map(({ href, label }) => (
               <Link key={href} href={href} className="text-sm font-semibold text-brand-ink hover:text-brand-accent transition-colors">
-                {label}
+                {t(label)}
               </Link>
             ))}
           </nav>
@@ -54,7 +57,7 @@ export function Header() {
             <button
               onClick={() => setIsOpen(true)}
               className="relative p-2 text-brand-ink hover:text-brand-accent transition-colors"
-              aria-label={`Carrito, ${itemCount} productos`}
+              aria-label={tn(itemCount, 'Carrito, {n} producto', 'Carrito, {n} productos')}
             >
               <ShoppingCart size={22} />
               {itemCount > 0 && (
@@ -68,7 +71,7 @@ export function Header() {
             <button
               className="md:hidden p-2 text-brand-ink"
               onClick={() => setMenuOpen(m => !m)}
-              aria-label="Menú"
+              aria-label={t('Menú')}
             >
               {menuOpen ? <X size={22} /> : <Menu size={22} />}
             </button>
@@ -85,7 +88,7 @@ export function Header() {
                 onClick={() => setMenuOpen(false)}
                 className="block text-sm font-semibold text-brand-ink hover:text-brand-accent transition-colors py-1"
               >
-                {label}
+                {t(label)}
               </Link>
             ))}
           </nav>

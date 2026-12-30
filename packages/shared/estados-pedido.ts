@@ -16,18 +16,20 @@
 // ============================================================
 
 import type { Database } from './database.types'
+import { marca } from './idiomas.ts'
 
 export type OrderStatus = Database['public']['Enums']['order_status_enum']
 
 export const ORDER_STATUSES: OrderStatus[] = ['pending', 'confirmed', 'preparing', 'ready', 'delivered', 'cancelled']
 
+// Se pintan con t(ORDER_STATUS_LABEL[estado])
 export const ORDER_STATUS_LABEL: Record<OrderStatus, string> = {
-  pending:   'Pendiente',
-  confirmed: 'Confirmado',
-  preparing: 'Preparando',
-  ready:     'Listo para entregar',
-  delivered: 'Entregado',
-  cancelled: 'Cancelado',
+  pending:   marca('Pendiente'),
+  confirmed: marca('Confirmado'),
+  preparing: marca('Preparando'),
+  ready:     marca('Listo para entregar'),
+  delivered: marca('Entregado'),
+  cancelled: marca('Cancelado'),
 }
 
 // Transiciones permitidas: de cada estado, a cuáles se puede pasar.

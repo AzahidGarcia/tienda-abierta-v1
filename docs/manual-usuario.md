@@ -1,5 +1,7 @@
 # Manual de usuario · Tienda Abierta
 
+**Español** · [English](en/manual-usuario.md) · [简体中文](zh-CN/manual-usuario.md) · [日本語](ja/manual-usuario.md) · [Português](pt-BR/manual-usuario.md) · [Deutsch](de/manual-usuario.md)
+
 Guía para usar la tienda en el día a día, explicada para quien **no programa**.
 Cada tarea viene paso a paso, con capturas reales del sistema funcionando en
 computadora y en celular.
@@ -32,6 +34,7 @@ computadora y en celular.
 14. [Solución de problemas](#14-solución-de-problemas)
 15. [Preguntas frecuentes](#15-preguntas-frecuentes)
 16. [Glosario](#16-glosario)
+17. [Idiomas](#17-idiomas)
 
 ---
 
@@ -100,7 +103,7 @@ flowchart LR
 | Carrito | Mis pedidos y detalle | Inventario |
 | Checkout | Mi perfil | Cupones |
 | Pago: gracias / no se completó | Mis suscripciones (reservado) | Clientes |
-| Aviso de privacidad | | Contenido · Apariencia · Configuración · Revisar instalación |
+| Aviso de privacidad | | Contenido · Apariencia · Configuración · Instalación |
 
 ---
 
@@ -232,7 +235,7 @@ descuento antes de pagar. El cupón descuenta los productos, no el envío.
 
 **Paso 4. Cómo prefieres pagar.**
 
-| Pagar en línea ahora | Te contactamos para el pago |
+| Pagar en línea ahora | Te contactaremos para el pago |
 |---|---|
 | ![Pagar en línea](img/escritorio/checkout-6-pago-en-linea.png) | ![Elegir SPEI](img/escritorio/checkout-7-te-contactamos.png) |
 | Solo aparece si la tienda lo activó. El botón dice **Ir a pagar** y te lleva a la página segura de Stripe o Mercado Pago. Tus datos de tarjeta nunca pasan por la tienda. | Eliges PayPal, SPEI (transferencia) u OXXO (efectivo). El botón dice **Enviar pedido**: no se cobra nada en ese momento y la tienda te contacta. |
@@ -291,7 +294,7 @@ datos. Entra desde **Mi cuenta**, al pie de cualquier página.
 |---|---|---|
 | ![Historial de pedidos](img/escritorio/cuenta-pedidos.png) | ![Detalle de un pedido](img/escritorio/cuenta-pedido-detalle.png) | ![Mi perfil](img/escritorio/cuenta-perfil.png) |
 
-El detalle muestra una barra de avance (Recibido → Confirmado → En preparación →
+El detalle muestra una barra de avance (Recibido → Confirmado → En prep. →
 Listo → Entregado), los productos, el descuento, el envío, la dirección y el
 estado del pago.
 
@@ -566,7 +569,7 @@ flowchart LR
 
 | Ajuste | Qué hace |
 |---|---|
-| Umbral global de pocas existencias | Cuántas unidades marcan "stock bajo" si el producto no tiene el suyo. |
+| Umbral global de pocas existencias | Cuántas unidades marcan "Pocas existencias" si el producto no tiene el suyo. |
 | Costo del envío a todo el país | Se suma al total cuando el cliente elige envío. Vacío = el valor de la variable del hosting. |
 | Descuento para suscriptores | Reservado para cuando se activen las suscripciones. |
 | **Zonas de entrega** | Colonias o zonas a las que entregas a domicilio. Agrega o elimina. Si una zona no está, el checkout no acepta pedidos a domicilio ahí. |
@@ -659,7 +662,8 @@ cambia categorías, palabras del formulario y secciones de la ficha.
 | `abarrotes` | Despensa, Bebidas, Limpieza, Botanas | Presentación | Ingredientes, tabla nutricional, sellos, contenido neto, advertencias | Zonas, recoger |
 | `belleza` | Piel, Cabello, Maquillaje, Kits | Presentación | Ingredientes, sellos, contenido neto, advertencias | Envío, recoger |
 
-La entrega sugerida se usa solo si no defines `NEXT_PUBLIC_ENTREGA`.
+En todos los tipos, la ficha muestra además la descripción y **Modo de uso y cuidados**
+si los llenas. La entrega sugerida se usa solo si no defines `NEXT_PUBLIC_ENTREGA`.
 
 ### Ejemplos de uso
 
@@ -670,7 +674,7 @@ La entrega sugerida se usa solo si no defines `NEXT_PUBLIC_ENTREGA`.
   Mercado Pago. Activa *Ocultar automáticamente cuando se agote* para no vender
   prendas sin existencias.
 - **Taller de cerámica (artesanias).** Piezas únicas con 1 unidad de inventario y
-  "ocultar al agotarse". Envío nacional y recoger en el taller.
+  *Ocultar automáticamente cuando se agote*. Envío nacional y recoger en el taller.
 - **Tiendita (abarrotes).** Recoger y entrega en la colonia; los clientes compran
   como invitados. El equipo revisa **Pedidos → Pendientes** cada mañana.
 - **Productos de belleza (belleza).** Kits como paquetes, pago con Stripe y un
@@ -892,10 +896,10 @@ En el panel, las tablas anchas (pedidos, inventario) se deslizan de lado con el 
 | Lo que pasa | Por qué suele pasar | Qué hacer |
 |---|---|---|
 | No llega el correo de confirmación o de recuperación | Está en spam, o la tienda aún no configura su servidor de correo | Revisa spam. Mientras tanto se puede comprar como invitado. Equipo: manual técnico, *Correo*. |
-| "El enlace no es válido" | Ya se usó o venció | Pide uno nuevo. |
+| "El enlace del correo no es válido o ya expiró" | Ya se usó o venció | Pide uno nuevo. |
 | "Tu cuenta no tiene acceso al panel" | La cuenta no está dada de alta como equipo o está inactiva | Administración la da de alta (manual técnico, 4.2). |
 | No aparece **Configuración** o te regresa al inicio | Tu cuenta es de personal, no de administración | Pide a administración el cambio de rol. |
-| Un producto no aparece en la tienda | Está desactivado, o se agotó con *ocultar al agotarse* | Revisa **Productos** e **Inventario**. |
+| Un producto no aparece en la tienda | Está desactivado, o se agotó con *Ocultar automáticamente cuando se agote* | Revisa **Productos** e **Inventario**. |
 | El checkout dice que tu zona no tiene entrega | La colonia no está en **Zonas de entrega** | Agrégala en **Configuración** o elige otra forma de entrega. |
 | No sale "Pagar en línea ahora" | La tienda no lo activó o faltan sus llaves | Manual técnico, sección 14. |
 | Pagué en línea y el pedido dice "Pendiente" | El **estado del pedido** lo avanza la tienda; el **pago** se ve en el detalle | En el detalle, el pago debe decir **Pagado**. Si después de unos minutos sigue pendiente, la tienda revisa el aviso del proveedor (manual técnico, 14.5). |
@@ -968,9 +972,43 @@ dominio y la comisión del proveedor de pago en línea. Detalle en el README.
 | Estado del pago | Si el pago en línea se confirmó: pendiente, pagado o fallido. |
 | Pago en línea | Cobro con tarjeta en la página de Stripe o Mercado Pago. |
 | SPEI | Transferencia bancaria en México. |
-| Slug | La parte de la dirección web que identifica un producto, como `verde-clasico`. |
+| Slug | La parte de la dirección web que identifica un producto, como `pan-masa-madre`. |
 | Tipo de negocio (nicho) | La configuración que adapta palabras, categorías y campos a tu giro. |
 | Variable de entorno | Un ajuste que se escribe en el hosting (Vercel, Render) y que cambia la tienda sin tocar código. |
 | Redeploy | Volver a publicar la tienda para que tome los cambios de variables. |
 | Asistente de IA | El chat del panel que explica cómo usar cada pantalla y ayuda a redactar textos. |
 | `/instalar` | La página del panel que revisa la instalación y crea la primera cuenta. |
+
+---
+
+## 17. Idiomas
+
+La tienda y el panel están en español, inglés, chino, japonés, portugués y
+alemán, con variantes para Latinoamérica, Reino Unido y Portugal.
+
+**Cambiar de idioma.** Elige el tuyo en el selector de idioma:
+
+| Dónde | Dónde está el selector |
+|---|---|
+| Tienda | En el pie de página, abajo de todo. |
+| Panel | Al final del menú, arriba de **Cerrar sesión** (en celular, dentro del menú ☰). También debajo del formulario para entrar al panel y en `/instalar`. |
+
+La página cambia al momento. Tu navegador recuerda la elección por un año
+(cookie `idioma`); en otro navegador o en otro celular hay que elegirlo otra vez.
+Quien todavía no elige ve el idioma de la instalación (`IDIOMA_POR_DEFECTO`) o,
+si no está puesto, español de México.
+
+> [!NOTE]
+> Solo cambian los textos del sistema: botones, menús y avisos. Lo que escribe
+> la gente (productos, textos de **Contenido**, notas de pedidos) se queda como
+> se escribió, y los precios siguen en la moneda de la tienda. Los correos de
+> cuenta y el aviso de Slack van en el idioma de la instalación.
+
+**Corregir una traducción.** Las traducciones se hicieron con ayuda de IA y
+todavía no las revisa una persona nativa. Si un texto suena raro o está mal:
+
+1. Abre un issue en GitHub con el idioma, la pantalla, el texto que ves y cómo
+   debería decir.
+2. Si sabes editar archivos, los textos de las pantallas están en
+   `packages/shared/idiomas/<idioma>.json` y los de este manual en `docs/<idioma>/`.
+   Los pasos están en el [manual técnico](manual-tecnico.md#20-idiomas).
