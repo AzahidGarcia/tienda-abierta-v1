@@ -3,7 +3,7 @@
 // (nunca de la base de datos). Si no está definida, no hace nada.
 
 import { formatCurrency } from '@tienda/shared/dinero'
-import { traductorDeInstalacion } from '@tienda/shared/idiomas-servidor'
+import { traductorGeneral } from '@tienda/shared/idiomas-servidor'
 import { marca } from '@tienda/shared/idiomas'
 
 interface SlackOrderPayload {
@@ -28,8 +28,9 @@ export async function notifySlack(payload: SlackOrderPayload) {
   const webhookUrl = process.env.SLACK_WEBHOOK_URL
   if (!webhookUrl) return
 
-  // Lo lee el equipo, no quien compra: va en el idioma de la instalación
-  const { t, locale } = traductorDeInstalacion()
+  // Lo lee el equipo, no quien compra: va en el idioma general de la plataforma
+  // (Panel → Configuración; si no hay, IDIOMA_POR_DEFECTO)
+  const { t, locale } = await traductorGeneral()
   const metodo = PAYMENT_LABELS[payload.paymentMethod]
   const itemsText = payload.items.map(i => `• ${i.quantity}× ${escapeSlack(i.name)}`).join('\n')
 

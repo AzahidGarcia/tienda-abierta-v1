@@ -4,6 +4,7 @@ import { etiquetaCategoria } from '@tienda/shared/nichos'
 import { Marca } from '@/components/marca/marca'
 import { leerTraductor } from '@tienda/shared/idiomas-servidor'
 import { SelectorIdioma } from '@tienda/shared/idiomas-react'
+import { guardarIdioma } from '@/app/actions/idioma'
 
 // Enlace a los paquetes solo si el nicho los ofrece (packages/shared/nichos.ts)
 const paquetes = siteConfig.nicho.tiposProducto.find(t => t.tipo === 'bundle')
@@ -50,7 +51,7 @@ export async function Footer() {
         <div className="border-t border-brand-muted pt-6 flex flex-col sm:flex-row justify-between items-center gap-3">
           {/* El texto secundario de cada tema cumple el contraste mínimo (4.5:1) sobre blanco */}
           <p className="text-xs text-brand-subtle">© {new Date().getFullYear()} {siteConfig.name}. {ciudad}.</p>
-          <SelectorIdioma className="text-xs text-brand-subtle bg-white border border-brand-muted rounded-md px-2 py-1 focus:outline-none focus:border-brand-ink" />
+          <SelectorIdioma guardar={guardarIdioma} className="text-xs text-brand-subtle bg-white border border-brand-muted rounded-md px-2 py-1 focus:outline-none focus:border-brand-ink" />
           <Link href="/aviso-de-privacidad" className="text-xs text-brand-subtle underline hover:text-brand-accent">
             {t('Aviso de privacidad')}
           </Link>

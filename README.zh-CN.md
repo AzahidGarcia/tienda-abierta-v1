@@ -1,9 +1,9 @@
-<!-- fuente: README.md 8f0f01d479cb -->
+<!-- fuente: README.md 1c6de758e13e -->
 # Tienda Abierta
 
 [Español](README.md) · [English](README.en.md) · **简体中文** · [日本語](README.ja.md) · [Português](README.pt-BR.md) · [Deutsch](README.de.md)
 
-> Tienda Abierta 是西班牙语，意思是“开放商店”。应用和手册现已有中文版，语言在应用里切换；截图目前仍是西班牙语。如果哪里读起来别扭，欢迎提 issue 告诉我们怎么改。
+> Tienda Abierta 是西班牙语，意思是“开放商店”。应用和手册现已有中文版，每个人在应用里选择自己的语言，有账号的话会保存在账号里；管理员在**设置**中设定平台通用语言；截图目前仍是西班牙语。如果哪里读起来别扭，欢迎提 issue 告诉我们怎么改。
 
 ![一家街坊小店，手机上显示着它的商品目录，旁边是带示例数据的订单面板](docs/img/portada.png)
 

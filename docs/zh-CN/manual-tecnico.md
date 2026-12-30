@@ -1,4 +1,4 @@
-<!-- fuente: docs/manual-tecnico.md 31f2dcc217dc -->
+<!-- fuente: docs/manual-tecnico.md 6f977760892b -->
 # 技术手册 · Tienda Abierta
 
 [Español](../manual-tecnico.md) · [English](../en/manual-tecnico.md) · **简体中文** · [日本語](../ja/manual-tecnico.md) · [Português](../pt-BR/manual-tecnico.md) · [Deutsch](../de/manual-tecnico.md)
@@ -1030,11 +1030,17 @@ flowchart TD
 
 **使用哪种语言**，按以下顺序决定：
 
-1. 用户在选择器里选的语言（网店的页脚；面板的菜单、登录页和 `/instalar`）。它保存在浏览器的 cookie `idioma` 里一年，每个应用的域名各存一份。
-2. 如果没有选，就用 `IDIOMA_POR_DEFECTO`：`es-MX`、`es-419`、`en`、`en-GB`、`zh-CN`、`ja`、`pt-BR`、`pt-PT` 或 `de`。无法识别的值会被忽略。
-3. 如果也没有设定，就用 `es-MX`。
+1. 用户保存在自己账号里的语言。登录后（网店的顾客或面板的团队成员），选择器会把语言保存到 `idioma_usuario` 表（迁移 008），在任何设备上登录都会看到同样的语言。
+2. 用户在选择器里选的语言（网店的页脚；面板的菜单、登录页和 `/instalar`），未登录也可以。它保存在浏览器的 cookie `idioma` 里一年，每个应用的域名各存一份。
+3. 平台通用语言，由管理员在**面板 → 设置**中设定（`app_config` 的键 `idioma_general`）。
+4. 安装时的备用设置 `IDIOMA_POR_DEFECTO`：`es-MX`、`es-419`、`en`、`en-GB`、`zh-CN`、`ja`、`pt-BR`、`pt-PT` 或 `de`。无法识别的值会被忽略。
+5. 如果也没有设定，就用 `es-MX`。
 
-不会根据浏览器自动判断。网店和面板要设置相同的 `IDIOMA_POR_DEFECTO`，修改后需要重新部署；它也决定 Slack 通知的语言。账号邮件来自 Supabase 的模板（[docs/correos/README.md](correos/README.md)）。货币和时区不随语言改变。
+账号语言如何生效：当 cookie `idioma_sync` 不属于当前用户时，每个应用的 `proxy.ts` 会读取 `idioma_usuario`，并把语言复制到 cookie `idioma` 里；`idioma_sync` 有效期为 10 分钟。这样不必每打开一页就查询数据库，在另一台设备上登录会立即用上自己的语言，在另一台设备上做的更改最多 10 分钟就会同步过来。平台通用语言用公开密钥读取，并像外观设置一样缓存 10 秒。
+
+不会根据浏览器自动判断。网店和面板要设置相同的 `IDIOMA_POR_DEFECTO`，修改后需要重新部署。Slack 通知使用平台通用语言（没有设定时用 `IDIOMA_POR_DEFECTO`）。账号邮件来自 Supabase 的模板，每个安装只有一套模板，所以不会跟随每个人的语言，也不会跟随平台通用语言（[docs/correos/README.md](correos/README.md)）。货币和时区不随语言改变。
+
+管理员不能更改其他人的语言，这是有意的设计：语言是每个人自己的偏好，在网店里顾客的语言由顾客自己决定。`idioma_usuario` 的策略只允许每个人读写自己的那一行。
 
 **修正翻译。**
 

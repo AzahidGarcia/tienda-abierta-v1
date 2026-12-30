@@ -2,8 +2,9 @@
 
 **Español** · [English](README.en.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · [Português](README.pt-BR.md) · [Deutsch](README.de.md)
 
-> La app y los manuales también están en inglés, chino, japonés, portugués y alemán;
-> cada persona elige su idioma en la app. Las capturas están en español.
+> La app y los manuales también están en inglés, chino, japonés, portugués y alemán.
+> Cada persona elige su idioma en la app y, si tiene cuenta, queda guardado en ella;
+> administración fija el idioma general en **Configuración**. Las capturas están en español.
 
 ![Una tienda de barrio con su catálogo en un celular, junto al panel de pedidos con datos de ejemplo](./docs/img/portada.png)
 

@@ -572,6 +572,7 @@ flowchart LR
 | Umbral global de pocas existencias | Cuántas unidades marcan "Pocas existencias" si el producto no tiene el suyo. |
 | Costo del envío a todo el país | Se suma al total cuando el cliente elige envío. Vacío = el valor de la variable del hosting. |
 | Descuento para suscriptores | Reservado para cuando se activen las suscripciones. |
+| Idioma general de la plataforma | El idioma de quien todavía no elige uno y el del aviso de Slack. "El de la instalación" = el de la variable del hosting. Cada persona puede cambiar el suyo con el selector de idioma (sección 17). |
 | **Zonas de entrega** | Colonias o zonas a las que entregas a domicilio. Agrega o elimina. Si una zona no está, el checkout no acepta pedidos a domicilio ahí. |
 
 ### Asistente de IA
@@ -993,16 +994,25 @@ alemán, con variantes para Latinoamérica, Reino Unido y Portugal.
 | Tienda | En el pie de página, abajo de todo. |
 | Panel | Al final del menú, arriba de **Cerrar sesión** (en celular, dentro del menú ☰). También debajo del formulario para entrar al panel y en `/instalar`. |
 
-La página cambia al momento. Tu navegador recuerda la elección por un año
-(cookie `idioma`); en otro navegador o en otro celular hay que elegirlo otra vez.
-Quien todavía no elige ve el idioma de la instalación (`IDIOMA_POR_DEFECTO`) o,
-si no está puesto, español de México.
+La página cambia al momento. Si entraste con tu cuenta (en la tienda o en el
+panel), el idioma se guarda en ella y te sigue: lo ves igual en otro navegador o en
+otro celular en cuanto entras. Un cambio hecho en otro dispositivo donde ya tenías
+la sesión abierta llega en unos minutos (10 como máximo). Sin cuenta, tu navegador
+recuerda la elección por un año (cookie `idioma`); en otro navegador hay que
+elegirlo otra vez.
+
+Quien todavía no elige ve el **idioma general de la plataforma**, que administración
+cambia en **Panel → Configuración**. Si no hay uno, ve el idioma de la instalación
+(`IDIOMA_POR_DEFECTO`) o, si no está puesto, español de México.
 
 > [!NOTE]
 > Solo cambian los textos del sistema: botones, menús y avisos. Lo que escribe
 > la gente (productos, textos de **Contenido**, notas de pedidos) se queda como
-> se escribió, y los precios siguen en la moneda de la tienda. Los correos de
-> cuenta y el aviso de Slack van en el idioma de la instalación.
+> se escribió, y los precios siguen en la moneda de la tienda. El aviso de Slack
+> va en el idioma general. Los correos de cuenta van en el idioma de la
+> instalación: su plantilla es una sola para toda la tienda.
+
+Administración no puede cambiar el idioma de otra persona: cada quien elige el suyo.
 
 **Corregir una traducción.** Las traducciones se hicieron con ayuda de IA y
 todavía no las revisa una persona nativa. Si un texto suena raro o está mal:

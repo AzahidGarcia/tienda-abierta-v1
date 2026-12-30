@@ -39,7 +39,7 @@ const EXCEPCIONES_POR_ARCHIVO = {
   // Valores que se GUARDAN en la base: deben ser iguales en cualquier idioma
   'backoffice/components/products/product-form.tsx': [/^Única$/],
   'backoffice/app/actions/apariencia.ts': [/^Apariencia de la tienda$/],
-  'backoffice/app/actions/settings.ts': [/^Costo de envío nacional \(centavos\)$/],
+  'backoffice/app/actions/settings.ts': [/^Costo de envío nacional \(centavos\)$/, /^Idioma general de la plataforma$/],
   // Nombres de los idiomas: cada uno en el suyo
   'packages/shared/idiomas.ts': [/./],
   'packages/shared/idiomas-react.tsx': [/^Pseudo \(prueba\)$/],

@@ -1,4 +1,4 @@
-<!-- fuente: docs/manual-tecnico.md 31f2dcc217dc -->
+<!-- fuente: docs/manual-tecnico.md 6f977760892b -->
 # Manual técnico · Tienda Abierta
 
 [Español](../manual-tecnico.md) · [English](../en/manual-tecnico.md) · [简体中文](../zh-CN/manual-tecnico.md) · [日本語](../ja/manual-tecnico.md) · **Português** · [Deutsch](../de/manual-tecnico.md)
@@ -1243,18 +1243,35 @@ curtas `es-419`, `en-GB` e `pt-PT`. O guia completo está em
 
 **Qual idioma é usado**, nesta ordem:
 
-1. O que a pessoa escolheu no seletor (rodapé da loja; menu, tela de entrada e
-   `/instalar` do painel). Fica guardado por um ano no cookie `idioma` do
-   navegador, para o domínio de cada aplicativo.
-2. Se ela não escolheu, `IDIOMA_POR_DEFECTO`: `es-MX`, `es-419`, `en`, `en-GB`,
-   `zh-CN`, `ja`, `pt-BR`, `pt-PT` ou `de`. Um valor não reconhecido é ignorado.
-3. Se também não houver, `es-MX`.
+1. O que a pessoa salvou na conta dela. Com sessão (cliente da loja ou equipe do
+   painel), o seletor o salva na tabela `idioma_usuario` (migração 008) e a pessoa
+   o vê igual em qualquer dispositivo em que entrar.
+2. O que ela escolheu no seletor (rodapé da loja; menu, tela de entrada e
+   `/instalar` do painel), mesmo sem sessão. Fica guardado por um ano no cookie
+   `idioma` do navegador, para o domínio de cada aplicativo.
+3. O idioma geral da plataforma, que a administração define em
+   **Painel → Configurações** (`app_config`, chave `idioma_general`).
+4. `IDIOMA_POR_DEFECTO`, a reserva da instalação: `es-MX`, `es-419`, `en`,
+   `en-GB`, `zh-CN`, `ja`, `pt-BR`, `pt-PT` ou `de`. Um valor não reconhecido é ignorado.
+5. Se também não houver, `es-MX`.
+
+Como o idioma da conta chega: o `proxy.ts` de cada aplicativo lê `idioma_usuario`
+quando o cookie `idioma_sync` não é desse usuário e copia o idioma para o cookie
+`idioma`; o `idioma_sync` dura 10 minutos. Assim o banco não é consultado a cada
+página, uma entrada em outro dispositivo já pega o idioma na hora e uma mudança
+feita em outro dispositivo chega em no máximo 10 minutos. O idioma geral é lido com
+a chave pública e guardado por 10 segundos, igual à aparência.
 
 Não é deduzido do navegador. Coloque o mesmo `IDIOMA_POR_DEFECTO` na loja e no
-painel e publique de novo depois de mudá-lo; ele também define o idioma do aviso
-do Slack. Os e-mails de conta saem do modelo do Supabase
-([docs/correos/README.md](correos/README.md)). A moeda e o fuso horário não
-mudam com o idioma.
+painel e publique de novo depois de mudá-lo. O aviso do Slack vai no idioma geral
+(ou em `IDIOMA_POR_DEFECTO`, se não houver um). Os e-mails de conta saem do modelo
+do Supabase, que é um só por instalação: não seguem o idioma de cada pessoa nem o
+idioma geral ([docs/correos/README.md](correos/README.md)). A moeda e o fuso
+horário não mudam com o idioma.
+
+A administração não muda o idioma de outra pessoa, de propósito: é uma preferência
+de cada um, e na loja quem decide o idioma do cliente é o próprio cliente. As
+políticas de `idioma_usuario` só deixam ler e escrever a própria linha.
 
 **Corrigir uma tradução.**
 

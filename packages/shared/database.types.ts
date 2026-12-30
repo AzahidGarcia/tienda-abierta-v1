@@ -2,7 +2,7 @@
 // @tienda/shared/database.types — tipos de la base de datos.
 //
 // Regla que vive aquí: la forma de cada tabla, enum y función RPC tal como
-// la definen supabase/migrations/001…006. Las dos apps importan estos
+// la definen supabase/migrations/001…008. Las dos apps importan estos
 // mismos tipos, así que hay una sola copia que mantener.
 //
 // Si cambias el esquema, actualiza este archivo o regéneralo con:
@@ -495,6 +495,14 @@ export type Database = {
         Row: { key: string; value: Json; label: string | null; updated_at: string }
         Insert: { key: string; value: Json; label?: string | null; updated_at?: string }
         Update: Partial<Database['public']['Tables']['app_config']['Insert']>
+        Relationships: []
+      }
+      // Idioma elegido por cada persona con sesión (migración 008).
+      // idioma es TEXT con CHECK: los códigos de IDIOMAS en idiomas.ts.
+      idioma_usuario: {
+        Row: { user_id: string; idioma: string; updated_at: string }
+        Insert: { user_id: string; idioma: string; updated_at?: string }
+        Update: Partial<Database['public']['Tables']['idioma_usuario']['Insert']>
         Relationships: []
       }
     }

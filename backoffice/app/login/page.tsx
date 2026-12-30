@@ -2,6 +2,7 @@ import { LoginForm } from '@/components/auth/login-form'
 import { siteConfig } from '@tienda/shared/site-config'
 import { Marca } from '@/components/marca/marca'
 import { SelectorIdioma } from '@tienda/shared/idiomas-react'
+import { guardarIdioma } from '@/app/actions/idioma'
 import { leerTraductor } from '@tienda/shared/idiomas-servidor'
 
 export default async function LoginPage({
@@ -42,7 +43,7 @@ export default async function LoginPage({
           <a href="/instalar" className="text-xs text-brand-subtle hover:text-brand-accent underline">{t('¿Primera vez? Revisar la instalación')}</a>
         </p>
         <p className="text-center mt-6">
-          <SelectorIdioma className="text-xs text-brand-subtle bg-white border border-brand-muted rounded-md px-2 py-1" />
+          <SelectorIdioma guardar={guardarIdioma} className="text-xs text-brand-subtle bg-white border border-brand-muted rounded-md px-2 py-1" />
         </p>
       </div>
     </main>

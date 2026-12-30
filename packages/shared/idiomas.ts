@@ -53,17 +53,78 @@ export const IDIOMA_PADRE: Partial<Record<Idioma, Idioma>> = { 'pt-PT': 'pt-BR',
 // Cookie donde se guarda la elección del selector
 export const COOKIE_IDIOMA = 'idioma'
 
+// Cookie que dice "el idioma de esta cookie ya se comparó con el guardado en
+// la cuenta de este usuario" (su valor es el id del usuario). Mientras exista,
+// el proxy no vuelve a consultar la base en cada petición. Dura poco (10 min)
+// para que un cambio hecho en otro dispositivo llegue a este pronto.
+export const COOKIE_IDIOMA_SYNC = 'idioma_sync'
+export const DURACION_IDIOMA_SYNC_SEGUNDOS = 10 * 60
+
 export function esIdioma(valor: unknown): valor is Idioma {
   if (valor === 'pseudo') return process.env.NODE_ENV !== 'production'
   return typeof valor === 'string' && Object.hasOwn(IDIOMAS, valor)
 }
 
-// Qué idioma se usa: lo que eligió la persona, si no el de la instalación
-// (IDIOMA_POR_DEFECTO) y si no español de México. No se deduce del navegador.
-export function elegirIdioma(cookie: string | undefined, porDefecto?: string): Idioma {
-  if (esIdioma(cookie)) return cookie
-  const instalacion = String(porDefecto ?? '').trim()
-  return esIdioma(instalacion) ? instalacion : IDIOMA_BASE
+/**
+ * Idiomas que se pueden guardar en la cuenta de una persona o como idioma
+ * general: todos menos "pseudo", que es solo para probar en desarrollo.
+ * Deben coincidir con el CHECK de la tabla idioma_usuario (migración 008).
+ */
+export function esIdiomaGuardable(valor: unknown): valor is keyof typeof IDIOMAS {
+  return typeof valor === 'string' && Object.hasOwn(IDIOMAS, valor)
+}
+
+/**
+ * Qué idioma se usa: el primer candidato válido, en el orden en que llegan.
+ * Las apps lo llaman así (de más a menos personal):
+ *     elegirIdioma(cookie, idiomaGeneral, process.env.IDIOMA_POR_DEFECTO)
+ * La cookie ya trae el idioma guardado en la cuenta (el proxy la sincroniza).
+ * Si ninguno sirve, español de México. No se deduce del navegador.
+ */
+export function elegirIdioma(...candidatos: (string | undefined | null)[]): Idioma {
+  for (const candidato of candidatos) {
+    // Las variables de entorno pueden traer espacios: " de " cuenta como "de"
+    const limpio = String(candidato ?? '').trim()
+    if (esIdioma(limpio)) return limpio
+  }
+  return IDIOMA_BASE
+}
+
+// ── Cookies del idioma ──────────────────────────────────────
+// Las ponen el servidor (server action guardarIdioma de cada app) y el proxy.
+// "segura" = la página llegó por https; en http (pruebas locales) una cookie
+// "secure" no se guardaría y el idioma no cambiaría.
+const UN_ANO_EN_SEGUNDOS = 60 * 60 * 24 * 365
+
+export interface CookieNueva {
+  name: string
+  value: string
+  options: { path: string; maxAge: number; sameSite: 'lax'; secure: boolean; httpOnly?: boolean }
+}
+
+// La del idioma la lee también el navegador (el selector), por eso no es httpOnly
+export function opcionesCookieIdioma(segura: boolean): CookieNueva['options'] {
+  return { path: '/', maxAge: UN_ANO_EN_SEGUNDOS, sameSite: 'lax', secure: segura }
+}
+
+export function opcionesCookieSync(segura: boolean): CookieNueva['options'] {
+  return { path: '/', maxAge: DURACION_IDIOMA_SYNC_SEGUNDOS, sameSite: 'lax', secure: segura, httpOnly: true }
+}
+
+/**
+ * Qué cookies pone el proxy después de leer el idioma guardado en la cuenta
+ * (tabla idioma_usuario). Solo se llama si la consulta salió bien: si falló,
+ * no se marca como sincronizado y se vuelve a intentar en la siguiente petición.
+ *   - Con idioma guardado: la cookie del idioma pasa a ser ese (gana a la cookie
+ *     de este navegador: así la persona ve el suyo en cualquier dispositivo).
+ *   - Sin idioma guardado: se deja la cookie como está.
+ *   - Siempre: la marca de sincronizado con el id del usuario (dura 10 min).
+ */
+export function cookiesIdiomaDeCuenta(userId: string, guardado: string | null | undefined, segura: boolean): CookieNueva[] {
+  const nuevas: CookieNueva[] = []
+  if (esIdiomaGuardable(guardado)) nuevas.push({ name: COOKIE_IDIOMA, value: guardado, options: opcionesCookieIdioma(segura) })
+  nuevas.push({ name: COOKIE_IDIOMA_SYNC, value: userId, options: opcionesCookieSync(segura) })
+  return nuevas
 }
 
 // Código para <html lang> y para Intl (fechas, números y dinero).

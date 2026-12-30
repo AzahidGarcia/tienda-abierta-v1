@@ -1,4 +1,4 @@
-<!-- fuente: docs/manual-usuario.md 6b0ceb825e6f -->
+<!-- fuente: docs/manual-usuario.md 26125ff533ce -->
 # User manual · Tienda Abierta
 
 [Español](../manual-usuario.md) · **English** · [简体中文](../zh-CN/manual-usuario.md) · [日本語](../ja/manual-usuario.md) · [Português](../pt-BR/manual-usuario.md) · [Deutsch](../de/manual-usuario.md)
@@ -576,6 +576,7 @@ flowchart LR
 | Global low stock threshold | How many units count as "Low stock" if the product doesn't have its own threshold. |
 | Nationwide shipping cost | Added to the total when the customer chooses shipping. Blank = the value of the hosting variable. |
 | Subscriber discount | Reserved for when subscriptions are turned on. |
+| Platform-wide language | The language for anyone who hasn't picked one yet and for the Slack notification. "The installation's" = the one in the hosting variable. Each person can change their own with the language selector (section 17). |
 | **Delivery zones** | Neighborhoods or zones where you offer local delivery. Add or remove them. If a zone isn't listed, checkout won't accept local delivery orders there. |
 
 ### AI assistant
@@ -995,16 +996,25 @@ Portuguese and German, with variants for Latin America, the UK and Portugal.
 | Store | In the footer, at the very bottom. |
 | Panel | At the bottom of the menu, above **Sign out** (on a phone, inside the ☰ menu). Also below the panel sign-in form and on `/instalar`. |
 
-The page switches right away. Your browser remembers the choice for a year
-(cookie `idioma`); in another browser or on another phone you have to pick it
-again. Anyone who hasn't chosen yet sees the installation's language
+The page switches right away. If you signed in with your account (in the store or
+in the panel), the language is saved in it and follows you: you see it the same in
+another browser or on another phone as soon as you sign in. A change made on another
+device where you were already signed in arrives within a few minutes (10 at most).
+Without an account, your browser remembers the choice for a year (cookie `idioma`);
+in another browser you have to pick it again.
+
+Anyone who hasn't chosen yet sees the **platform-wide language**, which admins change
+in **Panel → Settings**. If there isn't one, they see the installation's language
 (`IDIOMA_POR_DEFECTO`) or, if it isn't set, Mexican Spanish.
 
 > [!NOTE]
 > Only the system's text changes: buttons, menus and notices. What people write
 > (products, **Content** texts, order notes) stays as it was written, and prices
-> stay in the store's currency. Account emails and the Slack notification use
-> the installation's language.
+> stay in the store's currency. The Slack notification uses the platform-wide
+> language. Account emails use the installation's language: there's a single
+> template for the whole store.
+
+Admins can't change another person's language: everyone picks their own.
 
 **Fixing a translation.** The translations were made with the help of AI and
 haven't been reviewed by a native speaker yet. If some text sounds odd or is wrong:

@@ -3,10 +3,12 @@
 // Corre con:  npm test  (desde la raíz)
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { createElement } from 'react'
 import {
-  crearTraductor, elegirIdioma, localeDe, marca, pseudotraducir, resolverCatalogo, traducirSiEsDeFabrica, IDIOMAS,
+  crearTraductor, elegirIdioma, esIdiomaGuardable, cookiesIdiomaDeCuenta, localeDe, marca, pseudotraducir, resolverCatalogo,
+  traducirSiEsDeFabrica, IDIOMAS, COOKIE_IDIOMA, COOKIE_IDIOMA_SYNC, DURACION_IDIOMA_SYNC_SEGUNDOS,
   type Catalogo, type Idioma,
 } from './idiomas.ts'
 import { catalogoDe, traductorDe } from './idiomas-catalogos.ts'
@@ -78,6 +80,42 @@ test('qué idioma se usa: cookie, luego la instalación, luego español', () => 
   assert.equal(elegirIdioma(undefined, ' de '), 'de')
   assert.equal(elegirIdioma(undefined, 'xx'), 'es-MX')
   assert.equal(elegirIdioma('toString'), 'es-MX')
+})
+
+test('qué idioma se usa: el primer candidato válido, en orden', () => {
+  // cookie (ya sincronizada con la cuenta) > idioma general > IDIOMA_POR_DEFECTO
+  assert.equal(elegirIdioma('ja', 'de', 'en'), 'ja')
+  assert.equal(elegirIdioma(undefined, 'de', 'en'), 'de')
+  assert.equal(elegirIdioma('', null, ' en '), 'en')
+  assert.equal(elegirIdioma('klingon', 'xx', 'pt-BR'), 'pt-BR')
+  assert.equal(elegirIdioma(undefined, undefined, undefined), 'es-MX')
+  assert.equal(elegirIdioma(), 'es-MX')
+})
+
+test('pseudo nunca se guarda en la cuenta ni como idioma general', () => {
+  assert.equal(esIdiomaGuardable('pseudo'), false)
+  assert.equal(esIdiomaGuardable('toString'), false)
+  for (const idioma of Object.keys(IDIOMAS)) assert.equal(esIdiomaGuardable(idioma), true)
+})
+
+test('el proxy pone el idioma guardado en la cuenta y la marca de sincronizado', () => {
+  const conIdioma = cookiesIdiomaDeCuenta('u-1', 'de', true)
+  assert.deepEqual(conIdioma.map(c => [c.name, c.value]), [[COOKIE_IDIOMA, 'de'], [COOKIE_IDIOMA_SYNC, 'u-1']])
+  assert.equal(conIdioma[0].options.secure, true)
+  assert.equal(conIdioma[1].options.httpOnly, true)
+  assert.equal(conIdioma[1].options.maxAge, DURACION_IDIOMA_SYNC_SEGUNDOS)
+  // Sin idioma guardado (o uno que ya no existe) no toca la cookie del idioma
+  assert.deepEqual(cookiesIdiomaDeCuenta('u-1', null, false).map(c => c.name), [COOKIE_IDIOMA_SYNC])
+  assert.deepEqual(cookiesIdiomaDeCuenta('u-1', 'klingon', false).map(c => c.name), [COOKIE_IDIOMA_SYNC])
+})
+
+test('el CHECK de idioma_usuario (migración 008) tiene los mismos idiomas que IDIOMAS', () => {
+  // Si agregas un idioma a IDIOMAS, amplía el CHECK con una migración nueva
+  const sql = readFileSync(new URL('../../supabase/migrations/008_idioma_por_usuario.sql', import.meta.url), 'utf8')
+  const lista = sql.match(/idioma\s+TEXT NOT NULL CHECK \(idioma IN \(([^)]*)\)\)/)
+  assert.ok(lista, 'no se encontró el CHECK de idioma en la migración 008')
+  const delCheck = [...lista[1].matchAll(/'([^']+)'/g)].map(m => m[1]).sort()
+  assert.deepEqual(delCheck, Object.keys(IDIOMAS).sort())
 })
 
 test('el modo pseudo no existe en producción', () => {

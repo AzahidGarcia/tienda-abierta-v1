@@ -7,7 +7,7 @@
   "Ahorra {monto} por pedido. Cancela cuando quieras.": "Poupe {monto} por encomenda. Cancele quando quiser.",
   "Ajustar inventario": "Ajustar o stock",
   "Ajustes generales de la tienda.": "Definições gerais da loja.",
-  "Ajustes generales: descuento para suscriptores, umbral global de pocas existencias, costo del envío a todo el país y zonas de entrega. Los avisos de pedidos en Slack se activan con la variable SLACK_WEBHOOK_URL.": "Definições gerais: desconto para subscritores, limite geral de stock baixo, custo do envio para todo o país e zonas de entrega. Os avisos de encomendas no Slack são ativados com a variável SLACK_WEBHOOK_URL.",
+  "Ajustes generales: descuento para suscriptores, umbral global de pocas existencias, costo del envío a todo el país, idioma general de la plataforma y zonas de entrega. Los avisos de pedidos en Slack se activan con la variable SLACK_WEBHOOK_URL.": "Definições gerais: desconto para subscritores, limite geral de stock baixo, custo do envio para todo o país, idioma geral da plataforma e zonas de entrega. Os avisos de encomendas no Slack são ativados com a variável SLACK_WEBHOOK_URL.",
   "Al enviar tu pedido te llevamos a {proveedor} para pagar.": "Ao enviar a encomenda, será encaminhado para {proveedor} para pagar.",
   "Al hacer tu pedido aceptas el <1>aviso de privacidad</1>.": "Ao fazer a encomenda, aceita o <1>aviso de privacidade</1>.",
   "Alertas de stock": "Alertas de stock",
@@ -24,6 +24,7 @@
   "Borrar conversación": "Eliminar conversa",
   "Botanas": "Snacks",
   "Botones, enlaces y detalles": "Botões, ligações e detalhes",
+  "CP (opcional)": "CP (opcional)",
   "Cada fuente se muestra con su propio estilo.": "Cada tipo de letra é mostrado no seu próprio estilo.",
   "Cancelado": "Cancelada",
   "Cancelados": "Canceladas",
@@ -35,6 +36,7 @@
   "Cerrar sesión": "Terminar sessão",
   "Checkout": "Finalizar compra",
   "Ciudad o municipio requerido.": "Indique a cidade ou o município.",
+  "Col. {colonia}, {ciudad}, {estado} CP {cp}": "Bairro {colonia}, {ciudad}, {estado} CP {cp}",
   "Colonia requerida.": "Indique o bairro.",
   "Con los datos de tu negocio. Recuerda que lo revise un abogado.": "Com os dados do seu negócio. Lembre-se de pedir a um advogado que o reveja.",
   "Con quien hace la entrega, solo lo necesario para llevar tu pedido. Usamos proveedores de tecnología que guardan la información por nuestra cuenta (base de datos, alojamiento y avisos internos de nuevos pedidos); algunos pueden estar fuera de México. No vendemos ni cedemos tus datos.": "Com quem faz a entrega, apenas o necessário para levar a sua encomenda. Recorremos a fornecedores de tecnologia que guardam a informação em nosso nome (base de dados, alojamento e avisos internos de novas encomendas); alguns podem estar fora do México. Não vendemos nem cedemos os seus dados.",
@@ -122,6 +124,7 @@
   "Enviaste muchos mensajes seguidos. Espera un minuto.": "Enviou muitas mensagens seguidas. Aguarde um minuto.",
   "Envío gratis": "Portes grátis",
   "Error al actualizar el inventario.": "Erro ao atualizar o stock.",
+  "Es el idioma de quien todavía no elige uno y el de los avisos de Slack. Cada persona puede cambiar el suyo con el selector de idioma.": "É o idioma de quem ainda não escolheu nenhum e o dos avisos do Slack. Cada pessoa pode alterar o seu no seletor de idioma.",
   "Escribe el correo de tu cuenta y te enviamos un enlace para crear una nueva.": "Introduza o e-mail da sua conta e enviamos-lhe uma ligação para criar uma nova palavra-passe.",
   "Escribe la clave de instalación.": "Introduza a chave de instalação.",
   "Escribe la dirección para recoger en NEXT_PUBLIC_DIRECCION_TIENDA de la tienda.": "Escreva a morada de levantamento em NEXT_PUBLIC_DIRECCION_TIENDA da loja.",
@@ -134,6 +137,7 @@
   "Escribe tu pregunta": "Escreva a sua pergunta",
   "Escribe tu pregunta…": "Escreva a sua pergunta…",
   "Escribe una pregunta.": "Escreva uma pergunta.",
+  "Esta página no existe o ya no está disponible.": "Esta página não existe ou já não está disponível.",
   "Estado": "Estado",
   "Estado del pedido": "Estado da encomenda",
   "Estado del producto": "Estado do produto",
@@ -366,6 +370,7 @@
   "Ya puedes entrar al panel y cargar tus productos. Por seguridad, borra la variable CLAVE_INSTALACION del hosting del panel.": "Já pode entrar no painel e carregar os seus produtos. Por segurança, elimine a variável CLAVE_INSTALACION do alojamento do painel.",
   "https://... (URL pública de la imagen)": "https://... (URL público da imagem)",
   "{calle} {numero}, Int. {interior}": "{calle} {numero}, {interior}",
+  "{colonia}, CP {cp}": "{colonia}, CP {cp}",
   "{nicho}. NEXT_PUBLIC_NICHO no está definido: se usa el genérico.": "{nicho}. NEXT_PUBLIC_NICHO não está definido: é usado o genérico.",
   "{nicho}. Usa el mismo NEXT_PUBLIC_NICHO en la tienda y en el panel.": "{nicho}. Utilize o mesmo NEXT_PUBLIC_NICHO na loja e no painel.",
   "{n} cliente registrado": {
@@ -377,6 +382,7 @@
     "other": "{n} encomendas no total"
   },
   "{proveedor}: faltan en la tienda {variables}. Mientras tanto el pago en línea queda apagado.": "{proveedor}: faltam na loja {variables}. Entretanto, o pagamento online fica desativado.",
+  "{zona} (CP {cp})": "{zona} (CP {cp})",
   "¿Confirmas cancelar este pedido? Esta acción no se puede deshacer.": "Cancelar esta encomenda? Esta ação não pode ser anulada.",
   "¿Cómo cambio el estado de un pedido?": "Como altero o estado de uma encomenda?",
   "¿Cómo quieres recibir tu pedido?": "Como quer receber a sua encomenda?",
@@ -390,10 +396,5 @@
   "← Volver a pedidos": "← Voltar às encomendas",
   "← Volver a productos": "← Voltar aos produtos",
   "✓ Configuración guardada": "✓ Definições guardadas",
-  "✓ Guardado": "✓ Guardado",
-  "CP (opcional)": "CP (opcional)",
-  "{colonia}, CP {cp}": "{colonia}, CP {cp}",
-  "{zona} (CP {cp})": "{zona} (CP {cp})",
-  "Col. {colonia}, {ciudad}, {estado} CP {cp}": "Bairro {colonia}, {ciudad}, {estado} CP {cp}",
-  "Esta página no existe o ya no está disponible.": "Esta página não existe ou já não está disponível."
+  "✓ Guardado": "✓ Guardado"
 }

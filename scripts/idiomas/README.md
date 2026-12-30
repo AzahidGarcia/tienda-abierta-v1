@@ -59,11 +59,11 @@ En el catálogo, en orden alfabético:
 
 En los plurales la clave es el singular; japonés y chino solo llevan `other`. No cambies las `{variables}` ni las marcas `<1>`. `es-419`, `en-GB` y `pt-PT` solo traen lo distinto: `en-GB` hereda de `en` y `pt-PT` de `pt-BR`.
 
-Para agregar un idioma: `IDIOMAS` en `idiomas.ts`, su `.json` y el import en `idiomas-catalogos.ts`.
+Para agregar un idioma: `IDIOMAS` en `idiomas.ts`, su `.json`, el import en `idiomas-catalogos.ts` y una migración nueva que amplíe el `CHECK` de la tabla `idioma_usuario` (una prueba de `idiomas.test.ts` avisa si no coinciden).
 
 ### Qué idioma se usa
 
-El del selector (cookie `idioma`); si no hay, el de la variable `IDIOMA_POR_DEFECTO`; si no, `es-MX`. No se deduce del navegador. El aviso de Slack y los correos de cuenta van en el de la instalación (`docs/correos/README.md`).
+El guardado en la cuenta de la persona (tabla `idioma_usuario`; el proxy lo copia a la cookie y lo revisa cada 10 min con la cookie `idioma_sync`); si no, el del selector (cookie `idioma`); si no, el idioma general de Panel → Configuración (`app_config.idioma_general`); si no, el de la variable `IDIOMA_POR_DEFECTO`; si no, `es-MX`. En código: `elegirIdioma(cookie, general, process.env.IDIOMA_POR_DEFECTO)`. No se deduce del navegador. El aviso de Slack va en el idioma general (`traductorGeneral()`); los correos de cuenta, en el de la instalación, porque su plantilla es una sola (`docs/correos/README.md`).
 
 ### Modo de prueba
 

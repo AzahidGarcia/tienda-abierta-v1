@@ -6,6 +6,7 @@ import type { Database } from '@tienda/shared/database.types'
 import { siteConfig } from '@tienda/shared/site-config'
 import { centsToPesos } from '@tienda/shared/dinero'
 import { useIdioma } from '@tienda/shared/idiomas-react'
+import { IDIOMAS } from '@tienda/shared/idiomas'
 import { conPartes } from '@tienda/shared/idiomas-partes'
 
 type Zone = Database['public']['Tables']['delivery_zones']['Row']
@@ -13,9 +14,11 @@ type Zone = Database['public']['Tables']['delivery_zones']['Row']
 interface Props {
   config: Record<string, string>
   zones: Zone[]
+  // Valor de la variable IDIOMA_POR_DEFECTO ya resuelto (es-MX si no hay)
+  idiomaInstalacion: string
 }
 
-export function SettingsForm({ config, zones: initialZones }: Props) {
+export function SettingsForm({ config, zones: initialZones, idiomaInstalacion }: Props) {
   const { t } = useIdioma()
   const [subscriptionDiscount, setSubscriptionDiscount] = useState(config['subscription_discount_percentage'] ?? '15')
   const [lowStockThreshold, setLowStockThreshold] = useState(config['low_stock_global_threshold'] ?? '5')
@@ -23,6 +26,8 @@ export function SettingsForm({ config, zones: initialZones }: Props) {
   const [shippingFlat, setShippingFlat] = useState(
     config['shipping_flat_cents'] !== undefined ? String(centsToPesos(Number(config['shipping_flat_cents']))) : '',
   )
+  // Idioma general de la plataforma. Vacío = el de la instalación (IDIOMA_POR_DEFECTO).
+  const [idiomaGeneral, setIdiomaGeneral] = useState(config['idioma_general'] ?? '')
   const usaEnvio = siteConfig.entrega.modos.includes('envio')
   const usaZonas = siteConfig.entrega.modos.includes('zonas')
   const [zones, setZones] = useState(initialZones)
@@ -36,7 +41,7 @@ export function SettingsForm({ config, zones: initialZones }: Props) {
     e.preventDefault()
     setError(null)
     startTransition(async () => {
-      const result = await saveSettings({ subscriptionDiscount, lowStockThreshold, shippingFlat })
+      const result = await saveSettings({ subscriptionDiscount, lowStockThreshold, shippingFlat, idiomaGeneral })
       if (result?.error) { setError(result.error); return }
       setSaved(true)
       setTimeout(() => setSaved(false), 2000)
@@ -90,6 +95,19 @@ export function SettingsForm({ config, zones: initialZones }: Props) {
             <p className="text-xs text-gray-400 mt-1">{t('Se suma al total cuando el cliente elige envío. Escribe 0 para envío gratis; déjalo vacío para usar la variable NEXT_PUBLIC_COSTO_ENVIO.')}</p>
           </div>
         )}
+
+        <div>
+          <label htmlFor="idioma-general" className="block text-sm font-medium text-gray-700 mb-1">{t('Idioma general de la plataforma')}</label>
+          <select id="idioma-general" value={idiomaGeneral} onChange={e => setIdiomaGeneral(e.target.value)}
+            className="w-full border border-gray-300 rounded-lg px-3 py-2 bg-white focus:outline-none focus:ring-2 focus:ring-brand-accent">
+            <option value="">{t('El de la instalación ({codigo})', { codigo: idiomaInstalacion })}</option>
+            {/* Cada idioma con su nombre en su propio idioma, como en el selector */}
+            {Object.entries(IDIOMAS).map(([codigo, nombre]) => (
+              <option key={codigo} value={codigo} lang={codigo}>{nombre}</option>
+            ))}
+          </select>
+          <p className="text-xs text-gray-400 mt-1">{t('Es el idioma de quien todavía no elige uno y el de los avisos de Slack. Cada persona puede cambiar el suyo con el selector de idioma.')}</p>
+        </div>
 
         <div className="text-xs text-gray-500 bg-gray-50 rounded-lg p-3">
           {conPartes(t('Las notificaciones de Slack se configuran con la variable de entorno <1>SLACK_WEBHOOK_URL</1> en el servidor (los secretos no se guardan en la base de datos).'), {

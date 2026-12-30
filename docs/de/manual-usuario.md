@@ -1,4 +1,4 @@
-<!-- fuente: docs/manual-usuario.md 6b0ceb825e6f -->
+<!-- fuente: docs/manual-usuario.md 26125ff533ce -->
 # Benutzerhandbuch · Tienda Abierta
 
 [Español](../manual-usuario.md) · [English](../en/manual-usuario.md) · [简体中文](../zh-CN/manual-usuario.md) · [日本語](../ja/manual-usuario.md) · [Português](../pt-BR/manual-usuario.md) · **Deutsch**
@@ -586,6 +586,7 @@ flowchart LR
 | Allgemeine Schwelle für knappen Bestand | Ab wie vielen Einheiten „Knapper Bestand“ gilt, wenn das Produkt keine eigene Schwelle hat. |
 | Kosten für landesweiten Versand | Werden zur Gesamtsumme addiert, wenn Versand gewählt wird. Leer = der Wert aus der Variable beim Hoster. |
 | Rabatt für Abos | Reserviert für die Zeit, wenn Abos eingeschaltet werden. |
+| Allgemeine Sprache der Plattform | Die Sprache für alle, die noch keine gewählt haben, und für die Slack-Benachrichtigung. „Der der Installation“ = die aus der Variable beim Hosting. Jede Person kann ihre eigene über die Sprachauswahl ändern (Abschnitt 17). |
 | **Liefergebiete** | Stadtviertel oder Gebiete, in die du nach Hause lieferst. Du kannst sie hinzufügen oder entfernen. Fehlt ein Gebiet, nimmt der Checkout dort keine Bestellungen mit Lieferung nach Hause an. |
 
 ### KI-Assistent
@@ -1016,16 +1017,28 @@ Portugiesisch und Deutsch, dazu Varianten für Lateinamerika, Großbritannien un
 | Shop | In der Fußzeile, ganz unten. |
 | Verwaltungsbereich | Unten im Menü, über **Abmelden** (auf dem Handy im Menü ☰). Außerdem unter dem Anmeldeformular des Verwaltungsbereichs und auf `/instalar`. |
 
-Die Seite wechselt sofort. Dein Browser merkt sich die Auswahl ein Jahr lang
-(Cookie `idioma`); in einem anderen Browser oder auf einem anderen Handy musst du
-sie noch einmal treffen. Wer noch nichts gewählt hat, sieht die Sprache der
-Installation (`IDIOMA_POR_DEFECTO`) oder, wenn sie nicht gesetzt ist, mexikanisches Spanisch.
+Die Seite wechselt sofort. Wenn du mit deinem Konto angemeldet bist (im Shop oder
+im Verwaltungsbereich), wird die Sprache dort gespeichert und begleitet dich: In
+einem anderen Browser oder auf einem anderen Handy siehst du sie gleich nach der
+Anmeldung. Eine Änderung auf einem anderen Gerät, auf dem du schon angemeldet warst,
+kommt nach ein paar Minuten an (höchstens 10). Ohne Konto merkt sich dein Browser
+die Auswahl ein Jahr lang (Cookie `idioma`); in einem anderen Browser musst du sie
+noch einmal treffen.
+
+Wer noch nichts gewählt hat, sieht die **allgemeine Sprache der Plattform**, die die
+Administration unter **Verwaltungsbereich → Einstellungen** ändert. Gibt es keine,
+erscheint die Sprache der Installation (`IDIOMA_POR_DEFECTO`) oder, wenn sie nicht
+gesetzt ist, mexikanisches Spanisch.
 
 > [!NOTE]
 > Es ändern sich nur die Texte des Systems: Buttons, Menüs und Hinweise. Was
 > Menschen schreiben (Produkte, Texte unter **Inhalte**, Notizen zu Bestellungen),
 > bleibt so, wie es geschrieben wurde, und die Preise bleiben in der Währung des
-> Shops. Konto-E-Mails und die Slack-Benachrichtigung kommen in der Sprache der Installation.
+> Shops. Die Slack-Benachrichtigung kommt in der allgemeinen Sprache. Konto-E-Mails
+> kommen in der Sprache der Installation: Es gibt nur eine Vorlage für den ganzen Shop.
+
+Die Administration kann die Sprache einer anderen Person nicht ändern: Jede Person
+wählt ihre eigene.
 
 **Eine Übersetzung korrigieren.** Die Übersetzungen sind mit Hilfe von KI
 entstanden und wurden noch von keiner Muttersprachlerin und keinem Muttersprachler

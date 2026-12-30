@@ -1,6 +1,7 @@
 import { requireStaff } from '@/lib/auth'
 import { SettingsForm } from '@/components/settings/settings-form'
 import { leerTraductor } from '@tienda/shared/idiomas-servidor'
+import { elegirIdioma } from '@tienda/shared/idiomas'
 
 export default async function SettingsPage() {
   const { t } = await leerTraductor()
@@ -34,7 +35,8 @@ export default async function SettingsPage() {
         <h1 className="text-2xl font-bold text-gray-900">{t('Configuración')}</h1>
         <p className="text-gray-500 text-sm">{t('Ajustes generales de la tienda.')}</p>
       </div>
-      <SettingsForm config={configMap} zones={zones ?? []} />
+      <SettingsForm config={configMap} zones={zones ?? []}
+        idiomaInstalacion={elegirIdioma(process.env.IDIOMA_POR_DEFECTO)} />
     </div>
   )
 }

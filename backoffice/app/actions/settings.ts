@@ -7,6 +7,7 @@ import { z } from 'zod'
 import { requireAdmin } from '@/lib/auth'
 import { pesosToCents } from '@tienda/shared/dinero'
 import { leerTraductor } from '@tienda/shared/idiomas-servidor'
+import { esIdiomaGuardable } from '@tienda/shared/idiomas'
 
 // Configuración de la tienda: SOLO administradores.
 // El webhook de Slack ya no se guarda aquí: se configura con la variable de
@@ -17,13 +18,17 @@ const settingsSchema = z.object({
   lowStockThreshold: z.coerce.number().int().min(0).max(100000),
   // Costo del envío nacional en pesos; vacío = usar la variable NEXT_PUBLIC_COSTO_ENVIO
   shippingFlat: z.string().trim().max(12),
+  // Idioma general de la plataforma; vacío = usar la variable IDIOMA_POR_DEFECTO
+  idiomaGeneral: z.string().trim().max(10),
 })
 
-export async function saveSettings(input: { subscriptionDiscount: string; lowStockThreshold: string; shippingFlat?: string }) {
+export async function saveSettings(input: {
+  subscriptionDiscount: string; lowStockThreshold: string; shippingFlat?: string; idiomaGeneral?: string
+}) {
   const { t } = await leerTraductor()
   const { db } = await requireAdmin()
 
-  const parsed = settingsSchema.safeParse({ ...input, shippingFlat: input.shippingFlat ?? '' })
+  const parsed = settingsSchema.safeParse({ ...input, shippingFlat: input.shippingFlat ?? '', idiomaGeneral: input.idiomaGeneral ?? '' })
   if (!parsed.success) return { error: t('Revisa los valores: deben ser números enteros válidos.') }
 
   // Se guardan como números JSON (antes se guardaban como texto doblemente serializado)
@@ -61,7 +66,24 @@ export async function saveSettings(input: { subscriptionDiscount: string; lowSto
     }
   }
 
-  revalidatePath('/settings')
+  // Idioma general: se crea, cambia o borra la clave (borrarla = usar IDIOMA_POR_DEFECTO).
+  // Es el idioma de quien todavía no elige uno y de los avisos de Slack.
+  // "pseudo" (modo de prueba) no cuenta: esIdiomaGuardable lo rechaza.
+  const idioma = parsed.data.idiomaGeneral
+  if (idioma !== '' && !esIdiomaGuardable(idioma)) return { error: t('Idioma desconocido.') }
+  const { error: errorIdioma } = idioma === ''
+    ? await db.from('app_config').delete().eq('key', 'idioma_general')
+    : await db.from('app_config').upsert(
+      { key: 'idioma_general', value: idioma, label: 'Idioma general de la plataforma' },
+      { onConflict: 'key' },
+    )
+  if (errorIdioma) {
+    console.error('[settings] error guardando el idioma general', errorIdioma)
+    return { error: t('No se pudo guardar la configuración.') }
+  }
+
+  // El idioma general cambia todas las pantallas de quien no ha elegido uno
+  revalidatePath('/', 'layout')
   return { success: true }
 }
 

@@ -178,7 +178,7 @@
       "backoffice/app/(dashboard)/settings/page.tsx"
     ]
   },
-  "Ajustes generales: descuento para suscriptores, umbral global de pocas existencias, costo del envío a todo el país y zonas de entrega. Los avisos de pedidos en Slack se activan con la variable SLACK_WEBHOOK_URL.": {
+  "Ajustes generales: descuento para suscriptores, umbral global de pocas existencias, costo del envío a todo el país, idioma general de la plataforma y zonas de entrega. Los avisos de pedidos en Slack se activan con la variable SLACK_WEBHOOK_URL.": {
     "archivos": [
       "packages/shared/asistente.ts"
     ]
@@ -1213,6 +1213,11 @@
       "backoffice/app/actions/coupons.ts"
     ]
   },
+  "El de la instalación ({codigo})": {
+    "archivos": [
+      "backoffice/components/settings/settings-form.tsx"
+    ]
+  },
   "El enlace del correo no es válido o ya expiró. Pide uno nuevo.": {
     "archivos": [
       "backoffice/app/login/page.tsx",
@@ -1439,6 +1444,11 @@
   "Error al actualizar. Intenta de nuevo.": {
     "archivos": [
       "storefront/app/actions/account.ts"
+    ]
+  },
+  "Es el idioma de quien todavía no elige uno y el de los avisos de Slack. Cada persona puede cambiar el suyo con el selector de idioma.": {
+    "archivos": [
+      "backoffice/components/settings/settings-form.tsx"
     ]
   },
   "Esa forma de entrega no está disponible.": {
@@ -1823,6 +1833,18 @@
   "Idioma": {
     "archivos": [
       "packages/shared/idiomas-react.tsx"
+    ]
+  },
+  "Idioma desconocido.": {
+    "archivos": [
+      "backoffice/app/actions/idioma.ts",
+      "backoffice/app/actions/settings.ts",
+      "storefront/app/actions/idioma.ts"
+    ]
+  },
+  "Idioma general de la plataforma": {
+    "archivos": [
+      "backoffice/components/settings/settings-form.tsx"
     ]
   },
   "Ilimitado": {

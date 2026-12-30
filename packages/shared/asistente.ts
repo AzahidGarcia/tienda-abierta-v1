@@ -461,7 +461,7 @@ export const GUIA_PANEL: SeccionGuia[] = [
   },
   {
     ruta: '/settings', titulo: marca('Configuración (solo administración)'), soloAdmin: true,
-    ayuda: marca('Ajustes generales: descuento para suscriptores, umbral global de pocas existencias, costo del envío a todo el país y zonas de entrega. '
+    ayuda: marca('Ajustes generales: descuento para suscriptores, umbral global de pocas existencias, costo del envío a todo el país, idioma general de la plataforma y zonas de entrega. '
       + 'Los avisos de pedidos en Slack se activan con la variable SLACK_WEBHOOK_URL.'),
   },
 ]

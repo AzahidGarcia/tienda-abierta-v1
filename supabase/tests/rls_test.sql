@@ -135,6 +135,81 @@ EXCEPTION WHEN insufficient_privilege THEN
   RAISE NOTICE 'ok: cliente no marca pedidos como pagados';
 END $$;
 
+-- 7. Idioma de cada persona (migración 008): cada quien lee y escribe solo su fila
+RESET role;
+INSERT INTO public.idioma_usuario (user_id, idioma) VALUES ('00000000-0000-4000-8000-000000000102', 'ja');
+SELECT pg_temp.como('authenticated', '00000000-0000-4000-8000-000000000101');
+INSERT INTO public.idioma_usuario (user_id, idioma) VALUES (auth.uid(), 'de')
+  ON CONFLICT (user_id) DO UPDATE SET idioma = EXCLUDED.idioma;
+UPDATE public.idioma_usuario SET idioma = 'pt-BR' WHERE user_id = auth.uid();
+SELECT pg_temp.esperar((SELECT idioma FROM public.idioma_usuario WHERE user_id = auth.uid()) = 'pt-BR',
+  'cliente guarda y cambia su idioma');
+SELECT pg_temp.esperar((SELECT count(*) FROM public.idioma_usuario) = 1,
+  'cliente ve solo su fila de idioma');
+DO $$
+DECLARE n int;
+BEGIN
+  UPDATE public.idioma_usuario SET idioma = 'en' WHERE user_id = '00000000-0000-4000-8000-000000000102';
+  GET DIAGNOSTICS n = ROW_COUNT;
+  IF n > 0 THEN RAISE EXCEPTION 'FALLA: cliente cambió el idioma de otra persona'; END IF;
+  DELETE FROM public.idioma_usuario WHERE user_id = '00000000-0000-4000-8000-000000000102';
+  GET DIAGNOSTICS n = ROW_COUNT;
+  IF n > 0 THEN RAISE EXCEPTION 'FALLA: cliente borró el idioma de otra persona'; END IF;
+  BEGIN
+    INSERT INTO public.idioma_usuario (user_id, idioma) VALUES ('00000000-0000-4000-8000-000000000103', 'en');
+    RAISE EXCEPTION 'FALLA: cliente guardó un idioma a nombre de otra persona';
+  EXCEPTION WHEN insufficient_privilege THEN NULL;
+  END;
+  BEGIN
+    UPDATE public.idioma_usuario SET idioma = 'klingon' WHERE user_id = auth.uid();
+    RAISE EXCEPTION 'FALLA: se guardó un idioma desconocido';
+  EXCEPTION WHEN check_violation THEN NULL;
+  END;
+  RAISE NOTICE 'ok: cliente no toca el idioma de otros ni guarda idiomas desconocidos';
+END $$;
+RESET role;
+SELECT pg_temp.esperar((SELECT idioma FROM public.idioma_usuario WHERE user_id = '00000000-0000-4000-8000-000000000102') = 'ja',
+  'el idioma de otra persona sigue igual');
+
+-- 7b. Anónimo no lee idiomas de nadie, pero sí el idioma general
+INSERT INTO public.app_config (key, value, label) VALUES ('idioma_general', '"en"', 'Idioma general de la plataforma')
+  ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value;
+SELECT pg_temp.como('anon', '');
+SELECT pg_temp.esperar((SELECT count(*) FROM public.idioma_usuario) = 0, 'anon no lee idiomas de las personas');
+SELECT pg_temp.esperar((SELECT value #>> '{}' FROM public.app_config WHERE key = 'idioma_general') = 'en',
+  'anon lee el idioma general');
+
+-- 7c. Personal que no es admin no cambia el idioma general (ni otros ajustes)
+RESET role;
+INSERT INTO public.staff_profiles (id, full_name, role, is_active)
+  VALUES ('00000000-0000-4000-8000-000000000103', 'Personal de prueba', 'staff', true)
+  ON CONFLICT (id) DO UPDATE SET role = 'staff', is_active = true;
+SELECT pg_temp.como('authenticated', '00000000-0000-4000-8000-000000000103');
+SELECT pg_temp.esperar(public.is_staff() AND NOT public.is_admin(), 'la cuenta de prueba es personal, no admin');
+DO $$
+DECLARE n int;
+BEGIN
+  UPDATE public.app_config SET value = '"de"' WHERE key = 'idioma_general';
+  GET DIAGNOSTICS n = ROW_COUNT;
+  IF n > 0 THEN RAISE EXCEPTION 'FALLA: personal no admin cambió el idioma general'; END IF;
+  BEGIN
+    INSERT INTO public.app_config (key, value) VALUES ('prueba_personal', '"x"');
+    RAISE EXCEPTION 'FALLA: personal no admin creó un ajuste';
+  EXCEPTION WHEN insufficient_privilege THEN NULL;
+  END;
+  RAISE NOTICE 'ok: personal no admin no escribe app_config';
+EXCEPTION WHEN insufficient_privilege THEN
+  RAISE NOTICE 'ok: personal no admin no escribe app_config';
+END $$;
+RESET role;
+SELECT pg_temp.esperar((SELECT value #>> '{}' FROM public.app_config WHERE key = 'idioma_general') = 'en',
+  'el idioma general sigue igual');
+
+-- 7d. Al borrar la cuenta se borra su idioma
+DELETE FROM auth.users WHERE id = '00000000-0000-4000-8000-000000000102';
+SELECT pg_temp.esperar((SELECT count(*) FROM public.idioma_usuario WHERE user_id = '00000000-0000-4000-8000-000000000102') = 0,
+  'borrar la cuenta borra su idioma');
+
 RESET role;
 ROLLBACK;
 \echo 'Pruebas de RLS: todas pasaron'

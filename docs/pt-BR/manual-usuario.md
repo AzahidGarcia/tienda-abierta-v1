@@ -1,4 +1,4 @@
-<!-- fuente: docs/manual-usuario.md 6b0ceb825e6f -->
+<!-- fuente: docs/manual-usuario.md 26125ff533ce -->
 # Manual do usuário · Tienda Abierta
 
 [Español](../manual-usuario.md) · [English](../en/manual-usuario.md) · [简体中文](../zh-CN/manual-usuario.md) · [日本語](../ja/manual-usuario.md) · **Português** · [Deutsch](../de/manual-usuario.md)
@@ -576,6 +576,7 @@ flowchart LR
 | Limite geral de estoque baixo | Com quantas unidades aparece "Estoque baixo" se o produto não tiver o próprio limite. |
 | Custo do envio para todo o país | É somado ao total quando o cliente escolhe envio. Vazio = o valor da variável da hospedagem. |
 | Desconto para assinantes | Reservado para quando as assinaturas forem ativadas. |
+| Idioma geral da plataforma | O idioma de quem ainda não escolheu um e o do aviso do Slack. "O da instalação" = o da variável da hospedagem. Cada pessoa pode mudar o seu no seletor de idioma (seção 17). |
 | **Zonas de entrega** | Bairros ou zonas em que você entrega em casa. Adicione ou exclua. Se uma zona não estiver na lista, o checkout não aceita pedidos com entrega em casa ali. |
 
 ### Assistente de IA
@@ -997,16 +998,25 @@ alemão, com variantes para a América Latina, o Reino Unido e Portugal.
 | Loja | No rodapé, bem no fim da página. |
 | Painel | No fim do menu, acima de **Sair** (no celular, dentro do menu ☰). Também abaixo do formulário de entrada do painel e em `/instalar`. |
 
-A página muda na hora. O navegador lembra a sua escolha por um ano
-(cookie `idioma`); em outro navegador ou em outro celular, é preciso escolher de
-novo. Quem ainda não escolheu vê o idioma da instalação (`IDIOMA_POR_DEFECTO`)
-ou, se ele não estiver definido, espanhol do México.
+A página muda na hora. Se você entrou com a sua conta (na loja ou no painel), o
+idioma fica salvo nela e acompanha você: em outro navegador ou em outro celular, ele
+já aparece assim que você entra. Uma mudança feita em outro dispositivo em que você
+já estava conectado chega em alguns minutos (no máximo 10). Sem conta, o navegador
+lembra a sua escolha por um ano (cookie `idioma`); em outro navegador, é preciso
+escolher de novo.
+
+Quem ainda não escolheu vê o **idioma geral da plataforma**, que a administração muda
+em **Painel → Configurações**. Se não houver um, vê o idioma da instalação
+(`IDIOMA_POR_DEFECTO`) ou, se ele não estiver definido, espanhol do México.
 
 > [!NOTE]
 > Só mudam os textos do sistema: botões, menus e avisos. O que as pessoas
 > escrevem (produtos, textos de **Conteúdo**, observações dos pedidos) fica como
-> foi escrito, e os preços continuam na moeda da loja. Os e-mails de conta e o
-> aviso do Slack vão no idioma da instalação.
+> foi escrito, e os preços continuam na moeda da loja. O aviso do Slack vai no
+> idioma geral. Os e-mails de conta vão no idioma da instalação: o modelo é um só
+> para toda a loja.
+
+A administração não pode mudar o idioma de outra pessoa: cada um escolhe o seu.
 
 **Corrigir uma tradução.** As traduções foram feitas com ajuda de IA e ainda
 não foram revisadas por um falante nativo. Se um texto soar estranho ou estiver errado:

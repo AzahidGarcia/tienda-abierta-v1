@@ -1,4 +1,4 @@
-<!-- fuente: docs/manual-tecnico.md 31f2dcc217dc -->
+<!-- fuente: docs/manual-tecnico.md 6f977760892b -->
 # Technical manual · Tienda Abierta
 
 [Español](../manual-tecnico.md) · **English** · [简体中文](../zh-CN/manual-tecnico.md) · [日本語](../ja/manual-tecnico.md) · [Português](../pt-BR/manual-tecnico.md) · [Deutsch](../de/manual-tecnico.md)
@@ -1242,18 +1242,36 @@ short variants `es-419`, `en-GB` and `pt-PT`. The full guide is in
 
 **Which language is used**, in this order:
 
-1. The one the person picked in the selector (the store's footer; the panel's
-   menu, sign-in page and `/instalar`). It's kept for a year in the browser's
-   `idioma` cookie, for each app's domain.
-2. If they haven't picked one, `IDIOMA_POR_DEFECTO`: `es-MX`, `es-419`, `en`, `en-GB`,
-   `zh-CN`, `ja`, `pt-BR`, `pt-PT` or `de`. A value that isn't recognized is ignored.
-3. If that isn't set either, `es-MX`.
+1. The one the person saved in their account. With a session (a store customer or
+   panel staff), the selector saves it in the `idioma_usuario` table
+   (migration 008), and they see it on any device they sign in from.
+2. The one they picked in the selector (the store's footer; the panel's menu,
+   sign-in page and `/instalar`), even without a session. It's kept for a year in
+   the browser's `idioma` cookie, for each app's domain.
+3. The platform-wide language, which admins set in **Panel → Settings**
+   (`app_config`, key `idioma_general`).
+4. `IDIOMA_POR_DEFECTO`, the installation's fallback: `es-MX`, `es-419`, `en`,
+   `en-GB`, `zh-CN`, `ja`, `pt-BR`, `pt-PT` or `de`. A value that isn't recognized is ignored.
+5. If that isn't set either, `es-MX`.
+
+How the account's language travels: each app's `proxy.ts` reads `idioma_usuario`
+when the `idioma_sync` cookie doesn't belong to that user, and copies the language
+into the `idioma` cookie; `idioma_sync` lasts 10 minutes. That way the database isn't
+queried on every page, signing in on another device picks up the language right away,
+and a change made on another device arrives within 10 minutes. The platform-wide
+language is read with the public key and cached for 10 seconds, like the appearance.
 
 It isn't guessed from the browser. Set the same `IDIOMA_POR_DEFECTO` in the store
-and in the panel, and redeploy after changing it; it also sets the language of the
-Slack notification. Account emails come from the Supabase template
-([docs/correos/README.md](correos/README.md)). Currency and time zone don't
-change with the language.
+and in the panel, and redeploy after changing it. The Slack notification goes out in
+the platform-wide language (or in `IDIOMA_POR_DEFECTO` if there isn't one). Account
+emails come from the Supabase template, which is one per installation: they don't
+follow each person's language or the platform-wide one
+([docs/correos/README.md](correos/README.md)). Currency and time zone don't change
+with the language.
+
+Admins can't change another person's language, on purpose: it's each person's own
+preference, and in the store the customer's language is the customer's call. The
+`idioma_usuario` policies only let each person read and write their own row.
 
 **Fixing a translation.**
 

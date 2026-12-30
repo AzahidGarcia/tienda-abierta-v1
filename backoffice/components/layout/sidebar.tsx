@@ -13,6 +13,7 @@ import { useRouter } from 'next/navigation'
 import { Marca } from '@/components/marca/marca'
 import { SelectorIdioma, useIdioma } from '@tienda/shared/idiomas-react'
 import { marca } from '@tienda/shared/idiomas'
+import { guardarIdioma } from '@/app/actions/idioma'
 
 const navItems = [
   { href: '/',             label: marca('Panel'),        icon: LayoutDashboard },
@@ -111,7 +112,7 @@ export function Sidebar({ userName, userRole }: SidebarProps) {
           <p className="text-xs text-gray-500 capitalize">{userRole === 'admin' ? t('Administrador') : t('Personal', undefined, 'rol')}</p>
         </div>
         <div className="px-3 mb-1">
-          <SelectorIdioma className="w-full text-xs text-gray-600 bg-white border border-gray-200 rounded-md px-2 py-1.5" />
+          <SelectorIdioma guardar={guardarIdioma} className="w-full text-xs text-gray-600 bg-white border border-gray-200 rounded-md px-2 py-1.5" />
         </div>
         <button
           onClick={handleLogout}

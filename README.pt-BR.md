@@ -1,9 +1,9 @@
-<!-- fuente: README.md 8f0f01d479cb -->
+<!-- fuente: README.md 1c6de758e13e -->
 # Tienda Abierta
 
 [Español](README.md) · [English](README.en.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · **Português** · [Deutsch](README.de.md)
 
-> O aplicativo e os manuais já estão em português; o idioma é escolhido no próprio aplicativo. As capturas continuam em espanhol por enquanto. Se alguma frase soar estranha, abra uma issue com a correção.
+> O aplicativo e os manuais já estão em português; cada pessoa escolhe o seu idioma no próprio aplicativo e, se tiver conta, ele fica salvo nela; a administração define o idioma geral em **Configurações**. As capturas continuam em espanhol por enquanto. Se alguma frase soar estranha, abra uma issue com a correção.
 
 ![Uma loja de bairro com seu catálogo no celular, ao lado do painel de pedidos com dados de exemplo](docs/img/portada.png)
 

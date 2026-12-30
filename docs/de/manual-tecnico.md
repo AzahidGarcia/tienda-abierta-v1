@@ -1,4 +1,4 @@
-<!-- fuente: docs/manual-tecnico.md 31f2dcc217dc -->
+<!-- fuente: docs/manual-tecnico.md 6f977760892b -->
 # Technisches Handbuch · Tienda Abierta
 
 [Español](../manual-tecnico.md) · [English](../en/manual-tecnico.md) · [简体中文](../zh-CN/manual-tecnico.md) · [日本語](../ja/manual-tecnico.md) · [Português](../pt-BR/manual-tecnico.md) · **Deutsch**
@@ -1259,19 +1259,41 @@ Anleitung steht in [scripts/idiomas/README.md](../../scripts/idiomas/README.md).
 
 **Welche Sprache verwendet wird**, in dieser Reihenfolge:
 
-1. Die, die jemand in der Auswahl gewählt hat (Fußzeile des Shops; Menü,
-   Anmeldeseite und `/instalar` des Verwaltungsbereichs). Sie wird ein Jahr lang
-   im Cookie `idioma` des Browsers gespeichert, für die Domain der jeweiligen App.
-2. Ohne Auswahl `IDIOMA_POR_DEFECTO`: `es-MX`, `es-419`, `en`, `en-GB`,
-   `zh-CN`, `ja`, `pt-BR`, `pt-PT` oder `de`. Ein unbekannter Wert wird ignoriert.
-3. Wenn auch der fehlt, `es-MX`.
+1. Die, die die Person in ihrem Konto gespeichert hat. Mit Sitzung (Kundschaft im
+   Shop oder Team im Verwaltungsbereich) speichert die Auswahl sie in der Tabelle
+   `idioma_usuario` (Migration 008), und die Person sieht sie auf jedem Gerät, auf
+   dem sie sich anmeldet.
+2. Die, die jemand in der Auswahl gewählt hat (Fußzeile des Shops; Menü,
+   Anmeldeseite und `/instalar` des Verwaltungsbereichs), auch ohne Sitzung. Sie
+   wird ein Jahr lang im Cookie `idioma` des Browsers gespeichert, für die Domain
+   der jeweiligen App.
+3. Die allgemeine Sprache der Plattform, die die Administration unter
+   **Verwaltungsbereich → Einstellungen** festlegt (`app_config`, Schlüssel `idioma_general`).
+4. `IDIOMA_POR_DEFECTO`, die Reserve der Installation: `es-MX`, `es-419`, `en`,
+   `en-GB`, `zh-CN`, `ja`, `pt-BR`, `pt-PT` oder `de`. Ein unbekannter Wert wird ignoriert.
+5. Wenn auch der fehlt, `es-MX`.
+
+So kommt die Sprache des Kontos an: Das `proxy.ts` jeder App liest `idioma_usuario`,
+wenn das Cookie `idioma_sync` nicht zu dieser Person gehört, und kopiert die Sprache
+in das Cookie `idioma`; `idioma_sync` gilt 10 Minuten. So wird die Datenbank nicht
+bei jeder Seite abgefragt, eine Anmeldung auf einem anderen Gerät übernimmt die
+Sprache sofort, und eine Änderung auf einem anderen Gerät kommt nach spätestens
+10 Minuten an. Die allgemeine Sprache wird mit dem öffentlichen Schlüssel gelesen
+und 10 Sekunden zwischengespeichert, genau wie das Erscheinungsbild.
 
 Die Sprache wird nicht aus dem Browser abgeleitet. Setz in Shop und
 Verwaltungsbereich denselben Wert für `IDIOMA_POR_DEFECTO` und veröffentliche
-beide nach einer Änderung neu; der Wert legt auch die Sprache der
-Slack-Benachrichtigung fest. Konto-E-Mails kommen aus der Supabase-Vorlage
+beide nach einer Änderung neu. Die Slack-Benachrichtigung kommt in der allgemeinen
+Sprache (oder in `IDIOMA_POR_DEFECTO`, wenn keine festgelegt ist). Konto-E-Mails
+kommen aus der Supabase-Vorlage, die es nur einmal pro Installation gibt: Sie folgen
+weder der Sprache jeder Person noch der allgemeinen Sprache
 ([docs/correos/README.md](correos/README.md)). Währung und Zeitzone ändern sich
 nicht mit der Sprache.
+
+Die Administration kann die Sprache einer anderen Person absichtlich nicht ändern:
+Sie ist eine persönliche Einstellung, und im Shop entscheidet die Kundschaft selbst
+über ihre Sprache. Die Richtlinien von `idioma_usuario` erlauben nur, die eigene
+Zeile zu lesen und zu schreiben.
 
 **Eine Übersetzung korrigieren.**
 

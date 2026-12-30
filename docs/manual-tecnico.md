@@ -1238,18 +1238,35 @@ chino simplificado, japonés, portugués de Brasil y alemán, más variantes cor
 
 **Qué idioma se usa**, en este orden:
 
-1. El que la persona eligió en el selector (pie de página de la tienda; menú,
-   entrada y `/instalar` del panel). Se guarda un año en la cookie `idioma` del
-   navegador, para el dominio de cada app.
-2. Si no eligió, `IDIOMA_POR_DEFECTO`: `es-MX`, `es-419`, `en`, `en-GB`,
-   `zh-CN`, `ja`, `pt-BR`, `pt-PT` o `de`. Un valor que no se reconoce se ignora.
-3. Si tampoco hay, `es-MX`.
+1. El que la persona guardó en su cuenta. Con sesión (cliente de la tienda o
+   personal del panel), el selector lo guarda en la tabla `idioma_usuario`
+   (migración 008) y lo ve igual en cualquier dispositivo donde entre.
+2. El que eligió en el selector (pie de página de la tienda; menú, entrada y
+   `/instalar` del panel), aunque no tenga sesión. Se guarda un año en la cookie
+   `idioma` del navegador, para el dominio de cada app.
+3. El idioma general de la plataforma, que administración fija en
+   **Panel → Configuración** (`app_config`, llave `idioma_general`).
+4. `IDIOMA_POR_DEFECTO`, el respaldo de la instalación: `es-MX`, `es-419`, `en`,
+   `en-GB`, `zh-CN`, `ja`, `pt-BR`, `pt-PT` o `de`. Un valor que no se reconoce se ignora.
+5. Si tampoco hay, `es-MX`.
+
+Cómo viaja el idioma de la cuenta: el `proxy.ts` de cada app lee `idioma_usuario`
+cuando la cookie `idioma_sync` no es de ese usuario y copia el idioma a la cookie
+`idioma`; `idioma_sync` dura 10 minutos. Así no se consulta la base en cada página,
+un inicio de sesión en otro dispositivo toma el idioma al instante y un cambio hecho
+en otro dispositivo llega en 10 minutos o menos. El idioma general se lee con la llave
+pública y se guarda 10 segundos, igual que la apariencia.
 
 No se deduce del navegador. Pon el mismo `IDIOMA_POR_DEFECTO` en la tienda y en el
-panel y vuelve a desplegar después de cambiarlo; también fija el idioma del aviso
-de Slack. Los correos de cuenta salen de la plantilla de Supabase
-([docs/correos/README.md](correos/README.md)). La moneda y la zona horaria no
-cambian con el idioma.
+panel y vuelve a desplegar después de cambiarlo. El aviso de Slack va en el idioma
+general (o en `IDIOMA_POR_DEFECTO` si no hay). Los correos de cuenta salen de la
+plantilla de Supabase, que es una por instalación: no siguen el idioma de cada
+persona ni el idioma general ([docs/correos/README.md](correos/README.md)). La moneda
+y la zona horaria no cambian con el idioma.
+
+Administración no cambia el idioma de otra persona, a propósito: es una preferencia
+de cada quien, y en la tienda el idioma del cliente es decisión del cliente. Las
+políticas de `idioma_usuario` solo dejan leer y escribir la fila propia.
 
 **Corregir una traducción.**
 

@@ -4,6 +4,7 @@ import { createAuthClient } from '@/lib/supabase/server'
 import { existeAdmin, revisarInstalacion, supabaseConfigurado, type EstadoPaso } from '@/lib/instalacion'
 import { PrimerAdminForm } from '@/components/instalar/primer-admin-form'
 import { SelectorIdioma } from '@tienda/shared/idiomas-react'
+import { guardarIdioma } from '@/app/actions/idioma'
 import { leerTraductor, tituloTraducido } from '@tienda/shared/idiomas-servidor'
 import { conPartes } from '@tienda/shared/idiomas-partes'
 import { marca } from '@tienda/shared/idiomas'
@@ -80,7 +81,7 @@ export default async function InstalarPage() {
           </>
         )}
 
-        <SelectorIdioma className="text-xs text-gray-600 bg-white border border-gray-200 rounded-md px-2 py-1" />
+        <SelectorIdioma guardar={guardarIdioma} className="text-xs text-gray-600 bg-white border border-gray-200 rounded-md px-2 py-1" />
 
         <p className="text-xs text-gray-400">
           {t('Guía paso a paso: docs/manual-tecnico.md, sección "Instalación guiada", en el repositorio del proyecto.')}
