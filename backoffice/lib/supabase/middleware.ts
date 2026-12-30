@@ -49,7 +49,10 @@ export async function updateSession(request: NextRequest) {
   // Idioma guardado en la cuenta → cookie del idioma (igual que en la tienda,
   // storefront/proxy.ts). Solo se consulta cuando la marca idioma_sync no es de
   // este usuario; dura 10 min, así un cambio en otro dispositivo llega pronto.
-  if (user && request.cookies.get(COOKIE_IDIOMA_SYNC)?.value !== user.id) {
+  // Solo en GET: en un POST (por ejemplo, la acción del selector de idioma) la
+  // acción pone el idioma nuevo, y si aquí se pusiera el anterior en la misma
+  // respuesta, no hay garantía de cuál de las dos cookies gana.
+  if (user && request.method === 'GET' && request.cookies.get(COOKIE_IDIOMA_SYNC)?.value !== user.id) {
     // RLS: cada quien lee solo su fila
     const { data, error } = await supabase.from('idioma_usuario').select('idioma').eq('user_id', user.id).maybeSingle()
     // Si falla (p. ej. falta la migración 008), se reintenta en la siguiente petición

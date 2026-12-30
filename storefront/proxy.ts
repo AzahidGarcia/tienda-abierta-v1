@@ -37,7 +37,10 @@ export async function proxy(request: NextRequest) {
 
   const { data: { user } } = await supabase.auth.getUser()
 
-  if (user && request.cookies.get(COOKIE_IDIOMA_SYNC)?.value !== user.id) {
+  // Solo en GET: en un POST (por ejemplo, la acción del selector de idioma) la
+  // acción pone el idioma nuevo, y si aquí se pusiera el anterior en la misma
+  // respuesta, no hay garantía de cuál de las dos cookies gana.
+  if (user && request.method === 'GET' && request.cookies.get(COOKIE_IDIOMA_SYNC)?.value !== user.id) {
     // RLS: cada quien lee solo su fila
     const { data, error } = await supabase.from('idioma_usuario').select('idioma').eq('user_id', user.id).maybeSingle()
     // Si la consulta falla (p. ej. falta la migración 008) no se marca como
